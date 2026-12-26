@@ -29,6 +29,32 @@
           <p class="field-error" role="alert">{{ state.error() }}</p>
         }
 
+        <h2 class="card-title mb-3 mt-8 text-2xl">{{ site.text('account.contact') }}</h2>
+        <form [formRoot]="form" class="grid items-start gap-4 sm:grid-cols-2">
+    <div>
+      <label class="field-label" for="phone">{{ site.text('auth.phone') }}</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" class="field" [formField]="form.phone" />
+      @if (form.phone().touched() && form.phone().invalid()) {
+        <p class="field-error">{{ site.text('auth.phone-error') }}</p>
+      }
+    </div>
+
+    <div>
+      <label class="field-label" for="address">{{ site.text('auth.address') }}</label>
+      <textarea id="address" rows="2" autocomplete="street-address" class="field block resize-none" [formField]="form.address"></textarea>
+      @if (form.address().touched() && form.address().invalid()) {
+        <p class="field-error">{{ site.text('auth.address-error') }}</p>
+      }
+    </div>
+
+          <div class="flex flex-wrap items-center gap-4 sm:col-span-2">
+            <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">{{ site.text('account.save') }}</button>
+            @if (state.saved()) {
+              <p class="text-sm" role="status">{{ site.text('account.saved') }}</p>
+            }
+          </div>
+        </form>
+
         @if (auth.can('bookings.create')) {
           <h2 class="card-title mb-3 mt-8 text-2xl">
             {{ site.text('account.appointments') }}

@@ -8,6 +8,10 @@
 <ag-grid-angular
   class="block w-full"
   [class.has-rows]="rows().length"
+  [class.is-cards]="asCards()"
+  [headerHeight]="asCards() ? 0 : undefined"
+  [ensureDomOrder]="true"
+  [suppressColumnVirtualisation]="true"
   domLayout="autoHeight"
   [theme]="theme"
   [rowData]="rows()"

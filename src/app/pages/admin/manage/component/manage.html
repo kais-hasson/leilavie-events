@@ -3,9 +3,9 @@
     <app-top-bar />
 
     <!-- Phones: the menu is a dropdown -->
-    <div class="panel relative z-20 p-2 lg:hidden">
+    <div class="relative z-20 lg:hidden">
       @if (state.active(); as tab) {
-        <app-menu-dropdown [label]="site.text(tab.title)" [icon]="tab.icon">
+        <app-menu-dropdown [label]="site.text(tab.title)" [caption]="site.text('manage.menu')" [icon]="tab.icon">
           <ng-container [ngTemplateOutlet]="menu" />
         </app-menu-dropdown>
       }
@@ -19,7 +19,9 @@
 
       <main class="flex min-w-0 flex-1 flex-col gap-3">
         @if (state.active(); as tab) {
-          <section class="panel flex items-center gap-4 px-5 py-4">
+          <h1 class="sr-only lg:hidden">{{ site.text(tab.title) }}</h1>
+          <p class="px-2 text-sm text-body/80 lg:hidden">{{ site.text(tab.help) }}</p>
+          <section class="panel hidden items-center gap-4 px-5 py-4 lg:flex">
             <span class="tile"><app-line-icon [name]="tab.icon" /></span>
             <div>
               <h1 class="font-app-header text-2xl text-heading">{{ site.text(tab.title) }}</h1>
@@ -29,14 +31,14 @@
 
           @switch (tab.id) {
             @case ('dashboard') { <app-manage-dashboard /> }
-            @case ('prices') { <app-manage-prices class="panel block p-5" /> }
-            @case ('appointments') { <app-manage-appointments class="panel block p-5" /> }
-            @case ('photos') { <app-manage-photos class="panel block p-5" /> }
-            @case ('offers') { <app-manage-catalog class="panel block p-5" kind="offers" /> }
-            @case ('services') { <app-manage-catalog class="panel block p-5" kind="services" /> }
-            @case ('texts') { <app-manage-texts class="panel block p-5" /> }
-            @case ('design') { <app-manage-design class="panel block p-5" /> }
-            @case ('users') { <app-manage-users class="panel block p-5" /> }
+            @case ('prices') { <app-manage-prices class="panel block p-3 sm:p-5" /> }
+            @case ('appointments') { <app-manage-appointments class="panel block p-3 sm:p-5" /> }
+            @case ('photos') { <app-manage-photos class="panel block p-3 sm:p-5" /> }
+            @case ('offers') { <app-manage-catalog class="panel block p-3 sm:p-5" kind="offers" /> }
+            @case ('services') { <app-manage-catalog class="panel block p-3 sm:p-5" kind="services" /> }
+            @case ('texts') { <app-manage-texts class="panel block p-3 sm:p-5" /> }
+            @case ('design') { <app-manage-design class="panel block p-3 sm:p-5" /> }
+            @case ('users') { <app-manage-users class="panel block p-3 sm:p-5" /> }
             @case ('privileges') { <app-manage-privileges /> }
           }
         }

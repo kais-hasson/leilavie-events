@@ -61,6 +61,33 @@ export class SectionNavigation {
     }
   }
 
+  /**
+   * Starts at a section and stays there while photos and offers load above it, until the visitor
+   * does something. Returns what stops it.
+   */
+  startAt(id: string, sections: HTMLElement): () => void {
+    const until = Date.now() + 5000;
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    const observer = new ResizeObserver(() => {
+      if (Date.now() > until) {
+        stop();
+      } else {
+        this.scrollingUntil = Date.now() + 300;
+        this.scrollTo(id, 'instant');
+      }
+    });
+    const stop = () => {
+      observer.disconnect();
+      inputs.forEach((name) => this.document.removeEventListener(name, stop, true));
+    };
+    inputs.forEach((name) =>
+      this.document.addEventListener(name, stop, { capture: true, passive: true }),
+    );
+    // Also calls back at once, for the first scroll.
+    observer.observe(sections);
+    return stop;
+  }
+
   /** The visitor scrolled to a section. */
   scrolledTo(id: string): void {
     if (Date.now() < this.scrollingUntil) {

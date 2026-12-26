@@ -9,6 +9,7 @@ import {
   ModuleRegistry,
 } from 'ag-grid-community';
 import { gridTheme } from '../../../../config/grid-theme';
+import { PhoneState } from '../../../../state/phone.state';
 import { SiteState } from '../../../../state/site.state';
 import { LineIcon } from '../../line-icon/component/line-icon';
 
@@ -27,9 +28,13 @@ export class DataGrid<T extends { id: string }> {
   readonly columns = input.required<ColDef<T>[]>();
   readonly emptyText = input('');
   readonly pageSize = input(10);
+  /** On a phone each row becomes a card, so nothing is cut off. Turn it off for tables of numbers. */
+  readonly cards = input(true);
   /** A cell was edited. The grid keeps the old value until `rows` changes. */
   readonly edited = output<CellEditRequestEvent<T>>();
 
+  private readonly phone = inject(PhoneState).isPhone;
+  readonly asCards = computed(() => this.cards() && this.phone());
   readonly search = signal('');
   readonly theme = gridTheme;
   /** Editors open over the page, so a short grid does not cut them off. */
@@ -43,6 +48,8 @@ export class DataGrid<T extends { id: string }> {
     minWidth: 140,
     cellDataType: false,
     singleClickEdit: true,
+    // The name a card shows before each value.
+    cellStyle: ({ colDef }) => ({ '--label': JSON.stringify(colDef.headerName ?? '') }),
     // Search what is shown, not the stored value.
     getQuickFilterText: ({ api, node, column }) =>
       api.getCellValue({ rowNode: node, colKey: column, useFormatter: true }) ?? '',

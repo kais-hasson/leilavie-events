@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
-import { Appointment } from '../../../models/models';
+import { Appointment, Contact, User } from '../../../models/models';
 import { AppointmentsState } from '../../../state/appointments.state';
+import { AuthState } from '../../../state/auth.state';
 import { tap } from 'rxjs';
 import { ACCOUNT_URLS } from '../drivers/account.urls';
 
@@ -9,6 +10,14 @@ import { ACCOUNT_URLS } from '../drivers/account.urls';
 export class AccountService {
   private readonly http = inject(HttpClient);
   private readonly appointments = inject(AppointmentsState);
+
+  private readonly auth = inject(AuthState);
+
+  saveContact(contact: Contact) {
+    return this.http
+      .patch<User>(ACCOUNT_URLS.api.me, contact)
+      .pipe(tap((user) => this.auth.setUser(user)));
+  }
 
   loadMine() {
     return this.http

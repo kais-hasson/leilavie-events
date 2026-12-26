@@ -13,7 +13,7 @@ export class SectionSpyDirective {
       // Opening /about or /appointment directly starts at that section.
       const id = navigation.current();
       if (id && id !== 'home') {
-        navigation.scrollTo(id, 'instant');
+        destroyRef.onDestroy(navigation.startAt(id, host));
       }
       const observer = new IntersectionObserver(
         (entries) => {

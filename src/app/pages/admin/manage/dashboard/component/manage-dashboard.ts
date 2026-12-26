@@ -4,6 +4,7 @@ import { BarChart } from '../../../../../@shared/components/bar-chart/component/
 import { DataGrid } from '../../../../../@shared/components/data-grid/component/data-grid';
 import { LineIcon } from '../../../../../@shared/components/line-icon/component/line-icon';
 import { FinancesService } from '../../../../../services/finances.service';
+import { PhoneState } from '../../../../../state/phone.state';
 import { SiteState } from '../../../../../state/site.state';
 import { money, shortMoney } from '../../../../../utils/money';
 import { ManageState } from '../../states/manage.state';
@@ -25,7 +26,8 @@ export class ManageDashboard {
   readonly manage = inject(ManageState);
   readonly money = money;
   readonly shortMoney = shortMoney;
-  readonly columns = computed(() => periodColumns((key) => this.site.text(key)));
+  private readonly phone = inject(PhoneState).isPhone;
+  readonly columns = computed(() => periodColumns((key) => this.site.text(key), this.phone()));
 
   constructor() {
     inject(FinancesService)

@@ -6,8 +6,8 @@
  *   Buttons     btn + btn-primary | btn-outline | btn-small | btn-icon | btn-block
  *   Boxes       panel, row-card, tile, pill, avatar
  *   Cards       card-grid (+ is-small), card, card-media, card-body, card-title, card-blank, card-tools
- *   Forms       field, field-label, field-error, search-box, check, segment + segment-item
- *   Menus       nav-item (.is-active), nav-link (.is-active), dropdown, pick-item (.is-active)
+ *   Forms       field, select-small, field-label, field-error, search-box, check, segment + segment-item
+ *   Menus       nav-item (.is-active), nav-link (.is-active), dropdown + dropdown-button, pick-item (.is-active)
  *   Data        figure, figure-large, data-row, data-col, state-cell, save-bar
  *   Editing     edit-area around something, with an edit-button inside it
  *   square      no rounded corners, on this element and everything in it
@@ -108,7 +108,7 @@
   }
 
   .btn-small {
-    @apply min-h-9 gap-1.5 border-accent/30 bg-background/60 px-3.5 py-1 text-xs text-accent hover:border-accent hover:bg-accent/10;
+    @apply min-h-9 gap-1.5 border-accent/30 bg-background/60 px-2.5 py-1 sm:px-3.5 text-xs text-accent hover:border-accent hover:bg-accent/10;
   }
 
   .btn-small.is-on {
@@ -172,6 +172,25 @@
     @apply w-[calc(50%-0.5rem)] sm:w-54;
   }
 
+  /* On a phone, a last card without a neighbor fills its row */
+  @media (max-width: 639px) {
+    .card-grid.is-small > :last-child:nth-child(odd) {
+      width: 100%;
+    }
+
+    .card-grid.is-small > :last-child:nth-child(odd) .card-media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .card-grid.is-small > :last-child:nth-child(odd) .card-blank {
+      min-height: 8rem;
+    }
+
+    .card-grid.is-small .card-body {
+      padding: 1rem;
+    }
+  }
+
   .card {
     @apply flex h-full flex-col overflow-hidden rounded-2xl border border-accent/15 bg-background shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl;
   }
@@ -211,6 +230,22 @@
 
   .field-error {
     @apply mt-1.5 text-sm text-red-700;
+  }
+
+  /* Every select list: the site's arrow, and room for it */
+  select:not([multiple]) {
+    @apply appearance-none truncate bg-no-repeat pr-10;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--app-accent) 50%),
+      linear-gradient(-45deg, transparent 50%, var(--app-accent) 50%);
+    background-position:
+      right 1.35rem center,
+      right 1rem center;
+    background-size: 0.35rem 0.35rem;
+  }
+
+  .select-small {
+    @apply min-h-9 rounded-full border border-accent/30 bg-background py-1 pl-3.5 text-sm text-accent outline-none focus:border-accent focus:ring-2 focus:ring-accent/20;
   }
 
   .search-box {
@@ -270,8 +305,43 @@
     @apply font-semibold text-accent;
   }
 
+  /* The button of a dropdown that shows where you are */
+  .dropdown-button {
+    @apply flex w-full items-center gap-3 px-3 py-2.5 text-left font-app transition-all duration-200 hover:border-accent/40 aria-expanded:border-accent/50;
+  }
+
   .dropdown {
-    @apply absolute inset-x-0 top-full z-40 mt-2 flex max-h-[70vh] flex-col gap-1 overflow-y-auto rounded-2xl border border-accent/20 bg-background p-2 shadow-2xl;
+    @apply absolute inset-x-0 top-full z-40 mt-2 flex max-h-[75dvh] flex-col overflow-y-auto overscroll-contain rounded-2xl border border-accent/20 bg-background p-2 shadow-2xl;
+  }
+
+  /* In a dropdown the current page is marked lightly, with a tick */
+  .dropdown .nav-item {
+    @apply gap-3 px-2 py-1.5 text-body;
+  }
+
+  .dropdown .nav-item app-line-icon {
+    @apply box-content rounded-xl bg-accent/10 p-2.5 text-accent;
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .dropdown .nav-item.is-active {
+    @apply bg-accent/10 text-accent;
+  }
+
+  .dropdown .nav-item.is-active app-line-icon {
+    @apply bg-accent text-on-accent;
+  }
+
+  .dropdown .nav-item.is-active::after {
+    @apply ml-auto mr-2 h-3.5 w-2 rotate-45 border-b-2 border-r-2 border-accent;
+    content: '';
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .dropdown {
+      animation: dropdown-in 0.18s ease-out;
+    }
   }
 
   .pick-item {
@@ -385,4 +455,172 @@ ag-grid-angular .ag-root-wrapper {
 
 ag-grid-angular.has-rows .ag-center-cols-viewport {
   min-height: 0 !important;
+}
+
+/* AG Grid on a phone: each row is a card, with the name of every value beside it */
+ag-grid-angular.is-cards {
+  .ag-root-wrapper {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .ag-header {
+    display: none;
+  }
+
+  /* The grid is as wide and high as its table would be; the cards need neither */
+  :is(
+    .ag-grid-scrollable-area,
+    .ag-grid-scrolling-rows,
+    .ag-grid-scrolling-container,
+    .ag-grid-scrolling-cells
+  ) {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0;
+  }
+
+  .ag-row {
+    position: relative !important;
+    display: flex;
+    flex-direction: column;
+    width: 100% !important;
+    height: auto !important;
+    margin-bottom: 0.75rem;
+    padding: 0.5rem 0.25rem;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 18%, transparent);
+    border-radius: 0.75rem;
+    transform: none !important;
+  }
+
+  .ag-cell {
+    position: static !important;
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 2.1rem;
+    padding: 0.3rem 0.75rem;
+    border: 0;
+    line-height: 1.45;
+    text-align: left;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ag-cell::before {
+    flex: 0 0 6.5rem;
+    content: var(--label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+
+  /* Nothing to show, or no button for this row */
+  .ag-cell:empty,
+  .ag-cell[col-id='actions']:not(:has(button)) {
+    display: none;
+  }
+
+  .ag-cell .ag-cell-wrapper {
+    height: auto;
+  }
+
+  .ag-cell:has(select, input) {
+    align-items: center;
+  }
+
+  .ag-cell[col-id='actions'] {
+    padding-top: 0.6rem;
+  }
+
+  .ag-cell[col-id='actions']::before {
+    display: none;
+  }
+
+  .ag-cell[col-id='actions'] :is(.ag-cell-wrapper, .ag-cell-value, app-grid-actions) {
+    width: 100%;
+  }
+
+  .ag-cell[col-id='actions'] .btn {
+    flex: 1;
+    min-height: 2.75rem;
+  }
+}
+
+/* Browsers that let a page style the open list of a select */
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select:not([multiple]) {
+    align-items: center;
+    padding-right: 1rem;
+    background-image: none;
+  }
+
+  select::picker-icon {
+    width: 0.45rem;
+    height: 0.45rem;
+    margin: -0.2rem 0.15rem 0 auto;
+    border: solid var(--app-accent);
+    border-width: 0 2px 2px 0;
+    content: '';
+    transform: rotate(45deg);
+    transition: transform 0.2s;
+  }
+
+  select:open::picker-icon {
+    margin-top: 0.2rem;
+    transform: rotate(225deg);
+  }
+
+  ::picker(select) {
+    max-height: 20rem;
+    margin-block: 0.4rem;
+    padding: 0.4rem;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 20%, transparent);
+    border-radius: 1rem;
+    background: var(--app-background);
+    box-shadow: 0 20px 45px rgb(0 0 0 / 22%);
+  }
+
+  option {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.65rem;
+    color: var(--app-body);
+    font-size: 0.95rem;
+  }
+
+  option:is(:hover, :focus-visible) {
+    outline: none;
+    background: color-mix(in srgb, var(--app-accent) 10%, transparent);
+  }
+
+  option:checked {
+    background: color-mix(in srgb, var(--app-accent) 12%, transparent);
+    color: var(--app-accent);
+    font-weight: 600;
+  }
+
+  option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--app-accent);
+  }
+
+  .square ::picker(select) {
+    border-radius: 0;
+  }
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-0.5rem);
+  }
 }

@@ -17,6 +17,22 @@
     </div>
 
     <div>
+      <label class="field-label" for="phone">{{ site.text('auth.phone') }}</label>
+      <input id="phone" type="tel" inputmode="tel" autocomplete="tel" class="field" [formField]="form.phone" />
+      @if (form.phone().touched() && form.phone().invalid()) {
+        <p class="field-error">{{ site.text('auth.phone-error') }}</p>
+      }
+    </div>
+
+    <div>
+      <label class="field-label" for="address">{{ site.text('auth.address') }}</label>
+      <textarea id="address" rows="2" autocomplete="street-address" class="field block resize-none" [formField]="form.address"></textarea>
+      @if (form.address().touched() && form.address().invalid()) {
+        <p class="field-error">{{ site.text('auth.address-error') }}</p>
+      }
+    </div>
+
+    <div>
       <label class="field-label" for="password">{{ site.text('auth.password') }}</label>
       <input id="password" type="password" autocomplete="new-password" class="field" [formField]="form.password" />
       @if (form.password().touched() && form.password().invalid()) {
