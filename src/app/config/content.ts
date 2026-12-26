@@ -196,6 +196,12 @@ export const TEXTS = {
   'theme.second': ['Theme name: second', 'Sage'],
   'theme.third': ['Theme name: third', 'Plum'],
   'theme.fourth': ['Theme name: fourth', 'Lavender'],
+  'gallery.open': ['Card dialog: open photos', 'See the photos'],
+  'gallery.next': ['Card dialog: next photo', 'Next photo'],
+  'gallery.previous': ['Card dialog: previous photo', 'Previous photo'],
+  'gallery.photo': ['Card dialog: photo name', 'Photo'],
+  'gallery.delete-confirm': ['Card dialog: delete question', 'Delete this photo?'],
+  'manage.delete-photos': ['Manage page: delete warning', 'All its photos are deleted too.'],
   'photos.add': ['Photos: add to the slider', 'Add a photo'],
   'photos.slider': ['Photos: slider photo name', 'Home slider'],
   'manage.dashboard': ['Manage page: dashboard', 'Dashboard'],
@@ -395,5 +401,11 @@ export const STARTING_SERVICES = [
   description: '',
 }));
 
-/** Fonts loaded by styles.css. */
-export const FONTS = ['Bodoni Moda', 'Great Vibes', 'Montserrat', 'Poppins'];
+/** The fonts to choose from. ThemeService loads the ones of the theme in use. */
+export const FONT_FILES: Record<string, string> = {
+  'Bodoni Moda': 'Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400',
+  'Great Vibes': 'Great+Vibes',
+  Montserrat: 'Montserrat:wght@400;500;600;700',
+  Poppins: 'Poppins:wght@400;500;600;700',
+};
+export const FONTS = Object.keys(FONT_FILES);

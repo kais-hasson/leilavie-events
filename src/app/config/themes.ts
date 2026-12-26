@@ -46,7 +46,7 @@ export function generatePalette(color: string): Palette {
   const gamutClamp = clampGamut('rgb');
 
   const chroma = Number(oklch.c);
-  const hue = Number(oklch.h ?? 0) /* white, gray and black have no hue */;
+  const hue = Number(oklch.h ?? 0); /* white, gray and black have no hue */
   const baseLightness = Number(oklch.l);
 
   const createShade = (lightness: number): string => {
@@ -77,8 +77,9 @@ export function generatePalette(color: string): Palette {
   };
 }
 
-export const themes: Record<string, Theme> = {
-  default: {
+/** The built-in themes. Each is worked out only when it is shown. */
+export const themes: Record<string, () => Theme> = {
+  default: () => ({
     primary: generatePalette('#FDD7E4'),
     secondary: generatePalette('#6B5282'),
     background: '#FFF9FA',
@@ -90,8 +91,8 @@ export const themes: Record<string, Theme> = {
     fontFamilySecondary: '"Great Vibes", cursive',
     fontSize: '16px',
     headerFontSize: '24px',
-},
-  second: {
+  }),
+  second: () => ({
     primary: generatePalette('#7A8B7B'),
     secondary: generatePalette('#6B5282'),
     background: '#FFF9FA',
@@ -103,8 +104,8 @@ export const themes: Record<string, Theme> = {
     fontFamilySecondary: 'Poppins',
     fontSize: '16px',
     headerFontSize: '24px',
-  },
-  third: {
+  }),
+  third: () => ({
     primary: generatePalette('#FFF9FA'),
     secondary: generatePalette('#7A8B7B'),
     background: '#6B5282',
@@ -116,9 +117,9 @@ export const themes: Record<string, Theme> = {
     fontFamilySecondary: 'Great Vibes',
     fontSize: '16px',
     headerFontSize: '24px',
-  },
-  fourth: {
-      primary: generatePalette('#6B5282'),
+  }),
+  fourth: () => ({
+    primary: generatePalette('#6B5282'),
     secondary: generatePalette('#7A8B7B'),
     background: '#FAFAFA',
     text: '#FAFAFA',
@@ -128,10 +129,9 @@ export const themes: Record<string, Theme> = {
     fontFamilySecondary: 'Montserrat',
     buttonTextColor: '#FAFAFA',
     fontSize: '16px',
-    headerFontSize: '24px', 
-
-} 
-}
+    headerFontSize: '24px',
+  }),
+};
 
 /** A theme made in Manage > Design. It is saved as the text `design.theme.<id>`. */
 export interface SavedTheme {
@@ -147,7 +147,19 @@ export interface ThemeOption {
   id: string;
   /** Only saved themes; the built-in ones are named by the text `theme.<id>`. */
   name?: string;
-  theme: Theme;
+  readonly theme: Theme;
+}
+
+/** An option that works out its theme the first time it is needed. */
+function option(id: string, build: () => Theme, name?: string): ThemeOption {
+  let theme: Theme | undefined;
+  return {
+    id,
+    name,
+    get theme() {
+      return (theme ??= build());
+    },
+  };
 }
 
 /** The keys of the site's texts that hold the design. */
@@ -162,11 +174,10 @@ export const DESIGN_KEYS = {
 function readTheme(id: string, json: string): ThemeOption | null {
   try {
     const saved = JSON.parse(json) as SavedTheme;
-    return {
+    return option(
       id,
-      name: saved.name,
-      theme: {
-        ...themes['default'],
+      () => ({
+        ...themes['default'](),
         primary: generatePalette(saved.primary),
         secondary: generatePalette(saved.secondary),
         background: saved.background,
@@ -174,8 +185,9 @@ function readTheme(id: string, json: string): ThemeOption | null {
         buttonTextColor: '#FFFFFF',
         fontFamily: `"${saved.fontBody}"`,
         fontFamilyHeader: `"${saved.fontHeading}"`,
-      },
-    };
+      }),
+      saved.name,
+    );
   } catch {
     // Not a theme this version can read.
     return null;
@@ -186,14 +198,14 @@ function readTheme(id: string, json: string): ThemeOption | null {
 export function themeOptions(design: Record<string, string>): ThemeOption[] {
   const hidden = (design[DESIGN_KEYS.hidden] ?? '').split(',');
   const prefix = DESIGN_KEYS.theme('');
-  const builtIn = Object.entries(themes).map(([id, theme]): ThemeOption => ({ id, theme }));
+  const builtIn = Object.entries(themes).map(([id, build]) => option(id, build));
   const options = [
     ...builtIn.filter(({ id }) => !hidden.includes(id)),
     ...Object.keys(design)
       .filter((key) => key.startsWith(prefix))
       .sort()
       .map((key) => readTheme(key.slice(prefix.length), design[key]))
-      .filter((option) => option !== null),
+      .filter((item) => item !== null),
   ];
   return options.length ? options : builtIn;
 }

@@ -3,13 +3,14 @@ import { CatalogKind } from '../../../../models/models';
 import { AuthState } from '../../../../state/auth.state';
 import { EditorState } from '../../../../state/editor.state';
 import { SiteState } from '../../../../state/site.state';
+import { PhotoRetryDirective } from '../../../directives/photo-retry.directive';
 import { ScrollRevealDirective } from '../../../directives/scroll-reveal.directive';
 import { SectionLinkDirective } from '../../../directives/section-link.directive';
 import { LineIcon } from '../../line-icon/component/line-icon';
 
 /** The services or offers as cards; whoever may can add, edit and delete them here. */
 @Component({
-  imports: [LineIcon, ScrollRevealDirective, SectionLinkDirective],
+  imports: [LineIcon, PhotoRetryDirective, ScrollRevealDirective, SectionLinkDirective],
   selector: 'app-catalog-cards',
   styleUrl: './catalog-cards.scss',
   templateUrl: './catalog-cards.html',

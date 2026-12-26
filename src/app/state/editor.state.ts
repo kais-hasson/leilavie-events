@@ -7,6 +7,8 @@ export type EditorRequest =
   | { type: 'photos'; slots: readonly string[] | 'slider' }
   /** Without an item, a new one is added. */
   | { type: 'item'; kind: CatalogKind; item?: CatalogItem }
+  /** An item's photos: everyone may look. */
+  | { type: 'gallery'; kind: CatalogKind; id: string }
   | { type: 'remove'; kind: CatalogKind; item: CatalogItem };
 
 /** What is being edited, on any page. `app-site-editor` shows the dialog for it. */

@@ -5,7 +5,9 @@
  *               title-large, lead
  *   Buttons     btn + btn-primary | btn-outline | btn-small | btn-icon | btn-block
  *   Boxes       panel, row-card, tile, pill, avatar
- *   Cards       card-grid (+ is-small), card, card-media, card-body, card-title, card-blank, card-tools
+ *   Cards       card-grid (+ is-small), card, card-media, card-body, card-title, card-blank, card-tools,
+ *               card-open, card-count
+ *   Gallery     gallery-stage, gallery-arrow, gallery-count, gallery-thumb (.is-active, .is-blank)
  *   Forms       field, select-small, field-label, field-error, search-box, check, segment + segment-item
  *   Menus       nav-item (.is-active), nav-link (.is-active), dropdown + dropdown-button, pick-item (.is-active)
  *   Data        figure, figure-large, data-row, data-col, state-cell, save-bar
@@ -213,6 +215,55 @@
 
   .card-title {
     @apply text-balance font-app-header text-xl leading-snug text-heading;
+  }
+
+  /* Makes the whole card a button; links and tools on it stay above */
+  .card-open {
+    @apply absolute inset-0 z-[5] rounded-2xl;
+    outline-offset: -4px;
+  }
+
+  .card-media:has(.card-count) {
+    position: relative;
+  }
+
+  .card-count,
+  .gallery-count {
+    @apply absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-black/65 px-2.5 py-1 font-sans text-xs font-semibold text-white;
+  }
+
+  .card-count app-line-icon {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  /* ---------- gallery ---------- */
+  .gallery-stage {
+    @apply relative flex h-[min(62dvh,36rem)] items-center justify-center overflow-hidden rounded-2xl bg-primary/20;
+  }
+
+  .gallery-stage img {
+    @apply h-full w-full object-contain;
+  }
+
+  .gallery-arrow {
+    @apply absolute top-1/2 -translate-y-1/2 bg-background shadow-lg;
+  }
+
+  .gallery-thumb {
+    @apply inline-flex h-16 w-16 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl opacity-75 transition-all duration-200 hover:opacity-100;
+  }
+
+  .gallery-thumb img {
+    @apply h-full w-full object-cover;
+  }
+
+  .gallery-thumb.is-active {
+    @apply opacity-100 ring-2 ring-accent;
+  }
+
+  .gallery-thumb.is-blank {
+    @apply border-2 border-dashed border-accent/50 bg-primary/10 text-accent opacity-100 focus-within:outline-2 hover:bg-accent/10;
   }
 
   .card-blank {

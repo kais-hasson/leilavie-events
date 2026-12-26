@@ -10,6 +10,8 @@ import {
   input,
   viewChild,
 } from '@angular/core';
+import { PhotoRetryDirective } from '../../../directives/photo-retry.directive';
+import { SwipeDirective } from '../../../directives/swipe.directive';
 import { LineIcon } from '../../line-icon/component/line-icon';
 import { ImageSliderState } from '../states/image-slider-animations.state';
 
@@ -18,7 +20,7 @@ type SlotPosition = 'left' | 'center' | 'right' | 'outside-left' | 'outside-righ
 type Direction = 'next' | 'previous';
 
 @Component({
-  imports: [LineIcon],
+  imports: [LineIcon, PhotoRetryDirective, SwipeDirective],
   providers: [ImageSliderState],
   selector: 'app-image-slider-animations',
   styleUrl: './image-slider-animations.scss',
@@ -38,8 +40,6 @@ export class ImageSliderAnimations implements OnInit, AfterViewInit, OnDestroy {
   readonly slot3 = viewChild.required<ElementRef<HTMLElement>>('slot3');
 
   private readonly platformId = inject(PLATFORM_ID);
-
-  private touchStart: Touch | null = null;
 
   private currentIndex = 0;
 
@@ -73,27 +73,6 @@ export class ImageSliderAnimations implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.removeTransitionListener();
-  }
-
-  touch({ touches }: TouchEvent): void {
-    // Two fingers are zooming.
-    this.touchStart = touches.length === 1 ? touches[0] : null;
-  }
-
-  swipe({ changedTouches }: TouchEvent): void {
-    if (!this.touchStart) {
-      return;
-    }
-    const x = changedTouches[0].clientX - this.touchStart.clientX;
-    const y = changedTouches[0].clientY - this.touchStart.clientY;
-    this.touchStart = null;
-    if (Math.abs(x) > 40 && Math.abs(x) > Math.abs(y) * 1.5) {
-      if (x < 0) {
-        this.next();
-      } else {
-        this.previous();
-      }
-    }
   }
 
   next(): void {

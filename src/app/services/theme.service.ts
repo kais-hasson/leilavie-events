@@ -1,11 +1,16 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, effect, inject } from '@angular/core';
 import { wcagContrast } from 'culori';
+import { FONTS, FONT_FILES } from '../config/content';
 import { Palette, Theme } from '../config/themes';
 import { ThemeState } from '../state/theme.state';
 
 const THEME_STORAGE_KEY = 'leilavie-theme';
 const DESIGN_STORAGE_KEY = 'leilavie-design';
+/** The look of the last visit; the script in index.html puts it on before the app starts. */
+const LOOK_STORAGE_KEY = 'leilavie-look';
+const FONT_URL = (font: string) =>
+  `https://fonts.googleapis.com/css2?family=${FONT_FILES[font]}&display=swap`;
 
 @Injectable({
   providedIn: 'root',
@@ -73,6 +78,25 @@ export class ThemeService {
     root.style.setProperty('--app-font-family-secondary', theme.fontFamilySecondary);
     root.style.setProperty('--app-font-size', theme.fontSize);
     root.style.setProperty('--app-header-font-size', theme.headerFontSize);
+    this.loadFonts(theme);
+  }
+
+  /** Only the fonts of this theme, each once. */
+  private loadFonts({ fontFamily, fontFamilyHeader, fontFamilySecondary }: Theme): void {
+    if (!this.isBrowser) {
+      return;
+    }
+    const used = [fontFamily, fontFamilyHeader, fontFamilySecondary].join();
+    const urls = FONTS.filter((font) => used.includes(font)).map(FONT_URL);
+    const loaded = [...this.document.querySelectorAll('link')].map((link) => link.href);
+    for (const url of urls.filter((item) => !loaded.includes(item))) {
+      const link = this.document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = url;
+      this.document.head.append(link);
+    }
+    const css = this.document.documentElement.style.cssText;
+    this.store(LOOK_STORAGE_KEY, JSON.stringify({ css, fonts: urls }));
   }
 
   /** Text shades of the theme that can be read on its background, light or dark. */

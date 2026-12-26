@@ -12,7 +12,16 @@ export class ManagePhotosState {
       .concat(this.site.sliderSlots())
       .map((slot) => ({ slot, label: this.site.photoLabel(slot) })),
     ...(['services', 'offers'] as const).flatMap((kind) =>
-      this.site.catalog(kind).map((item) => ({ slot: `item-${item.id}`, label: item.title })),
+      this.site
+        .catalog(kind)
+        .flatMap((item) =>
+          this.site
+            .itemSlots(item.id)
+            .map((slot, index) => ({
+              slot,
+              label: index ? `${item.title} ${index + 1}` : item.title,
+            })),
+        ),
     ),
   ]);
 }

@@ -1,0 +1,64 @@
+@if (state.item(); as item) {
+  <app-modal wide [heading]="item.title" (closed)="editor.close()">
+    <div class="gallery-stage" (appSwipe)="state.move($event)">
+      <img appPhotoRetry [src]="site.photo(state.slot())" [alt]="item.title" />
+      @if (state.slots().length > 1) {
+        <button type="button" class="btn-icon gallery-arrow left-3" [attr.aria-label]="site.text('gallery.previous')" (click)="state.move(-1)">
+          <app-line-icon name="arrow-left" />
+        </button>
+        <button type="button" class="btn-icon gallery-arrow right-3" [attr.aria-label]="site.text('gallery.next')" (click)="state.move(1)">
+          <app-line-icon name="arrow-right" />
+        </button>
+        <span class="gallery-count" aria-live="polite">{{ state.index() + 1 }} / {{ state.slots().length }}</span>
+      }
+    </div>
+
+    @if (state.slots().length > 1 || canUpdate()) {
+      <div class="mt-3 flex gap-2 overflow-x-auto p-1">
+        @for (slot of state.slots(); track slot; let i = $index) {
+          <button type="button" class="gallery-thumb" [class.is-active]="slot === state.slot()" [attr.aria-label]="site.text('gallery.photo') + ' ' + (i + 1)" [attr.aria-pressed]="slot === state.slot()" (click)="state.show(slot)">
+            <img appPhotoRetry [src]="site.photo(slot)" alt="" />
+          </button>
+        }
+        @if (canUpdate()) {
+          <label class="gallery-thumb is-blank" [title]="site.text('photos.add')">
+            <app-line-icon name="plus" />
+            <span class="sr-only">{{ site.text('photos.add') }}</span>
+            <input type="file" multiple class="sr-only" accept="image/jpeg,image/png,image/webp" [disabled]="state.busy()" (change)="add($event)" />
+          </label>
+        }
+      </div>
+    }
+
+    @if (item.description) {
+      <p class="mt-3 whitespace-pre-line text-sm leading-relaxed">{{ item.description }}</p>
+    }
+    @if (state.error()) {
+      <p class="field-error" role="alert">{{ state.error() }}</p>
+    }
+
+    @if (state.busy()) {
+      <p class="mt-4 flex min-h-11 items-center justify-end text-sm" role="status">{{ site.text('manage.saving') }}</p>
+    } @else if (state.confirming()) {
+      <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+        <p class="mr-2 font-semibold">{{ site.text('gallery.delete-confirm') }}</p>
+        <button type="button" class="btn btn-outline" (click)="state.confirming.set(false)">{{ site.text('manage.cancel') }}</button>
+        <button type="button" class="btn btn-primary" (click)="remove()">{{ site.text('manage.delete') }}</button>
+      </div>
+    } @else if (canUpdate() || canDelete()) {
+      <div class="mt-4 flex flex-wrap items-center justify-end gap-2">
+        @if (canDelete()) {
+          <button type="button" class="btn btn-outline" (click)="state.confirming.set(true)">
+            <app-line-icon name="trash" />{{ site.text('manage.delete') }}
+          </button>
+        }
+        @if (canUpdate()) {
+          <label class="btn btn-primary cursor-pointer focus-within:outline-2 focus-within:outline-offset-2">
+            <app-line-icon name="photo" />{{ site.text('manage.change') }}
+            <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" (change)="change($event)" />
+          </label>
+        }
+      </div>
+    }
+  </app-modal>
+}

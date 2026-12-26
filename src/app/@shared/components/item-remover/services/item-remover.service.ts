@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { switchMap } from 'rxjs';
+import { forkJoin, switchMap } from 'rxjs';
 import { CatalogKind } from '../../../../models/models';
 import { CatalogService } from '../../../../services/catalog.service';
 import { SiteState } from '../../../../state/site.state';
@@ -10,6 +10,8 @@ export class ItemRemoverService {
   private readonly site = inject(SiteState);
 
   remove(kind: CatalogKind, id: string) {
-    return this.catalog.remove(kind, id).pipe(switchMap(() => this.site.loadItems(kind)));
+    return this.catalog
+      .remove(kind, id)
+      .pipe(switchMap(() => forkJoin([this.site.loadItems(kind), this.site.loadPhotos()])));
   }
 }

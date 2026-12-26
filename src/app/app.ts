@@ -1,6 +1,15 @@
-import { DOCUMENT, afterNextRender, Component, effect, inject, untracked } from '@angular/core';
+import {
+  DOCUMENT,
+  afterNextRender,
+  Component,
+  Injector,
+  effect,
+  inject,
+  untracked,
+} from '@angular/core';
 import { Title } from '@angular/platform-browser';
-import { RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter, take } from 'rxjs';
 import { SiteEditor } from './@shared/components/site-editor/component/site-editor';
 import { Settings } from './pages/layouts/settings/component/settings';
 import { SectionNavigation } from './services/section-navigation.service';
@@ -27,6 +36,14 @@ export class App {
     inject(SectionNavigation);
     const root = inject(DOCUMENT).documentElement;
     effect(() => root.classList.toggle('square', this.settings.corners() === 'square'));
+    // Set by index.html while the visitor's own layout is on its way.
+    const injector = inject(Injector);
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationEnd),
+        take(1),
+      )
+      .subscribe(() => afterNextRender(() => root.classList.remove('app-wait'), { injector }));
     const site = inject(SiteState);
     const auth = inject(AuthState);
     const title = inject(Title);

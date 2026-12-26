@@ -1,5 +1,6 @@
 <app-modal [heading]="site.text('manage.delete-confirm')" (closed)="editor.close()">
-  <p class="mb-5 text-center font-semibold">{{ item().title }}</p>
+  <p class="text-center font-semibold">{{ item().title }}</p>
+  <p class="mb-5 mt-1 text-center text-sm">{{ site.text('manage.delete-photos') }}</p>
   @if (state.error()) {
     <p class="field-error mb-3 text-center" role="alert">{{ state.error() }}</p>
   }

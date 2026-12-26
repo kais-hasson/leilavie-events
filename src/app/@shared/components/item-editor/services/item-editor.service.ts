@@ -23,7 +23,9 @@ export class ItemEditorService {
     }
     try {
       if (state.saved && state.photo) {
-        await firstValueFrom(this.photos.upload(`item-${state.saved.id}`, state.photo));
+        await firstValueFrom(
+          this.photos.upload(this.site.itemSlots(state.saved.id)[0], state.photo),
+        );
         state.photo = undefined;
         await firstValueFrom(this.site.loadPhotos());
       }
