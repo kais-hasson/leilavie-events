@@ -1,1 +1,10 @@
 <router-outlet />
+
+@defer (when settings.panelOpen()) {
+  @if (settings.panelOpen()) {
+    <app-settings />
+  }
+}
+@defer (when editor.request()) {
+  <app-site-editor />
+}

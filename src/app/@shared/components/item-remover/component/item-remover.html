@@ -1,0 +1,10 @@
+<app-modal [heading]="site.text('manage.delete-confirm')" (closed)="editor.close()">
+  <p class="mb-5 text-center font-semibold">{{ item().title }}</p>
+  @if (state.error()) {
+    <p class="field-error mb-3 text-center" role="alert">{{ state.error() }}</p>
+  }
+  <div class="flex justify-center gap-2">
+    <button type="button" class="btn btn-outline" (click)="editor.close()">{{ site.text('manage.cancel') }}</button>
+    <button type="button" class="btn btn-primary" [disabled]="state.busy()" (click)="remove()">{{ site.text('manage.delete') }}</button>
+  </div>
+</app-modal>

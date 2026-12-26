@@ -1,0 +1,10 @@
+@if (error()) {
+  <p class="field-error mb-3" role="alert">{{ error() }}</p>
+}
+<app-data-grid [rows]="site.catalog(kind())" [columns]="columns()" [emptyText]="site.text('manage.empty')">
+  @if (canAdd()) {
+    <button type="button" class="btn btn-primary ml-auto" (click)="editor.open({ type: 'item', kind: kind() })">
+      <app-line-icon name="plus" />{{ site.text('manage.add') }}
+    </button>
+  }
+</app-data-grid>

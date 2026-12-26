@@ -1,0 +1,11 @@
+@if (auth.user(); as user) {
+  <p class="mb-2 truncate px-4 text-sm text-body/80">{{ user.email }}</p>
+  @if (auth.isStaff()) {
+    <a [routerLink]="urls.page.manage" class="nav-item" (click)="close()"><app-line-icon name="squares-2x2" />{{ site.text('auth.manage') }}</a>
+  }
+  <a [routerLink]="urls.page.account" class="nav-item" (click)="close()"><app-line-icon name="user" />{{ site.text('auth.account') }}</a>
+  <button type="button" class="nav-item" (click)="signOut()"><app-line-icon name="arrow-right-on-rectangle" />{{ site.text('auth.sign-out') }}</button>
+} @else {
+  <a [routerLink]="urls.page.login" class="nav-item" (click)="close()"><app-line-icon name="user" />{{ site.text('auth.sign-in') }}</a>
+  <a [routerLink]="urls.page.signup" class="nav-item" (click)="close()"><app-line-icon name="plus" />{{ site.text('auth.sign-up') }}</a>
+}

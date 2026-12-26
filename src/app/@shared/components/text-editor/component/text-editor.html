@@ -1,0 +1,23 @@
+<app-modal [heading]="site.text('manage.edit-text')" (closed)="editor.close()">
+  <form [formRoot]="form" class="flex flex-col gap-4">
+    @for (field of form.fields; track $index) {
+      @let text = state.model().fields[$index];
+      <div>
+        <label class="field-label" [for]="'text-' + $index">{{ text.label }}</label>
+        @if (text.long) {
+          <textarea [id]="'text-' + $index" rows="4" class="field" [formField]="field.value"></textarea>
+        } @else {
+          <input [id]="'text-' + $index" class="field" [formField]="field.value" />
+        }
+      </div>
+    }
+    <p class="text-xs text-body/80">{{ site.text('manage.texts-help') }}</p>
+    @if (state.error()) {
+      <p class="field-error" role="alert">{{ state.error() }}</p>
+    }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="btn btn-outline" (click)="editor.close()">{{ site.text('manage.cancel') }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">{{ site.text('manage.save') }}</button>
+    </div>
+  </form>
+</app-modal>

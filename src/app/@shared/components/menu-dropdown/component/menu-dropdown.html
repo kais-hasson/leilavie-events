@@ -1,0 +1,18 @@
+<button
+  type="button"
+  [class]="compact() ? 'btn-icon' : 'nav-item is-active'"
+  [attr.aria-expanded]="open()"
+  [attr.aria-label]="compact() ? label() : null"
+  (click)="open.set(!open())"
+>
+  <app-line-icon [name]="compact() && open() ? 'x-mark' : icon()" />
+  @if (!compact()) {
+    <span class="flex-1">{{ label() }}</span>
+    <app-line-icon name="chevron-down" class="transition-transform duration-200" [class.rotate-180]="open()" />
+  }
+</button>
+@if (open()) {
+  <div class="dropdown" (click)="open.set(false)">
+    <ng-content />
+  </div>
+}

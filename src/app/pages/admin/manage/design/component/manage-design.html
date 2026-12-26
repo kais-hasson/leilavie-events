@@ -1,0 +1,85 @@
+<div class="grid gap-3 md:grid-cols-2 2xl:grid-cols-3">
+  @for (option of themes.options(); track option.id) {
+    @let current = themes.current().id === option.id;
+    @let initial = themes.initial().id === option.id;
+    <div class="pick-item flex-col items-stretch p-4" [class.is-active]="current">
+      <div class="flex items-center gap-4">
+        <span class="theme-dot" [style.--dot]="option.theme.primary[500]" [style.--dot-background]="option.theme.background"></span>
+        <div class="min-w-0">
+          <p class="truncate text-lg font-semibold text-heading">{{ nameOf(option) }}</p>
+          <div class="mt-1 flex flex-wrap gap-1.5">
+            @if (current) { <span class="pill">{{ text('design.in-use') }}</span> }
+            @if (initial) { <span class="pill"><app-line-icon name="star" />{{ text('design.default') }}</span> }
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        @if (!current) {
+          <button type="button" class="btn btn-small" (click)="use(option)"><app-line-icon name="check" />{{ text('design.use') }}</button>
+        }
+        @if (!initial) {
+          <button type="button" class="btn btn-small" [disabled]="state.busy()" (click)="makeDefault(option)"><app-line-icon name="star" />{{ text('design.make-default') }}</button>
+        }
+        @if (themes.options().length > 1) {
+          <button type="button" class="btn btn-small" (click)="ask(option)"><app-line-icon name="trash" />{{ text('manage.delete') }}</button>
+        }
+      </div>
+    </div>
+  }
+</div>
+@if (themes.design()[keys.hidden]) {
+  <button type="button" class="btn btn-outline mt-4" [disabled]="state.busy()" (click)="restore()"><app-line-icon name="arrow-uturn-left" />{{ text('design.restore') }}</button>
+}
+@if (state.error() && !state.deleting()) {
+  <p class="field-error" role="alert">{{ state.error() }}</p>
+}
+
+<form [formRoot]="form" class="mt-8 border-t border-accent/15 pt-6">
+  <h2 class="card-title mb-4 text-2xl">{{ text('design.new') }}</h2>
+  <div class="mb-3 max-w-md">
+    <label class="field-label" for="theme-name">{{ text('design.name') }}</label>
+    <input id="theme-name" class="field" autocomplete="off" [formField]="form.name" />
+    @if (form.name().touched() && form.name().invalid()) {
+      <p class="field-error">{{ text('manage.required') }}</p>
+    }
+  </div>
+  <div class="grid gap-x-4 lg:grid-cols-2">
+    @for (color of colors; track color.field) {
+      <div class="row-card">
+        <label [for]="color.field">{{ text(color.label) }}</label>
+        <span class="flex items-center gap-3 font-sans text-sm">{{ state.model()[color.field] }}
+          <input type="color" class="h-10 w-16" [id]="color.field" [formField]="form[color.field]" />
+        </span>
+      </div>
+    }
+    @for (font of fontFields; track font.field) {
+      <div class="row-card">
+        <label [for]="font.field">{{ text(font.label) }}</label>
+        <select class="field md:w-60" [id]="font.field" [formField]="form[font.field]">
+          @for (name of fonts; track name) {
+            <option [value]="name">{{ name }}</option>
+          }
+        </select>
+      </div>
+    }
+  </div>
+  <div class="flex flex-wrap items-center gap-4">
+    <button type="submit" class="btn btn-primary" [disabled]="state.busy()"><app-line-icon name="plus" />{{ text('design.save') }}</button>
+    @if (state.status()) {
+      <p class="text-sm" role="status">{{ state.status() }}</p>
+    }
+  </div>
+</form>
+
+@if (state.deleting(); as option) {
+  <app-modal [heading]="text('design.delete-confirm')" (closed)="state.deleting.set(null)">
+    <p class="mb-5 text-center font-semibold">{{ nameOf(option) }}</p>
+    @if (state.error()) {
+      <p class="field-error mb-3 text-center" role="alert">{{ state.error() }}</p>
+    }
+    <div class="flex justify-center gap-2">
+      <button type="button" class="btn btn-outline" (click)="state.deleting.set(null)">{{ text('manage.cancel') }}</button>
+      <button type="button" class="btn btn-primary" [disabled]="state.busy()" (click)="remove(option)">{{ text('manage.delete') }}</button>
+    </div>
+  </app-modal>
+}

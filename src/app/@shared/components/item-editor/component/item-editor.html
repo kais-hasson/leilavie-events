@@ -1,0 +1,36 @@
+<app-modal [heading]="heading()" (closed)="editor.close()">
+  <form [formRoot]="form" class="flex flex-col gap-4">
+    <div>
+      <label class="field-label" for="item-title">{{ site.text('manage.title') }}</label>
+      <input id="item-title" class="field" [formField]="form.title" />
+      @if (form.title().touched() && form.title().invalid()) {
+        <p class="field-error">{{ site.text('manage.required') }}</p>
+      }
+    </div>
+    <div>
+      <label class="field-label" for="item-description">{{ site.text('manage.description') }}</label>
+      <textarea id="item-description" rows="4" class="field" [formField]="form.description"></textarea>
+    </div>
+    @if (canUpload()) {
+      <div>
+        <label class="field-label" for="item-photo">{{ site.text('manage.photo') }}</label>
+        <div class="flex items-center gap-3">
+          @if (item(); as item) {
+            <img [src]="site.photo('item-' + item.id)" alt="" class="h-14 w-14 rounded-xl object-cover" />
+          }
+          <input id="item-photo" type="file" class="field" accept="image/jpeg,image/png,image/webp" (change)="choose($event)" />
+        </div>
+        <p class="mt-1.5 text-xs text-body/80">{{ site.text('manage.photo-help') }}</p>
+      </div>
+    }
+    @if (state.error()) {
+      <p class="field-error" role="alert">{{ state.error() }}</p>
+    }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="btn btn-outline" (click)="editor.close()">{{ site.text('manage.cancel') }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">
+        {{ site.text(form().submitting() ? 'manage.saving' : 'manage.save') }}
+      </button>
+    </div>
+  </form>
+</app-modal>

@@ -1,0 +1,7 @@
+<header class="panel flex items-center justify-between gap-3 px-4 py-2 sm:px-6">
+  <a [routerLink]="urls.page.home" class="flex min-w-0 flex-col">
+    <span class="font-app-header text-2xl tracking-wide text-heading">{{ site.text('brand.name') }}</span>
+    <span class="truncate text-xs text-body/80">{{ site.text('brand.tagline') }}</span>
+  </a>
+  <app-settings-button />
+</header>

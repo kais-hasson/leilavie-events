@@ -1,0 +1,17 @@
+<div class="section">
+  <div appScrollReveal class="flex flex-col gap-8 rounded-2xl bg-accent px-6 py-12 text-on-accent shadow-xl sm:px-12 lg:flex-row lg:items-center lg:justify-between lg:py-16">
+    <div class="flex flex-col items-start gap-4">
+      <p class="text-sm font-semibold"><app-text key="contact.eyebrow" /></p>
+      <h2 class="title text-on-accent"><app-text key="contact.heading" /></h2>
+      <p class="lead text-on-accent"><app-text key="contact.note" /></p>
+    </div>
+    <div class="flex flex-col items-start gap-5 lg:items-end">
+      <span class="edit-area inline-flex">
+        <a [href]="site.text('contact.whatsapp')" target="_blank" rel="noopener" class="btn bg-background text-accent hover:shadow-lg">{{ site.text('contact.button') }}</a>
+        <app-edit-button [texts]="['contact.button', 'contact.whatsapp']" />
+      </span>
+      <app-social-links />
+      <p><app-text key="contact.phone" /></p>
+    </div>
+  </div>
+</div>

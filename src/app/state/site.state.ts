@@ -1,0 +1,124 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { tap } from 'rxjs';
+import { PHOTOS, STARTING_SERVICES, TEXTS, TextKey } from '../config/content';
+import { API_URLS } from '../config/urls';
+import { CatalogItem, CatalogKind } from '../models/models';
+import { CatalogService } from '../services/catalog.service';
+import { ContentService } from '../services/content.service';
+import { PhotosService } from '../services/photos.service';
+
+const SLIDER_PHOTOS = PHOTOS.filter(({ slot }) => slot.startsWith('hero-')).length;
+
+/** The editable parts of the site: texts, photos, services and offers. */
+@Injectable({ providedIn: 'root' })
+export class SiteState {
+  private readonly contentApi = inject(ContentService);
+  private readonly photosApi = inject(PhotosService);
+  private readonly catalogApi = inject(CatalogService);
+
+  private readonly texts = signal<Record<string, string> | null>(null);
+  private readonly photos = signal<Record<string, number>>({});
+  private readonly items = {
+    services: signal<CatalogItem[]>(
+      STARTING_SERVICES.map(({ id, title, description }) => ({ id, title, description })),
+    ),
+    offers: signal<CatalogItem[]>([]),
+  };
+
+  /** The design texts (see DESIGN_KEYS); null until the API answered. */
+  readonly design = computed(() => {
+    const texts = this.texts();
+    return (
+      texts &&
+      Object.fromEntries(Object.entries(texts).filter(([key]) => key.startsWith('design.')))
+    );
+  });
+
+  /** The slider's photos: the built-in places, then the ones an admin added. */
+  readonly sliderSlots = computed(() => {
+    const added = Object.keys(this.photos())
+      .map((slot) => Number(/^hero-(\d+)$/.exec(slot)?.[1] ?? 0))
+      .filter((number) => number > SLIDER_PHOTOS)
+      .sort((a, b) => a - b);
+    return [...Array.from({ length: SLIDER_PHOTOS }, (_, i) => i + 1), ...added].map(
+      (n) => `hero-${n}`,
+    );
+  });
+
+  /** If the API is down, the built-in content stays on screen. */
+  load(): void {
+    const ignore = () => undefined;
+    this.loadTexts().subscribe({ error: ignore });
+    this.loadPhotos().subscribe({ error: ignore });
+    this.loadItems('services').subscribe({ error: ignore });
+    this.loadItems('offers').subscribe({ error: ignore });
+  }
+
+  text(key: TextKey): string {
+    return this.texts()?.[key] ?? TEXTS[key][1];
+  }
+
+  lines(key: TextKey): string[] {
+    return this.text(key).split('\n');
+  }
+
+  photo(slot: string): string {
+    const version = this.photos()[slot];
+    if (version) {
+      return `${API_URLS.photos.one(slot)}?v=${version}`;
+    }
+    return (
+      PHOTOS.find((photo) => photo.slot === slot)?.fallback ??
+      STARTING_SERVICES.find((service) => slot === `item-${service.id}`)?.photo ??
+      '/assets/img/li.jpg'
+    );
+  }
+
+  /** The name of a photo's place. */
+  photoLabel(slot: string): string {
+    const number = /^hero-(\d+)$/.exec(slot)?.[1];
+    return (
+      PHOTOS.find((photo) => photo.slot === slot)?.label ??
+      (number ? `${this.text('photos.slider')} ${number}` : '')
+    );
+  }
+
+  /** Slider photos an admin added can be deleted; other places go back to their built-in photo. */
+  isAdded(slot: string): boolean {
+    return slot.startsWith('hero-') && !PHOTOS.some((photo) => photo.slot === slot);
+  }
+
+  hasUpload(slot: string): boolean {
+    return slot in this.photos();
+  }
+
+  catalog(kind: CatalogKind): CatalogItem[] {
+    return this.items[kind]();
+  }
+
+  loadTexts() {
+    return this.contentApi.getAll().pipe(tap((texts) => this.texts.set(texts)));
+  }
+
+  loadPhotos() {
+    return this.photosApi.getAll().pipe(tap((photos) => this.photos.set(photos)));
+  }
+
+  loadItems(kind: CatalogKind) {
+    return this.catalogApi.getAll(kind).pipe(tap((items) => this.items[kind].set(items)));
+  }
+
+  /** A message for a failed request; `byStatus` gives page-specific ones. */
+  errorText(error: HttpErrorResponse, byStatus: Record<number, TextKey> = {}): string {
+    if (error.status === 0 || error.status >= 500) {
+      return this.text('error.unavailable');
+    }
+    const key = byStatus[error.status] ?? (error.status === 429 ? 'error.too-many' : undefined);
+    if (key) {
+      return this.text(key);
+    }
+    const message = error.error?.message;
+    return (Array.isArray(message) ? message.join('. ') : message) ?? this.text('error.generic');
+  }
+}

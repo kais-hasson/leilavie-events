@@ -1,0 +1,14 @@
+<app-modal [heading]="site.text('manage.edit-photo')" (closed)="editor.close()">
+  <div class="grid gap-4" [class.sm:grid-cols-2]="shown().length > 1">
+    @for (slot of shown(); track slot) {
+      <app-photo-card [slot]="slot" [label]="site.photoLabel(slot)" />
+    }
+    @if (slots() === 'slider') {
+      <app-photo-add />
+    }
+  </div>
+  <p class="mt-4 text-xs text-body/80">{{ site.text('manage.photo-help') }}</p>
+  <div class="mt-4 flex justify-end">
+    <button type="button" class="btn btn-outline" (click)="editor.close()">{{ site.text('manage.close') }}</button>
+  </div>
+</app-modal>

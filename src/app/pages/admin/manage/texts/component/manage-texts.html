@@ -1,0 +1,15 @@
+@if (state.error()) {
+  <p class="field-error mb-3" role="alert">{{ state.error() }}</p>
+}
+<app-data-grid [rows]="state.rows()" [columns]="columns()" [pageSize]="15" (edited)="save($event)">
+  <select
+    class="field rounded-full capitalize sm:w-52"
+    [attr.aria-label]="site.text('manage.section')"
+    (change)="state.section.set($any($event.target).value)"
+  >
+    <option value="">{{ site.text('manage.all-sections') }}</option>
+    @for (section of state.sections; track section) {
+      <option [value]="section">{{ section }}</option>
+    }
+  </select>
+</app-data-grid>

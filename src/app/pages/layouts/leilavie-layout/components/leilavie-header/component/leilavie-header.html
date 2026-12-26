@@ -1,0 +1,21 @@
+<div class="px-2 pt-2 sm:px-4">
+  <div class="panel relative flex items-center justify-between gap-4 px-3 py-2 shadow-lg sm:px-6">
+    <app-menu-dropdown compact class="flex-1 lg:hidden" [label]="site.text('menu.label')">
+      <app-site-menu vertical />
+    </app-menu-dropdown>
+    <app-site-menu class="hidden flex-1 lg:block" [items]="leftItems" />
+
+    <div class="edit-area shrink-0">
+      <a appSectionLink="home" class="flex flex-col items-center text-center">
+        <span class="font-app-header text-2xl leading-tight tracking-wide text-heading lg:text-3xl">{{ site.text('brand.name') }}</span>
+        <span class="hidden text-xs text-body/80 sm:block">{{ site.text('brand.tagline') }}</span>
+      </a>
+      <app-edit-button [texts]="['brand.name', 'brand.tagline']" place="-right-8 top-1" />
+    </div>
+
+    <div class="flex flex-1 items-center justify-end gap-5 xl:gap-7">
+      <app-site-menu class="hidden lg:block" [items]="rightItems" />
+      <app-settings-button />
+    </div>
+  </div>
+</div>

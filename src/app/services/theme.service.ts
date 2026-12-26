@@ -1,9 +1,11 @@
-import { Injectable, inject, signal } from '@angular/core';
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { PLATFORM_ID } from '@angular/core';
-import { themes, Theme, Palette } from '../config/themes';
+import { Injectable, PLATFORM_ID, effect, inject } from '@angular/core';
+import { wcagContrast } from 'culori';
+import { Palette, Theme } from '../config/themes';
+import { ThemeState } from '../state/theme.state';
 
 const THEME_STORAGE_KEY = 'leilavie-theme';
+const DESIGN_STORAGE_KEY = 'leilavie-design';
 
 @Injectable({
   providedIn: 'root',
@@ -11,51 +13,45 @@ const THEME_STORAGE_KEY = 'leilavie-theme';
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  private readonly initialThemeName = this.readStoredThemeName();
-  private readonly currentTheme = signal<Theme>(themes[this.initialThemeName]);
-  private readonly currentThemeName = signal<keyof typeof themes>(this.initialThemeName);
-  readonly theme = this.currentTheme.asReadonly();
-  readonly themeName = this.currentThemeName.asReadonly();
+  private readonly state = inject(ThemeState);
+
   constructor() {
-    this.applyTheme(this.currentTheme());
-  }
-  setTheme(themeName: keyof typeof themes): void {
-    const selectedTheme = themes[themeName];
-
-    if (!selectedTheme) {
-      return;
-    }
-
-    this.currentTheme.set(selectedTheme);
-    this.currentThemeName.set(themeName);
-    this.applyTheme(selectedTheme);
-    this.storeThemeName(themeName);
-  }
-
-  private readStoredThemeName(): keyof typeof themes {
-    if (!this.isBrowser) {
-      return 'default';
-    }
-
+    this.state.chosen.set(this.read(THEME_STORAGE_KEY));
     try {
-      const stored = localStorage.getItem(THEME_STORAGE_KEY);
-      if (stored && stored in themes) {
-        return stored as keyof typeof themes;
-      }
+      // The design of the last visit, so its colors show before the API answers.
+      this.state.design.set(JSON.parse(this.read(DESIGN_STORAGE_KEY) || '{}'));
+    } catch {
+      /* not readable: the API's answer replaces it */
+    }
+    this.applyTheme(this.state.current().theme);
+    effect(() => this.applyTheme(this.state.current().theme));
+  }
+
+  setTheme(id: string): void {
+    this.state.chosen.set(id);
+    this.store(THEME_STORAGE_KEY, id);
+  }
+
+  /** The themes and choices saved by an admin. */
+  setDesign(design: Record<string, string>): void {
+    this.state.design.set(design);
+    this.store(DESIGN_STORAGE_KEY, JSON.stringify(design));
+  }
+
+  private read(key: string): string {
+    try {
+      return (this.isBrowser && localStorage.getItem(key)) || '';
     } catch {
       /* localStorage unavailable (e.g. private mode) */
+      return '';
     }
-
-    return 'default';
   }
 
-  private storeThemeName(themeName: keyof typeof themes): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
+  private store(key: string, value: string): void {
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, themeName);
+      if (this.isBrowser) {
+        localStorage.setItem(key, value);
+      }
     } catch {
       /* localStorage unavailable (e.g. private mode) */
     }
@@ -67,6 +63,7 @@ export class ThemeService {
     this.applyPalette(root, 'primary', theme.primary);
     this.applyPalette(root, 'secondary', theme.secondary);
 
+    this.applyReadableColors(root, theme);
     root.style.setProperty('--app-background', theme.background);
     root.style.setProperty('--app-background-image', theme.backgroundImage);
     root.style.setProperty('--app-text', theme.text);
@@ -76,6 +73,35 @@ export class ThemeService {
     root.style.setProperty('--app-font-family-secondary', theme.fontFamilySecondary);
     root.style.setProperty('--app-font-size', theme.fontSize);
     root.style.setProperty('--app-header-font-size', theme.headerFontSize);
+  }
+
+  /** Text shades of the theme that can be read on its background, light or dark. */
+  private applyReadableColors(root: HTMLElement, { primary, secondary, ...theme }: Theme): void {
+    const pick = (shades: string[], on: string, contrast: number) =>
+      shades.find((shade) => wcagContrast(shade, on) >= contrast) ??
+      shades.reduce((a, b) => (wcagContrast(a, on) > wcagContrast(b, on) ? a : b));
+    const accent = pick(
+      [
+        secondary[500],
+        secondary[600],
+        secondary[700],
+        secondary[300],
+        secondary[200],
+        secondary[100],
+      ],
+      theme.background,
+      4.5,
+    );
+    root.style.setProperty('--app-heading', pick([primary[900], primary[50]], theme.background, 7));
+    root.style.setProperty(
+      '--app-body',
+      pick([secondary[700], secondary[50]], theme.background, 7),
+    );
+    root.style.setProperty('--app-accent', accent);
+    root.style.setProperty(
+      '--app-on-accent',
+      pick([theme.buttonTextColor, '#ffffff', secondary[950]], accent, 4.5),
+    );
   }
 
   private applyPalette(root: HTMLElement, name: string, palette: Palette): void {

@@ -1,0 +1,48 @@
+<div class="page">
+  <div class="flex w-full flex-col gap-6 px-2 py-2 sm:px-4">
+    <app-top-bar class="sticky top-2 z-30 block" />
+
+    <main class="panel mx-auto w-full max-w-4xl p-6 sm:p-8">
+      @if (auth.user(); as user) {
+        <div class="flex items-center gap-4">
+          <span class="avatar"><app-line-icon name="user" /></span>
+          <div class="min-w-0">
+            <h1 class="title text-3xl lg:text-4xl">{{ user.name }}</h1>
+            <p class="truncate text-sm text-body/80">{{ user.email }}</p>
+          </div>
+        </div>
+
+        <div class="row-card mt-6">
+          <p class="text-sm">
+            {{ site.text(user.emailVerified ? 'account.verified' : 'account.unverified') }}
+          </p>
+          @if (state.resent()) {
+            <p class="text-sm" role="status">{{ site.text('account.resent') }}</p>
+          } @else if (!user.emailVerified) {
+            <button type="button" class="btn btn-primary" (click)="resend()">
+              {{ site.text('account.resend') }}
+            </button>
+          }
+        </div>
+
+        @if (state.error()) {
+          <p class="field-error" role="alert">{{ state.error() }}</p>
+        }
+
+        @if (auth.can('bookings.create')) {
+          <h2 class="card-title mb-3 mt-8 text-2xl">
+            {{ site.text('account.appointments') }}
+          </h2>
+          <app-data-grid
+            [rows]="appointments.mine()"
+            [columns]="columns()"
+            [emptyText]="site.text('account.none')"
+          />
+          <a [routerLink]="urls.page.appointment" class="btn btn-primary mt-4">{{
+            site.text('account.book')
+          }}</a>
+        }
+      }
+    </main>
+  </div>
+</div>

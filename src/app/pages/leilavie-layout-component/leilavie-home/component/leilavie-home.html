@@ -1,0 +1,21 @@
+<div class="section grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-10">
+  <div appScrollReveal class="flex flex-col items-start gap-6">
+    <p class="eyebrow"><app-text key="home.eyebrow" /></p>
+    <h1 class="title-large"><app-text key="home.heading" /></h1>
+    <p class="lead"><app-text key="home.description" /></p>
+    <div class="flex flex-wrap gap-3 pt-2">
+      <span class="edit-area inline-flex">
+        <a appSectionLink="our-services" class="btn btn-primary">{{ site.text('home.explore') }}<app-line-icon name="arrow-right" /></a>
+        <app-edit-button [texts]="['home.explore']" />
+      </span>
+      <a appSectionLink="contact-us" class="btn btn-outline">{{ site.text('contact.button') }}</a>
+    </div>
+  </div>
+
+  <div class="edit-area min-w-0">
+    @for (images of [state.images()]; track images.join()) {
+      <app-image-slider-animations [images]="images" />
+    }
+    <app-edit-button slider place="right-2 top-2" />
+  </div>
+</div>

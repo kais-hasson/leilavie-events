@@ -1,0 +1,63 @@
+<div class="page">
+  <div class="flex w-full flex-col gap-3 px-2 py-2 sm:px-4">
+    <app-top-bar />
+
+    <!-- Phones: the menu is a dropdown -->
+    <div class="panel relative z-20 p-2 lg:hidden">
+      @if (state.active(); as tab) {
+        <app-menu-dropdown [label]="site.text(tab.title)" [icon]="tab.icon">
+          <ng-container [ngTemplateOutlet]="menu" />
+        </app-menu-dropdown>
+      }
+    </div>
+
+    <div class="flex flex-col gap-3 lg:flex-row lg:items-start">
+      <aside class="panel hidden p-3 lg:sticky lg:top-2 lg:block lg:min-h-[calc(100vh-7rem)] lg:w-64 lg:shrink-0">
+        <p class="px-4 pb-2 pt-3 text-sm font-semibold text-body/80">{{ site.text('manage.menu') }}</p>
+        <ng-container [ngTemplateOutlet]="menu" />
+      </aside>
+
+      <main class="flex min-w-0 flex-1 flex-col gap-3">
+        @if (state.active(); as tab) {
+          <section class="panel flex items-center gap-4 px-5 py-4">
+            <span class="tile"><app-line-icon [name]="tab.icon" /></span>
+            <div>
+              <h1 class="font-app-header text-2xl text-heading">{{ site.text(tab.title) }}</h1>
+              <p class="text-sm text-body/80">{{ site.text(tab.help) }}</p>
+            </div>
+          </section>
+
+          @switch (tab.id) {
+            @case ('dashboard') { <app-manage-dashboard /> }
+            @case ('prices') { <app-manage-prices class="panel block p-5" /> }
+            @case ('appointments') { <app-manage-appointments class="panel block p-5" /> }
+            @case ('photos') { <app-manage-photos class="panel block p-5" /> }
+            @case ('offers') { <app-manage-catalog class="panel block p-5" kind="offers" /> }
+            @case ('services') { <app-manage-catalog class="panel block p-5" kind="services" /> }
+            @case ('texts') { <app-manage-texts class="panel block p-5" /> }
+            @case ('design') { <app-manage-design class="panel block p-5" /> }
+            @case ('users') { <app-manage-users class="panel block p-5" /> }
+            @case ('privileges') { <app-manage-privileges /> }
+          }
+        }
+      </main>
+    </div>
+  </div>
+</div>
+
+<ng-template #menu>
+  <nav class="flex flex-col gap-1" [attr.aria-label]="site.text('manage.menu')">
+    @for (tab of state.tabs(); track tab.id) {
+      <button
+        type="button"
+        class="nav-item"
+        [class.is-active]="state.active()?.id === tab.id"
+        [attr.aria-current]="state.active()?.id === tab.id ? 'page' : null"
+        (click)="state.open(tab.id)"
+      >
+        <app-line-icon [name]="tab.icon" />
+        {{ site.text(tab.title) }}
+      </button>
+    }
+  </nav>
+</ng-template>

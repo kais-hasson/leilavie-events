@@ -1,0 +1,4 @@
+@for (line of site.lines(key()); track $index) {
+  <span class="block">{{ line }}</span>
+}
+<app-edit-button [texts]="[key()]" />

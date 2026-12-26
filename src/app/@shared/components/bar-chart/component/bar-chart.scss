@@ -1,0 +1,185 @@
+/* A white sheet in every theme, so the bar colors always stand out from it. */
+.chart {
+  padding: 1.25rem;
+  border: 1px solid rgb(0 0 0 / 10%);
+  border-radius: 1rem;
+  background: #fff;
+  color: #666;
+  font:
+    0.75rem / 1.4 system-ui,
+    sans-serif;
+}
+
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+
+  strong {
+    color: #191919;
+    font-size: 1rem;
+  }
+}
+
+.legend {
+  display: flex;
+  gap: 1rem;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+  }
+}
+
+.plot {
+  position: relative;
+  height: 14rem;
+  margin-left: 3rem;
+}
+
+.tick {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid #ececec;
+
+  &.zero {
+    border-color: #bbb;
+  }
+
+  span {
+    position: absolute;
+    right: calc(100% + 0.5rem);
+    transform: translateY(-50%);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.bands {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.band {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+  outline-offset: -2px;
+
+  &:hover,
+  &:focus-visible {
+    background: rgb(0 0 0 / 5%);
+
+    .tip {
+      visibility: visible;
+    }
+  }
+}
+
+.bars {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  width: 76%;
+}
+
+.slot {
+  position: relative;
+  flex: 1;
+  max-width: 24px;
+
+  i {
+    position: absolute;
+    inset-inline: 0;
+    border-radius: 4px 4px 0 0;
+
+    &.below {
+      border-radius: 0 0 4px 4px;
+    }
+  }
+}
+
+.tip {
+  position: absolute;
+  bottom: calc(100% - 2.5rem);
+  left: 50%;
+  z-index: 5;
+  visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 0.6rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  pointer-events: none;
+
+  &.start {
+    left: 0;
+    transform: none;
+  }
+
+  &.end {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+
+  b,
+  strong {
+    color: #191919;
+  }
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  i {
+    width: 0.8rem;
+    height: 3px;
+  }
+}
+
+.labels {
+  display: flex;
+  margin: 0.5rem 0 0 3rem;
+
+  span {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .chart {
+    padding: 1rem 0.75rem;
+  }
+
+  .labels {
+    font-size: 0.625rem;
+  }
+
+  .bars {
+    gap: 1px;
+    width: 92%;
+  }
+}

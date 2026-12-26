@@ -1,0 +1,40 @@
+<app-auth-shell [eyebrow]="site.text('auth.eyebrow')" [heading]="site.text('auth.signup-title')">
+  <form [formRoot]="form" class="flex flex-col gap-4">
+    <div>
+      <label class="field-label" for="name">{{ site.text('auth.name') }}</label>
+      <input id="name" type="text" autocomplete="name" class="field" [formField]="form.name" />
+      @if (form.name().touched() && form.name().invalid()) {
+        <p class="field-error">{{ site.text('auth.name-error') }}</p>
+      }
+    </div>
+
+    <div>
+      <label class="field-label" for="email">{{ site.text('auth.email') }}</label>
+      <input id="email" type="email" autocomplete="email" class="field" [formField]="form.email" />
+      @if (form.email().touched() && form.email().invalid()) {
+        <p class="field-error">{{ site.text('auth.email-error') }}</p>
+      }
+    </div>
+
+    <div>
+      <label class="field-label" for="password">{{ site.text('auth.password') }}</label>
+      <input id="password" type="password" autocomplete="new-password" class="field" [formField]="form.password" />
+      @if (form.password().touched() && form.password().invalid()) {
+        <p class="field-error">{{ site.text('auth.password-length') }}</p>
+      }
+    </div>
+
+    @if (state.error()) {
+      <p class="field-error text-center" role="alert">{{ state.error() }}</p>
+    }
+
+    <button type="submit" class="btn btn-primary btn-block" [disabled]="form().submitting()">
+      {{ site.text(form().submitting() ? 'auth.signing-up' : 'auth.sign-up') }}
+    </button>
+  </form>
+
+  <p class="mt-6 text-center text-sm text-body/80">
+    {{ site.text('auth.have-account') }}
+    <a [routerLink]="urls.page.login" queryParamsHandling="preserve" class="font-semibold text-accent underline">{{ site.text('auth.sign-in') }}</a>
+  </p>
+</app-auth-shell>

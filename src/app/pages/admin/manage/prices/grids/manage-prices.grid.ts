@@ -1,0 +1,61 @@
+import { formatDate } from '@angular/common';
+import { ColDef } from 'ag-grid-community';
+import { actionsColumn } from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import { TextKey } from '../../../../../config/content';
+import { Finance } from '../../../../../models/models';
+import { money, profitOf } from '../../../../../utils/money';
+
+export function priceColumns(
+  text: (key: TextKey) => string,
+  /** Missing when the signed-in user may only look. */
+  edit?: (row: Finance) => void,
+): ColDef<Finance>[] {
+  const amount = (name: TextKey, value: (row: Finance) => number | null): ColDef<Finance> => ({
+    colId: name,
+    headerName: text(name),
+    minWidth: 110,
+    type: 'rightAligned',
+    cellClass: ['ag-right-aligned-cell', 'font-sans'],
+    valueGetter: ({ data }) => (data && data.priceCents !== null ? value(data) : null),
+    valueFormatter: ({ value }) => (value === null ? '—' : money(value)),
+  });
+  const columns: ColDef<Finance>[] = [
+    {
+      field: 'date',
+      headerName: text('manage.date'),
+      sort: 'desc',
+      minWidth: 150,
+      valueFormatter: ({ value }) => formatDate(value, 'mediumDate', 'en-US'),
+    },
+    { field: 'customerName', headerName: text('manage.customer') },
+    amount('prices.price', (row) => row.priceCents),
+    amount('prices.tax', (row) => row.taxCents),
+    amount('prices.spent', (row) => row.spentCents),
+    amount('prices.profit', profitOf),
+    {
+      field: 'attended',
+      headerName: text('prices.attended'),
+      minWidth: 90,
+      valueFormatter: ({ value }) => text(value ? 'prices.yes' : 'prices.no'),
+    },
+  ];
+  if (edit) {
+    columns.push(
+      actionsColumn(140, [
+        {
+          text: text('prices.add'),
+          icon: 'plus',
+          visible: (row) => row.priceCents === null,
+          click: edit,
+        },
+        {
+          text: text('manage.edit'),
+          icon: 'pencil-square',
+          visible: (row) => row.priceCents !== null,
+          click: edit,
+        },
+      ]),
+    );
+  }
+  return columns;
+}

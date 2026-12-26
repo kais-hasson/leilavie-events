@@ -1,0 +1,6 @@
+<div class="card-grid is-small">
+  @for (photo of state.slots(); track photo.slot) {
+    <app-photo-card [slot]="photo.slot" [label]="photo.label" />
+  }
+  <app-photo-add />
+</div>

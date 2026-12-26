@@ -5,6 +5,8 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 import express from 'express';
+import { request as httpRequest } from 'node:http';
+import { request as httpsRequest } from 'node:https';
 import { join } from 'node:path';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
@@ -14,16 +16,26 @@ const angularApp = new AngularNodeAppEngine();
 
 
 /**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
+ * Forward /api to the backend named by API_URL, so the session cookie stays on this origin.
  */
+const apiUrl = process.env['API_URL'];
+
+if (apiUrl) {
+  app.use('/api', (req, res) => {
+    const target = new URL(req.originalUrl, apiUrl);
+    const send = target.protocol === 'https:' ? httpsRequest : httpRequest;
+    const proxyRequest = send(
+      target,
+      { method: req.method, headers: { ...req.headers, host: target.host } },
+      (proxyResponse) => {
+        res.writeHead(proxyResponse.statusCode ?? 502, proxyResponse.headers);
+        proxyResponse.pipe(res);
+      },
+    );
+    proxyRequest.on('error', () => res.sendStatus(502));
+    req.pipe(proxyRequest);
+  });
+}
 
 /**
  * Serve static files from /browser

@@ -1,0 +1,113 @@
+@if (state.error()) {
+  <p class="field-error" role="alert">{{ state.error() }}</p>
+}
+<div class="flex flex-wrap gap-3">
+  <select
+    class="field w-auto"
+    [attr.aria-label]="site.text('dashboard.year')"
+    (change)="state.year.set($any($event.target).value)"
+  >
+    <option value="" [selected]="!state.year()">{{ site.text('dashboard.all-years') }}</option>
+    @for (year of state.years(); track year) {
+      <option [value]="year" [selected]="year === state.year()">{{ year }}</option>
+    }
+  </select>
+  @if (state.year()) {
+    <select
+      class="field w-auto"
+      [attr.aria-label]="site.text('dashboard.month')"
+      (change)="state.month.set($any($event.target).value)"
+    >
+      <option value="">{{ site.text('dashboard.all-months') }}</option>
+      @for (month of state.months; track month.value) {
+        <option [value]="month.value" [selected]="month.value === state.month()">
+          {{ month.name }}
+        </option>
+      }
+    </select>
+  }
+</div>
+
+<div class="grid gap-3 lg:grid-cols-[1fr_2fr]">
+  <div class="panel flex flex-col justify-center p-6">
+    <p class="font-semibold">{{ site.text('dashboard.profit') }}</p>
+    <strong class="figure-large my-1 break-words">{{ money(state.total().profit) }}</strong>
+    <p class="text-sm text-body/85">{{ site.text('dashboard.profit-help') }}</p>
+  </div>
+  <div class="grid gap-3 sm:grid-cols-3">
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="banknotes" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.received')
+        }}<strong class="figure block">{{ money(state.total().received) }}</strong>
+      </p>
+    </div>
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="currency-dollar" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.spent')
+        }}<strong class="figure block">{{ money(state.total().spent) }}</strong>
+      </p>
+    </div>
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="receipt-percent" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.taxes')
+        }}<strong class="figure block">{{ money(state.total().taxes) }}</strong>
+      </p>
+    </div>
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="calendar-days" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.accepted')
+        }}<strong class="figure block">{{ state.total().accepted }}</strong>
+      </p>
+    </div>
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="check-badge" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.went')
+        }}<strong class="figure block">{{ state.total().went }}</strong>
+      </p>
+    </div>
+    <div class="panel flex items-center gap-4 p-4">
+      <span class="tile"><app-line-icon name="information-circle" /></span>
+      <p class="text-sm text-body/85">
+        {{ site.text('dashboard.waiting')
+        }}<strong class="figure block">{{ state.total().waiting }}</strong>
+      </p>
+    </div>
+  </div>
+</div>
+
+@if (state.total().unpriced) {
+  <button type="button" class="pick-item" (click)="manage.open('prices')">
+    <span class="tile"><app-line-icon name="pencil-square" /></span>
+    <span class="flex-1"
+      >{{ site.text('dashboard.unpriced') }}:
+      <strong class="font-sans">{{ state.total().unpriced }}</strong></span
+    >
+    <app-line-icon name="arrow-right" />
+  </button>
+}
+
+<div class="grid gap-3 xl:grid-cols-2">
+  <app-bar-chart
+    [heading]="site.text('dashboard.money')"
+    [labels]="state.labels()"
+    [series]="state.moneySeries()"
+    [format]="money"
+    [short]="shortMoney"
+  />
+  <app-bar-chart
+    [heading]="site.text('dashboard.profit-chart')"
+    [labels]="state.labels()"
+    [series]="state.profitSeries()"
+    [format]="money"
+    [short]="shortMoney"
+  />
+</div>
+
+<div class="panel p-5">
+  <app-data-grid [rows]="state.periods()" [columns]="columns()" [pageSize]="12" />
+</div>

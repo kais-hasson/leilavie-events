@@ -1,0 +1,21 @@
+<div class="page lg:grid lg:grid-cols-2">
+  <div class="hidden lg:sticky lg:top-0 lg:block lg:h-screen">
+    <img [src]="site.photo('sign-in')" alt="" class="h-full w-full object-cover" />
+  </div>
+
+  <div class="flex min-h-screen flex-col px-5 py-4 sm:px-8">
+    <header class="flex items-center justify-between gap-4">
+      <a [routerLink]="urls.page.home" class="flex flex-col">
+        <span class="font-app-header text-2xl tracking-wide text-heading">{{ site.text('brand.name') }}</span>
+        <span class="text-xs text-body/80">{{ site.text('brand.tagline') }}</span>
+      </a>
+      <app-settings-button />
+    </header>
+
+    <main class="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
+      <p class="eyebrow">{{ eyebrow() }}</p>
+      <h1 class="title mb-8 mt-3">{{ heading() }}</h1>
+      <ng-content />
+    </main>
+  </div>
+</div>
