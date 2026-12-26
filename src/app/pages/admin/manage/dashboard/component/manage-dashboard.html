@@ -34,43 +34,43 @@
     <strong class="figure-large my-1 break-words">{{ money(state.total().profit) }}</strong>
     <p class="text-sm text-body/85">{{ site.text('dashboard.profit-help') }}</p>
   </div>
-  <div class="grid gap-3 sm:grid-cols-3">
-    <div class="panel flex items-center gap-4 p-4">
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="banknotes" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.received')
         }}<strong class="figure block">{{ money(state.total().received) }}</strong>
       </p>
     </div>
-    <div class="panel flex items-center gap-4 p-4">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="currency-dollar" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.spent')
         }}<strong class="figure block">{{ money(state.total().spent) }}</strong>
       </p>
     </div>
-    <div class="panel flex items-center gap-4 p-4">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="receipt-percent" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.taxes')
         }}<strong class="figure block">{{ money(state.total().taxes) }}</strong>
       </p>
     </div>
-    <div class="panel flex items-center gap-4 p-4">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="calendar-days" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.accepted')
         }}<strong class="figure block">{{ state.total().accepted }}</strong>
       </p>
     </div>
-    <div class="panel flex items-center gap-4 p-4">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="check-badge" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.went')
         }}<strong class="figure block">{{ state.total().went }}</strong>
       </p>
     </div>
-    <div class="panel flex items-center gap-4 p-4">
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
       <span class="tile"><app-line-icon name="information-circle" /></span>
       <p class="text-sm text-body/85">
         {{ site.text('dashboard.waiting')
@@ -108,6 +108,6 @@
   />
 </div>
 
-<div class="panel p-5">
-  <app-data-grid [rows]="state.periods()" [columns]="columns()" [pageSize]="12" />
+<div class="panel p-3 sm:p-5">
+  <app-data-grid [rows]="state.periods()" [columns]="columns()" [pageSize]="12" [cards]="false" />
 </div>

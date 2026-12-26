@@ -29,7 +29,14 @@ export type Permission = 'bookings.create' | (typeof ASSIGNABLE_PERMISSIONS)[num
 export const EDITABLE_ROLES = ['MANAGER', 'EMPLOYEE'] as const;
 export type EditableRole = (typeof EDITABLE_ROLES)[number];
 
-export interface User {
+/** How to reach a customer, and where. */
+export interface Contact {
+  phone: string;
+  address: string;
+}
+
+/** The contact details are empty in accounts older than those fields. */
+export interface User extends Contact {
   id: string;
   email: string;
   name: string;
@@ -47,7 +54,7 @@ export interface LoginRequest {
   password: string;
 }
 
-export interface SignupRequest extends LoginRequest {
+export interface SignupRequest extends LoginRequest, Contact {
   name: string;
 }
 
@@ -58,6 +65,8 @@ export interface Appointment {
   status: 'pending' | 'approved' | 'rejected';
   customerName?: string;
   customerEmail?: string;
+  customerPhone?: string;
+  customerAddress?: string;
 }
 
 export type CatalogKind = 'services' | 'offers';

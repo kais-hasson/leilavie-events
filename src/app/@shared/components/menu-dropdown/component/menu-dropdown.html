@@ -1,14 +1,21 @@
 <button
   type="button"
-  [class]="compact() ? 'btn-icon' : 'nav-item is-active'"
+  [class]="compact() ? 'btn-icon' : 'dropdown-button panel'"
   [attr.aria-expanded]="open()"
   [attr.aria-label]="compact() ? label() : null"
   (click)="open.set(!open())"
 >
-  <app-line-icon [name]="compact() && open() ? 'x-mark' : icon()" />
-  @if (!compact()) {
-    <span class="flex-1">{{ label() }}</span>
-    <app-line-icon name="chevron-down" class="transition-transform duration-200" [class.rotate-180]="open()" />
+  @if (compact()) {
+    <app-line-icon [name]="open() ? 'x-mark' : icon()" />
+  } @else {
+    <span class="tile"><app-line-icon [name]="icon()" /></span>
+    <span class="min-w-0 flex-1">
+      @if (caption()) {
+        <span class="block text-xs text-body/80">{{ caption() }}</span>
+      }
+      <span class="block truncate font-app-header text-2xl leading-tight text-heading">{{ label() }}</span>
+    </span>
+    <app-line-icon name="chevron-down" class="mr-1 text-accent transition-transform duration-200" [class.rotate-180]="open()" />
   }
 </button>
 @if (open()) {

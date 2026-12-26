@@ -24,6 +24,8 @@ export function userColumns(
   const columns: ColDef<User>[] = [
     { field: 'name', headerName: text('manage.name') },
     { field: 'email', headerName: text('manage.email'), minWidth: 200 },
+    { field: 'phone', headerName: text('auth.phone'), minWidth: 160 },
+    { field: 'address', headerName: text('auth.address'), minWidth: 200, tooltipField: 'address' },
     {
       colId: 'role',
       headerName: text('manage.role'),

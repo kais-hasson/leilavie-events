@@ -25,6 +25,13 @@ export function appointmentColumns(
     },
     { field: 'customerName', headerName: text('manage.customer') },
     { field: 'customerEmail', headerName: text('manage.email'), minWidth: 200 },
+    { field: 'customerPhone', headerName: text('auth.phone'), minWidth: 160 },
+    {
+      field: 'customerAddress',
+      headerName: text('auth.address'),
+      minWidth: 200,
+      tooltipField: 'customerAddress',
+    },
     { field: 'note', headerName: text('manage.note'), tooltipField: 'note' },
     {
       field: 'status',

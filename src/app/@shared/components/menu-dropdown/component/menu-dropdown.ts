@@ -13,6 +13,8 @@ import { LineIcon } from '../../line-icon/component/line-icon';
 export class MenuDropdown {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   readonly label = input.required<string>();
+  /** Small text above the label. */
+  readonly caption = input('');
   readonly icon = input<IconName>('bars-3');
   /** Only the icon, for a header. */
   readonly compact = input(false, { transform: booleanAttribute });
