@@ -1,4 +1,4 @@
-<div class="carousel-container" (touchstart)="touch($event)" (touchend)="swipe($event)">
+<div class="carousel-container" (appSwipe)="$event === 1 ? next() : previous()">
 
   <!-- SLOT 0 -->
   <div
@@ -6,7 +6,7 @@
     class="contact-carousel-item position-left"
   >
     @if (state.slot0Image()) {
-      <img
+      <img appPhotoRetry
         [src]="state.slot0Image()"
         alt=""
         class="carousel-image"
@@ -20,7 +20,7 @@
     class="contact-carousel-item position-center"
   >
     @if (state.slot1Image()) {
-      <img
+      <img appPhotoRetry
         [src]="state.slot1Image()"
         alt=""
         class="carousel-image"
@@ -34,7 +34,7 @@
     class="contact-carousel-item position-right"
   >
     @if (state.slot2Image()) {
-      <img
+      <img appPhotoRetry
         [src]="state.slot2Image()"
         alt=""
         class="carousel-image"
@@ -48,7 +48,7 @@
     class="contact-carousel-item position-outside-left"
   >
     @if (state.slot3Image()) {
-      <img
+      <img appPhotoRetry
         [src]="state.slot3Image()"
         alt=""
         class="carousel-image"

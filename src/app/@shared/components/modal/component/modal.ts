@@ -24,6 +24,8 @@ export class Modal {
   readonly heading = input.required<string>();
   /** A panel along the right edge, instead of a box in the middle. */
   readonly side = input(false, { transform: booleanAttribute });
+  /** More room, for photos. */
+  readonly wide = input(false, { transform: booleanAttribute });
   /** The user wants it closed: the close button, Escape, or a press outside a side panel. */
   readonly closed = output<void>();
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');

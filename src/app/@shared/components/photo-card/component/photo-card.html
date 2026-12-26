@@ -1,5 +1,5 @@
 <div class="card">
-  <div class="card-media aspect-[4/3]"><img [src]="site.photo(slot())" alt="" /></div>
+  <div class="card-media aspect-[4/3]"><img appPhotoRetry [src]="site.photo(slot())" alt="" /></div>
   <div class="card-body items-stretch text-center">
     <span class="text-sm font-semibold">{{ label() }}</span>
     @if (state.error()) {

@@ -6,6 +6,44 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <style>
+    /* The ready-made page shows the first layout; wait when the visitor chose another */
+    .app-wait app-root { visibility: hidden; }
+  </style>
+  <script>
+    /* Before anything is drawn: the look of the last visit (saved by ThemeService and SettingsState) */
+    (function () {
+      var root = document.documentElement;
+      var fonts = [
+        'https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap',
+        'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap',
+      ];
+      try {
+        var look = JSON.parse(localStorage.getItem('leilavie-look') || 'null');
+        if (look) {
+          root.style.cssText = look.css;
+          fonts = look.fonts;
+        }
+        if (localStorage.getItem('leilavie-corners') === 'square') root.classList.add('square');
+        if (
+          localStorage.getItem('leilavie-layout') === 'public' ||
+          localStorage.getItem('leilavie-navigation-mode') === 'pages'
+        ) {
+          root.classList.add('app-wait');
+          /* In case the app cannot start */
+          setTimeout(function () { root.classList.remove('app-wait'); }, 8000);
+        }
+      } catch (error) {
+        /* No storage: the first look stays */
+      }
+      fonts.forEach(function (url) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = url;
+        document.head.appendChild(link);
+      });
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

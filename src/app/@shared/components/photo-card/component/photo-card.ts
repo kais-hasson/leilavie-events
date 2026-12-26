@@ -3,13 +3,14 @@ import { Component, inject, input } from '@angular/core';
 import { Observable } from 'rxjs';
 import { AuthState } from '../../../../state/auth.state';
 import { SiteState } from '../../../../state/site.state';
+import { PhotoRetryDirective } from '../../../directives/photo-retry.directive';
 import { LineIcon } from '../../line-icon/component/line-icon';
 import { PhotoCardService } from '../services/photo-card.service';
 import { PhotoCardState } from '../states/photo-card.state';
 
 /** One replaceable photo, with its buttons. */
 @Component({
-  imports: [LineIcon],
+  imports: [LineIcon, PhotoRetryDirective],
   providers: [PhotoCardService, PhotoCardState],
   selector: 'app-photo-card',
   styleUrl: './photo-card.scss',

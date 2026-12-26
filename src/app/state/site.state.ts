@@ -75,6 +75,23 @@ export class SiteState {
     );
   }
 
+  /**
+   * The places of an item's photos: `item-<id>`, then the added ones, oldest first. An item
+   * without photos has only the first place, which shows a built-in photo.
+   */
+  itemSlots(id: string): string[] {
+    const first = `item-${id}`;
+    const added = Object.keys(this.photos())
+      .filter((slot) => slot.startsWith(`${first}-`))
+      .sort((a, b) => Number(a.slice(first.length + 1)) - Number(b.slice(first.length + 1)));
+    return this.hasUpload(first) || !added.length ? [first, ...added] : added;
+  }
+
+  /** The photo on an item's card. */
+  itemPhoto(id: string): string {
+    return this.photo(this.itemSlots(id)[0]);
+  }
+
   /** The name of a photo's place. */
   photoLabel(slot: string): string {
     const number = /^hero-(\d+)$/.exec(slot)?.[1];
@@ -84,9 +101,12 @@ export class SiteState {
     );
   }
 
-  /** Slider photos an admin added can be deleted; other places go back to their built-in photo. */
+  /** Added photos can be deleted; other places go back to their built-in photo. */
   isAdded(slot: string): boolean {
-    return slot.startsWith('hero-') && !PHOTOS.some((photo) => photo.slot === slot);
+    return (
+      !PHOTOS.some((photo) => photo.slot === slot) &&
+      !STARTING_SERVICES.some((service) => slot === `item-${service.id}`)
+    );
   }
 
   hasUpload(slot: string): boolean {
