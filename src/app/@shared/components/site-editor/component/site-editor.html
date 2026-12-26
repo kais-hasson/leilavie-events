@@ -1,0 +1,8 @@
+@if (editor.request(); as request) {
+  @switch (request.type) {
+    @case ('texts') { <app-text-editor [keys]="request.keys" /> }
+    @case ('photos') { <app-photo-editor [slots]="request.slots" /> }
+    @case ('item') { <app-item-editor [kind]="request.kind" [item]="request.item" /> }
+    @case ('remove') { <app-item-remover [kind]="request.kind" [item]="request.item" /> }
+  }
+}

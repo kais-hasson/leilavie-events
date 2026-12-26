@@ -1,0 +1,27 @@
+<div class="mb-3 flex flex-wrap items-center gap-3">
+  <label class="search-box">
+    <app-line-icon name="magnifying-glass" />
+    <input type="search" [placeholder]="site.text('manage.find')" [attr.aria-label]="site.text('manage.find')" (input)="search.set($any($event.target).value)" />
+  </label>
+  <ng-content />
+</div>
+<ag-grid-angular
+  class="block w-full"
+  [class.has-rows]="rows().length"
+  domLayout="autoHeight"
+  [theme]="theme"
+  [rowData]="rows()"
+  [columnDefs]="columns()"
+  [defaultColDef]="defaultColumn"
+  [getRowId]="rowId"
+  [quickFilterText]="search()"
+  [localeText]="localeText()"
+  [pagination]="true"
+  [paginationPageSize]="pageSize()"
+  [paginationPageSizeSelector]="false"
+  [suppressPaginationPanel]="rows().length <= pageSize()"
+  [popupParent]="popupParent"
+  [readOnlyEdit]="true"
+  [stopEditingWhenCellsLoseFocus]="true"
+  (cellEditRequest)="edited.emit($event)"
+/>

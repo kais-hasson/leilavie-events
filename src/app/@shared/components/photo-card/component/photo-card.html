@@ -1,0 +1,19 @@
+<div class="card">
+  <div class="card-media aspect-[4/3]"><img [src]="site.photo(slot())" alt="" /></div>
+  <div class="card-body items-stretch text-center">
+    <span class="text-sm font-semibold">{{ label() }}</span>
+    @if (state.error()) {
+      <p class="field-error" role="alert">{{ state.error() }}</p>
+    }
+    @if (auth.can('photos.update')) {
+      <label class="btn btn-primary mt-auto cursor-pointer focus-within:outline-2 focus-within:outline-offset-2">
+        <app-line-icon name="photo" />
+        {{ site.text(state.busy() ? 'manage.uploading' : 'manage.change') }}
+        <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" [disabled]="state.busy()" (change)="upload($event)" />
+      </label>
+    }
+    @if (auth.can('photos.delete') && site.hasUpload(slot())) {
+      <button type="button" class="btn btn-outline" [disabled]="state.busy()" (click)="restore()">{{ site.text(site.isAdded(slot()) ? 'manage.delete' : 'manage.restore') }}</button>
+    }
+  </div>
+</div>

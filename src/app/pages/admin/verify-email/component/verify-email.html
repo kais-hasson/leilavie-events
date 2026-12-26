@@ -1,0 +1,10 @@
+<app-auth-shell [eyebrow]="site.text('auth.eyebrow')" [heading]="site.text('verify.title')">
+  <div class="text-center text-sm text-accent">
+    @switch (state.status()) {
+      @case ('checking') { <p role="status">{{ site.text('verify.checking') }}</p> }
+      @case ('done') { <p role="status">{{ site.text('verify.done') }}</p> }
+      @case ('failed') { <p class="field-error" role="alert">{{ state.error() }}</p> }
+    }
+    <a [routerLink]="urls.page.account" class="btn btn-primary btn-block mt-6">{{ site.text('auth.account') }}</a>
+  </div>
+</app-auth-shell>

@@ -1,0 +1,48 @@
+<div class="card-grid" [class.is-small]="kind() === 'services'">
+  @for (item of site.catalog(kind()); track item.id) {
+    <div appScrollReveal class="edit-area">
+      <article class="card">
+        <div class="card-media" [class.aspect-[4/3]]="kind() === 'offers'">
+          <img [src]="site.photo('item-' + item.id)" alt="" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">{{ item.title }}</h3>
+          @if (item.description) {
+            <p class="whitespace-pre-line text-sm leading-relaxed text-body/85">{{ item.description }}</p>
+          }
+          @if (kind() === 'offers') {
+            <a appSectionLink="appointment" class="btn btn-outline mt-auto">{{ site.text('offers.book') }}</a>
+          }
+        </div>
+      </article>
+      <div class="card-tools">
+        @if (canUpdate()) {
+          <button type="button" class="edit-button" [title]="site.text('manage.edit')" [attr.aria-label]="site.text('manage.edit') + ': ' + item.title" (click)="editor.open({ type: 'item', kind: kind(), item })">
+            <app-line-icon name="pencil-square" />
+          </button>
+        } @else if (auth.can('photos.update')) {
+          <button type="button" class="edit-button" [title]="site.text('manage.edit-photo')" [attr.aria-label]="site.text('manage.edit-photo') + ': ' + item.title" (click)="editor.open({ type: 'photos', slots: ['item-' + item.id] })">
+            <app-line-icon name="photo" />
+          </button>
+        }
+        @if (canDelete()) {
+          <button type="button" class="edit-button" [title]="site.text('manage.delete')" [attr.aria-label]="site.text('manage.delete') + ': ' + item.title" (click)="editor.open({ type: 'remove', kind: kind(), item })">
+            <app-line-icon name="trash" />
+          </button>
+        }
+      </div>
+    </div>
+  } @empty {
+    @if (!canCreate()) {
+      <p class="max-w-md text-center text-body/85">{{ site.text(kind() === 'offers' ? 'offers.empty' : 'manage.empty') }}</p>
+    }
+  }
+  @if (canCreate()) {
+    <div>
+      <button type="button" class="card-blank" (click)="editor.open({ type: 'item', kind: kind() })">
+        <span class="tile"><app-line-icon name="plus" /></span>
+        {{ site.text(kind() === 'offers' ? 'manage.add-offer' : 'manage.add-service') }}
+      </button>
+    </div>
+  }
+</div>

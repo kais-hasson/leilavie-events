@@ -1,0 +1,16 @@
+<div class="section">
+  <div appScrollReveal class="section-head is-centered mb-0 lg:mb-0">
+    <p class="eyebrow"><app-text key="contact.eyebrow" /></p>
+    <h2 class="title"><app-text key="contact.heading" /></h2>
+    <p class="lead"><app-text key="contact.note" /></p>
+    <div class="mt-2">
+      <span class="edit-area inline-flex">
+        <a [href]="site.text('contact.whatsapp')" target="_blank" rel="noopener" class="btn btn-primary">{{ site.text('contact.button') }}</a>
+        <app-edit-button [texts]="['contact.button', 'contact.whatsapp']" />
+      </span>
+    </div>
+    <app-social-links />
+    <p class="font-semibold"><app-text key="contact.phone" /></p>
+    <p class="font-app-secondary text-3xl text-accent"><app-text key="about.signature" /></p>
+  </div>
+</div>

@@ -1,0 +1,62 @@
+import { formatDate } from '@angular/common';
+import { ColDef } from 'ag-grid-community';
+import {
+  GridAction,
+  actionsColumn,
+} from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import { TextKey } from '../../../../../config/content';
+import { Appointment } from '../../../../../models/models';
+
+export function appointmentColumns(
+  text: (key: TextKey) => string,
+  canDecide: boolean,
+  decide: (id: string, status: 'approved' | 'rejected') => void,
+  /** Missing when the signed-in user does not handle prices. */
+  price?: () => void,
+): ColDef<Appointment>[] {
+  const pending = (row: Appointment) => row.status === 'pending';
+  const columns: ColDef<Appointment>[] = [
+    {
+      field: 'date',
+      headerName: text('manage.date'),
+      sort: 'asc',
+      minWidth: 170,
+      valueFormatter: ({ value }) => formatDate(value, 'longDate', 'en-US'),
+    },
+    { field: 'customerName', headerName: text('manage.customer') },
+    { field: 'customerEmail', headerName: text('manage.email'), minWidth: 200 },
+    { field: 'note', headerName: text('manage.note'), tooltipField: 'note' },
+    {
+      field: 'status',
+      headerName: text('manage.status'),
+      minWidth: 120,
+      valueFormatter: ({ value }) => text(`booking.${value}` as TextKey),
+    },
+  ];
+  const actions: GridAction<Appointment>[] = [];
+  if (canDecide) {
+    actions.push(
+      {
+        text: text('manage.approve'),
+        icon: 'check',
+        visible: pending,
+        click: (row) => decide(row.id, 'approved'),
+      },
+      {
+        text: text('manage.reject'),
+        icon: 'x-mark',
+        visible: pending,
+        click: (row) => decide(row.id, 'rejected'),
+      },
+    );
+  }
+  if (price) {
+    actions.push({
+      text: text('prices.price'),
+      icon: 'banknotes',
+      visible: (row) => row.status === 'approved',
+      click: price,
+    });
+  }
+  return actions.length ? [...columns, actionsColumn(250, actions)] : columns;
+}

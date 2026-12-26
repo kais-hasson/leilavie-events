@@ -1,0 +1,232 @@
+<!-- roles / staff -->
+<div class="panel flex w-fit max-w-full gap-1 self-center rounded-full p-1" role="tablist">
+  <button type="button" role="tab" class="nav-item w-auto py-2" [class.is-active]="state.level() === 'role'" [attr.aria-selected]="state.level() === 'role'" (click)="setLevel('role')">
+    <app-line-icon name="shield-check" />{{ text('privileges.roles') }}
+  </button>
+  @if (canSeeUsers) {
+    <button type="button" role="tab" class="nav-item w-auto py-2" [class.is-active]="state.level() === 'user'" [attr.aria-selected]="state.level() === 'user'" (click)="setLevel('user')">
+      <app-line-icon name="users" />{{ text('privileges.users') }}
+      <span class="pill">{{ state.staff().length }}</span>
+    </button>
+  }
+</div>
+
+@if (state.error()) {
+  <p class="field-error text-center" role="alert">{{ state.error() }}</p>
+}
+
+<div class="grid items-start gap-3 xl:grid-cols-[18rem_minmax(0,1fr)]">
+  <!-- who -->
+  <aside class="panel overflow-hidden">
+    <div class="border-b border-accent/15 p-4">
+      <label class="search-box sm:w-full">
+        <app-line-icon name="magnifying-glass" />
+        <input
+          type="search"
+          [value]="state.listSearch()"
+          [placeholder]="text(state.level() === 'user' ? 'privileges.find-user' : 'manage.find')"
+          [attr.aria-label]="text(state.level() === 'user' ? 'privileges.find-user' : 'manage.find')"
+          (input)="state.listSearch.set($any($event.target).value)"
+        />
+      </label>
+      <p class="mt-2 text-xs text-body/70">
+        {{ state.level() === 'user' ? state.shownStaff().length : state.shownRoles().length }} {{ text('privileges.results') }}
+      </p>
+    </div>
+    <div class="flex max-h-[60vh] flex-col gap-2 overflow-y-auto p-3">
+      @if (state.level() === 'role') {
+        @for (role of state.shownRoles(); track role) {
+          <button type="button" class="pick-item" [class.is-active]="role === state.roleId()" [attr.aria-pressed]="role === state.roleId()" (click)="pickRole(role)">
+            <span class="tile"><app-line-icon name="shield-check" /></span>
+            <span class="min-w-0 flex-1 truncate font-semibold">{{ state.roleName(role) }}</span>
+          </button>
+        } @empty {
+          <p class="py-6 text-center text-sm text-body/70">{{ text('manage.no-results') }}</p>
+        }
+      } @else {
+        @for (user of state.shownStaff(); track user.id) {
+          <button type="button" class="pick-item" [class.is-active]="user.id === state.userId()" [attr.aria-pressed]="user.id === state.userId()" (click)="pickUser(user.id)">
+            <span class="tile rounded-full font-semibold uppercase">{{ initials(user.name) }}</span>
+            <span class="min-w-0 flex-1">
+              <span class="block truncate font-semibold">{{ user.name }}</span>
+              <span class="block truncate text-xs text-body/70">{{ state.roleName(user.roles[0]) }}</span>
+            </span>
+            @if (user.customPermissions) {
+              <span class="pill">{{ text('privileges.own-list') }}</span>
+            }
+          </button>
+        } @empty {
+          <p class="py-6 text-center text-sm text-body/70">{{ text('manage.no-results') }}</p>
+        }
+      }
+    </div>
+  </aside>
+
+  <!-- what -->
+  <section class="flex min-w-0 flex-col gap-3">
+    @if (state.hasTarget()) {
+      <div class="panel flex flex-wrap items-center gap-4 px-5 py-4">
+        @if (state.user(); as user) {
+          @if (state.level() === 'user') {
+            <span class="avatar rounded-full uppercase">{{ initials(user.name) }}</span>
+          }
+        }
+        @if (state.level() === 'role') {
+          <span class="avatar"><app-line-icon name="shield-check" /></span>
+        }
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-semibold text-body/80">
+            {{ text(state.level() === 'role' ? 'privileges.scope-role' : 'privileges.scope-user') }}
+          </p>
+          <h2 class="truncate font-app-header text-2xl text-heading">
+            {{ state.level() === 'role' ? state.roleName(state.roleId()) : state.user()?.name }}
+          </h2>
+          @if (state.level() === 'user' && state.user(); as user) {
+            <div class="mt-1 flex flex-wrap gap-2 text-xs">
+              <span class="pill"><app-line-icon name="shield-check" />{{ state.roleName(user.roles[0]) }}</span>
+              <span class="pill">{{ user.email }}</span>
+            </div>
+          }
+        </div>
+        @if (state.level() === 'user') {
+          <button type="button" class="btn btn-outline" [disabled]="state.saving() || state.sameAsRole()" (click)="state.followRole()">
+            <app-line-icon name="arrow-uturn-left" />{{ text('privileges.follow-role') }}
+          </button>
+        }
+      </div>
+
+      <div class="grid gap-3 sm:grid-cols-3">
+        <div class="panel flex items-center gap-3 px-4 py-3">
+          <span class="tile"><app-line-icon name="key" /></span>
+          <span><span class="block text-xs text-body/70">{{ text('privileges.stat-granted') }}</span><b class="text-xl">{{ state.granted() }}</b><small>/{{ state.items().length }}</small></span>
+        </div>
+        <div class="panel flex items-center gap-3 px-4 py-3">
+          <span class="tile"><app-line-icon name="squares-2x2" /></span>
+          <span><span class="block text-xs text-body/70">{{ text('privileges.stat-groups') }}</span><b class="text-xl">{{ state.fullGroups() }}</b><small>/{{ state.groups().length }}</small></span>
+        </div>
+        <div class="panel flex items-center gap-3 px-4 py-3" [class.has-changes]="state.changes()">
+          <span class="tile"><app-line-icon name="pencil-square" /></span>
+          <span><span class="block text-xs text-body/70">{{ text('privileges.stat-changes') }}</span><b class="text-xl">{{ state.changes() }}</b></span>
+        </div>
+      </div>
+
+      <p class="flex items-center gap-2 px-2 text-sm text-body/80">
+        <app-line-icon name="information-circle" />{{ text(state.level() === 'role' ? 'privileges.note-role' : 'privileges.note-user') }}
+      </p>
+
+      @if (state.level() === 'user') {
+        <div class="flex flex-wrap gap-4 px-2 text-xs text-accent">
+          @for (view of views; track view) {
+            <span class="flex items-center gap-1.5"><span class="state-cell" [attr.data-view]="view"></span>{{ viewLabel(view) }} <b>{{ viewCount(view) }}</b></span>
+          }
+        </div>
+      }
+
+      <div class="panel flex flex-wrap items-center gap-2 px-4 py-3">
+        <label class="search-box">
+          <app-line-icon name="magnifying-glass" />
+          <input type="search" [value]="state.search()" [placeholder]="text('privileges.find')" [attr.aria-label]="text('privileges.find')" (input)="state.search.set($any($event.target).value)" />
+        </label>
+        <div class="segment">
+          <button type="button" class="segment-item" [class.is-on]="state.only() === 'all'" [attr.aria-pressed]="state.only() === 'all'" (click)="state.only.set('all')">{{ text('privileges.all') }}</button>
+          <button type="button" class="segment-item" [class.is-on]="state.only() === 'granted'" [attr.aria-pressed]="state.only() === 'granted'" (click)="state.only.set('granted')">{{ text('privileges.granted') }}</button>
+        </div>
+        <span class="flex-1"></span>
+        <button type="button" class="btn btn-small" [disabled]="state.saving()" (click)="state.setVisible(true)"><app-line-icon name="check-circle" />{{ text('privileges.select-all') }}</button>
+        <button type="button" class="btn btn-small" [disabled]="state.saving()" (click)="state.setVisible(false)"><app-line-icon name="minus-circle" />{{ text('privileges.select-none') }}</button>
+        <button type="button" class="btn btn-small" [title]="text('privileges.expand')" [attr.aria-label]="text('privileges.expand')" (click)="state.expandAll()"><app-line-icon name="arrows-pointing-out" /></button>
+        <button type="button" class="btn btn-small" [title]="text('privileges.collapse')" [attr.aria-label]="text('privileges.collapse')" (click)="state.collapseAll()"><app-line-icon name="arrows-pointing-in" /></button>
+      </div>
+
+      <div class="flex flex-col gap-3 transition-opacity" [class.opacity-50]="state.loading()" [class.pointer-events-none]="state.loading()">
+        @for (group of state.visibleGroups(); track group.id) {
+          @let on = state.count(group);
+          @let total = state.total(group);
+          @let open = state.isOpen(group);
+          <section class="panel overflow-hidden">
+            <header class="flex flex-wrap items-center gap-3 px-4 py-3">
+              <button type="button" class="flex min-w-48 flex-1 items-center gap-3 text-left" [attr.aria-expanded]="open" (click)="state.toggleGroup(group.id)">
+                <span class="tile"><app-line-icon [name]="group.icon" /></span>
+                <span class="flex-1">
+                  <span class="block font-semibold text-heading">{{ text(group.title) }}</span>
+                  <span class="mt-1 flex items-center gap-2 text-xs text-body/80">
+                    <span class="h-1.5 w-24 overflow-hidden rounded-full bg-accent/15"><span class="block h-full rounded-full bg-accent transition-all duration-300" [style.width.%]="(on / total) * 100"></span></span>
+                    {{ on }} / {{ total }}
+                    @if (state.changedIn(group)) {
+                      <span class="pill">{{ text('privileges.changed') }}</span>
+                    }
+                  </span>
+                </span>
+              </button>
+              <button type="button" [class]="on === total ? 'btn btn-small is-on' : 'btn btn-small'" [disabled]="state.saving()" (click)="state.set(group.items, true)"><app-line-icon name="check-circle" />{{ text('privileges.all') }}</button>
+              <button type="button" [class]="on === 0 ? 'btn btn-small is-on' : 'btn btn-small'" [disabled]="state.saving()" (click)="state.set(group.items, false)"><app-line-icon name="minus-circle" />{{ text('privileges.none') }}</button>
+              <app-line-icon name="chevron-down" class="transition-transform duration-200" [class.rotate-180]="open" />
+            </header>
+
+            @if (open) {
+              <div class="overflow-x-auto px-3 pb-3">
+                <table class="w-full border-separate border-spacing-y-1 text-sm">
+                  @if (state.level() === 'user') {
+                    <thead>
+                      <tr class="text-xs text-body/70">
+                        <th></th>
+                        <th scope="col" class="data-col">{{ text('privileges.from-role') }}</th>
+                        <th scope="col" class="data-col">{{ text('privileges.granted-you') }}</th>
+                        <th scope="col" class="data-col">{{ text('privileges.state') }}</th>
+                      </tr>
+                    </thead>
+                  }
+                  <tbody>
+                    @for (item of group.items; track item) {
+                      <tr class="data-row" [class.is-changed]="state.changed(item)">
+                        @if (state.level() === 'role') {
+                          <td>
+                            <label class="flex cursor-pointer items-center gap-3 px-3 py-2.5">
+                              <input type="checkbox" class="check" [checked]="state.checked().has(item)" [disabled]="state.saving()" (change)="state.set([item], $any($event.target).checked)" />
+                              {{ label(item) }}
+                            </label>
+                          </td>
+                        } @else {
+                          @let view = state.view(item);
+                          <th scope="row" class="px-3 py-2.5 text-left font-normal">{{ label(item) }}</th>
+                          <td class="data-col"><input type="checkbox" class="check opacity-60" disabled [checked]="state.fromRole().has(item)" [attr.aria-label]="label(item) + ', ' + text('privileges.from-role')" /></td>
+                          <td class="data-col"><input type="checkbox" class="check" [checked]="state.checked().has(item)" [disabled]="state.saving()" [attr.aria-label]="label(item)" (change)="state.set([item], $any($event.target).checked)" /></td>
+                          <td class="data-col"><span class="inline-flex w-28 items-center gap-1.5 text-xs font-semibold"><span class="state-cell" [attr.data-view]="view"></span>{{ viewLabel(view) }}</span></td>
+                        }
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            }
+          </section>
+        } @empty {
+          <p class="panel py-10 text-center text-sm text-body/70">{{ text('manage.no-results') }}</p>
+        }
+      </div>
+
+      @if (state.changes()) {
+        <div class="save-bar" role="status">
+          <span class="save-dot"></span>
+          <span class="text-sm font-semibold">{{ state.changes() }} {{ text('privileges.unsaved') }}</span>
+          <button type="button" class="btn btn-outline" [disabled]="state.saving()" (click)="state.discard()">{{ text('privileges.discard') }}</button>
+          <button type="button" class="btn btn-primary" [disabled]="state.saving()" (click)="save()"><app-line-icon name="check" />{{ text('manage.save') }}</button>
+        </div>
+      }
+    } @else {
+      <div class="panel flex flex-col items-center gap-3 py-16 text-body/80">
+        <span class="tile"><app-line-icon name="cursor-arrow-rays" /></span>
+        {{ text('privileges.pick-user') }}
+      </div>
+    }
+  </section>
+</div>
+
+@if (state.pending()) {
+  <app-modal [heading]="text('privileges.discard-title')" (closed)="state.pending.set(null)">
+    <div class="flex justify-center gap-2">
+      <button type="button" class="btn btn-outline" (click)="state.pending.set(null)">{{ text('privileges.keep') }}</button>
+      <button type="button" class="btn btn-primary" (click)="discardAndGo()">{{ text('privileges.discard') }}</button>
+    </div>
+  </app-modal>
+}

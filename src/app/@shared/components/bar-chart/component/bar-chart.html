@@ -1,0 +1,57 @@
+<figure class="chart">
+  <figcaption>
+    <strong>{{ heading() }}</strong>
+    @if (series().length > 1) {
+      <span class="legend">
+        @for (item of series(); track item.name) {
+          <span><i [style.background]="item.color"></i>{{ item.name }}</span>
+        }
+      </span>
+    }
+  </figcaption>
+
+  <div class="plot">
+    @for (tick of ticks(); track tick) {
+      <div class="tick" [class.zero]="tick === 0" [style.bottom.%]="at(tick)">
+        <span>{{ short()(tick) }}</span>
+      </div>
+    }
+    <div class="bands">
+      @for (label of labels(); track $index; let band = $index) {
+        <div class="band" tabindex="0" role="img" [attr.aria-label]="describe(band)">
+          <div class="bars">
+            @for (item of series(); track item.name) {
+              @let value = item.values[band];
+              <span class="slot">
+                <i
+                  [class.below]="value < 0"
+                  [style.background]="item.color"
+                  [style.bottom.%]="at(value < 0 ? value : 0)"
+                  [style.height.%]="size(value)"
+                ></i>
+              </span>
+            }
+          </div>
+          <div
+            class="tip"
+            [class.start]="band < labels().length / 3"
+            [class.end]="band >= (labels().length * 2) / 3"
+          >
+            <b>{{ label }}</b>
+            @for (item of series(); track item.name) {
+              <span
+                ><i [style.background]="item.color"></i
+                ><strong>{{ format()(item.values[band]) }}</strong> {{ item.name }}</span
+              >
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+  <div class="labels" aria-hidden="true">
+    @for (label of labels(); track $index) {
+      <span>{{ label }}</span>
+    }
+  </div>
+</figure>

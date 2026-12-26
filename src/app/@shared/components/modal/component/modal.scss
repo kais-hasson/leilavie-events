@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: no-preference) {
+  dialog.side {
+    animation: slide-in 0.25s ease-out;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}

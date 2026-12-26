@@ -35,7 +35,7 @@ export type Theme = {
   headerFontSize: string;
 };
 
-function generatePalette(color: string): Palette {
+export function generatePalette(color: string): Palette {
   const toOklch = converter('oklch');
   const oklch = toOklch(color);
 
@@ -43,14 +43,10 @@ function generatePalette(color: string): Palette {
     throw new Error(`Invalid color: ${color}`);
   }
 
-  if (oklch.l === undefined || oklch.c === undefined || oklch.h === undefined) {
-    throw new Error(`Could not convert color to OKLCH: ${color}`);
-  }
-
   const gamutClamp = clampGamut('rgb');
 
   const chroma = Number(oklch.c);
-  const hue = Number(oklch.h);
+  const hue = Number(oklch.h ?? 0) /* white, gray and black have no hue */;
   const baseLightness = Number(oklch.l);
 
   const createShade = (lightness: number): string => {
@@ -135,4 +131,69 @@ export const themes: Record<string, Theme> = {
     headerFontSize: '24px', 
 
 } 
+}
+
+/** A theme made in Manage > Design. It is saved as the text `design.theme.<id>`. */
+export interface SavedTheme {
+  name: string;
+  primary: string;
+  secondary: string;
+  background: string;
+  fontBody: string;
+  fontHeading: string;
+}
+
+export interface ThemeOption {
+  id: string;
+  /** Only saved themes; the built-in ones are named by the text `theme.<id>`. */
+  name?: string;
+  theme: Theme;
+}
+
+/** The keys of the site's texts that hold the design. */
+export const DESIGN_KEYS = {
+  theme: (id: string) => `design.theme.${id}`,
+  /** The built-in themes that were deleted, separated by commas. */
+  hidden: 'design.hidden-themes',
+  /** The theme of visitors who have not chosen one. */
+  default: 'design.default-theme',
+} as const;
+
+function readTheme(id: string, json: string): ThemeOption | null {
+  try {
+    const saved = JSON.parse(json) as SavedTheme;
+    return {
+      id,
+      name: saved.name,
+      theme: {
+        ...themes['default'],
+        primary: generatePalette(saved.primary),
+        secondary: generatePalette(saved.secondary),
+        background: saved.background,
+        text: saved.secondary,
+        buttonTextColor: '#FFFFFF',
+        fontFamily: `"${saved.fontBody}"`,
+        fontFamilyHeader: `"${saved.fontHeading}"`,
+      },
+    };
+  } catch {
+    // Not a theme this version can read.
+    return null;
+  }
+}
+
+/** The themes to choose from: the built-in ones that were not deleted, then the saved ones. */
+export function themeOptions(design: Record<string, string>): ThemeOption[] {
+  const hidden = (design[DESIGN_KEYS.hidden] ?? '').split(',');
+  const prefix = DESIGN_KEYS.theme('');
+  const builtIn = Object.entries(themes).map(([id, theme]): ThemeOption => ({ id, theme }));
+  const options = [
+    ...builtIn.filter(({ id }) => !hidden.includes(id)),
+    ...Object.keys(design)
+      .filter((key) => key.startsWith(prefix))
+      .sort()
+      .map((key) => readTheme(key.slice(prefix.length), design[key]))
+      .filter((option) => option !== null),
+  ];
+  return options.length ? options : builtIn;
 }

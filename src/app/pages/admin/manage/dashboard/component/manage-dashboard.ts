@@ -1,0 +1,38 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, computed, inject } from '@angular/core';
+import { BarChart } from '../../../../../@shared/components/bar-chart/component/bar-chart';
+import { DataGrid } from '../../../../../@shared/components/data-grid/component/data-grid';
+import { LineIcon } from '../../../../../@shared/components/line-icon/component/line-icon';
+import { FinancesService } from '../../../../../services/finances.service';
+import { SiteState } from '../../../../../state/site.state';
+import { money, shortMoney } from '../../../../../utils/money';
+import { ManageState } from '../../states/manage.state';
+import { periodColumns } from '../grids/manage-dashboard.grid';
+import { ManageDashboardState } from '../states/manage-dashboard.state';
+
+/** How many appointments there were, and what they brought in and cost. */
+@Component({
+  imports: [BarChart, DataGrid, LineIcon],
+  providers: [ManageDashboardState],
+  selector: 'app-manage-dashboard',
+  styleUrl: './manage-dashboard.scss',
+  templateUrl: './manage-dashboard.html',
+  host: { class: 'flex flex-col gap-3' },
+})
+export class ManageDashboard {
+  readonly site = inject(SiteState);
+  readonly state = inject(ManageDashboardState);
+  readonly manage = inject(ManageState);
+  readonly money = money;
+  readonly shortMoney = shortMoney;
+  readonly columns = computed(() => periodColumns((key) => this.site.text(key)));
+
+  constructor() {
+    inject(FinancesService)
+      .getAll()
+      .subscribe({
+        next: (rows) => this.state.all.set(rows),
+        error: (error: HttpErrorResponse) => this.state.error.set(this.site.errorText(error)),
+      });
+  }
+}

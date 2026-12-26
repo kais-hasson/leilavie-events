@@ -1,62 +1,19 @@
-import { MenuItem } from './menu-item';
+import { TextKey } from '../config/content';
+import { IconName } from '../config/icons';
 
+export interface MenuItem {
+  /** The page's address, and its section when the site is a single page. */
+  id: string;
+  title: TextKey;
+  icon: IconName;
+}
+
+/** The menu of the site, in the order of the single page's sections. */
 export const menuItems: MenuItem[] = [
-  {
-    id: 'home',
-    title: 'Home',
-    type: 'link',
-    route: '/home',
-    sectionId: 'home',
-  },
-  {
-    id: 'about',
-    title: 'About',
-    type: 'link',
-    route: '/about',
-    sectionId: 'about',
-  },
-  {
-    id: 'contact-us',
-    title: 'Contact Us',
-    type: 'link',
-    route: '/contact-us',
-    sectionId: 'contact-us',
-  },
-  {
-    id: 'our-services',
-    title: 'Our Services',
-    type: 'link',
-    route: '/our-services',
-    sectionId: 'our-services',
-  },
-];
-export const leilavieMenuItems: MenuItem[] = [
-  {
-    id: 'home',
-    title: 'Home',
-    type: 'link',
-    route: '/home',
-    sectionId: 'home',
-  },
-  {
-    id: 'about',
-    title: 'About',
-    type: 'link',
-    route: '/about',
-    sectionId: 'about',
-  },
-  {
-    id: 'contact-us',
-    title: 'Contact Us',
-    type: 'link',
-    route: '/contact-us',
-    sectionId: 'contact-us',
-  },
-  {
-    id: 'our-services',
-    title: 'Our Services',
-    type: 'link',
-    route: '/our-services',
-    sectionId: 'our-services',
-  },
+  { id: 'home', title: 'menu.home', icon: 'home' },
+  { id: 'our-services', title: 'menu.our-services', icon: 'sparkles' },
+  { id: 'offers', title: 'menu.offers', icon: 'gift' },
+  { id: 'appointment', title: 'menu.appointment', icon: 'calendar-days' },
+  { id: 'about', title: 'menu.about', icon: 'information-circle' },
+  { id: 'contact-us', title: 'menu.contact-us', icon: 'phone' },
 ];

@@ -1,0 +1,15 @@
+<nav [class]="vertical() ? 'flex flex-col gap-1' : 'flex items-center gap-5 xl:gap-7'" [attr.aria-label]="site.text('menu.label')">
+  @for (item of items(); track item.id) {
+    <a
+      [appSectionLink]="item.id"
+      [class]="vertical() ? 'nav-item' : 'nav-link'"
+      [class.is-active]="current() === item.id"
+      [attr.aria-current]="current() === item.id ? 'page' : null"
+    >
+      @if (vertical()) {
+        <app-line-icon [name]="item.icon" />
+      }
+      {{ site.text(item.title) }}
+    </a>
+  }
+</nav>

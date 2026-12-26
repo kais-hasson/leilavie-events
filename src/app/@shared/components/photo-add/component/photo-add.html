@@ -1,0 +1,10 @@
+@if (auth.can('photos.update')) {
+  <label class="card-blank cursor-pointer focus-within:outline-2 focus-within:outline-offset-2">
+    <span class="tile"><app-line-icon name="plus" /></span>
+    {{ site.text(state.busy() ? 'manage.uploading' : 'photos.add') }}
+    <input type="file" class="sr-only" accept="image/jpeg,image/png,image/webp" [disabled]="state.busy()" (change)="upload($event)" />
+    @if (state.error()) {
+      <span class="field-error" role="alert">{{ state.error() }}</span>
+    }
+  </label>
+}

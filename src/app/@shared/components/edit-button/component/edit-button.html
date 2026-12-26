@@ -1,0 +1,5 @@
+@if (allowed()) {
+  <button type="button" class="edit-button absolute" [class]="place()" [attr.aria-label]="label()" [title]="label()" (click)="open()">
+    <app-line-icon [name]="photos() ? 'photo' : 'pencil-square'" />
+  </button>
+}

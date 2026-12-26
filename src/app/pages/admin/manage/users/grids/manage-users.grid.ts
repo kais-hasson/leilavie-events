@@ -1,0 +1,60 @@
+import { ColDef } from 'ag-grid-community';
+import { actionsColumn } from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import {
+  GridSelect,
+  GridSelectOptions,
+} from '../../../../../@shared/components/data-grid/grids/grid-select';
+import { TextKey } from '../../../../../config/content';
+import { ROLES, Role, User } from '../../../../../models/models';
+
+export interface UserColumnOptions {
+  /** Missing when the signed-in user cannot change roles. */
+  changeRole?: (user: User, role: Role) => void;
+  blockBooking: boolean;
+  /** Missing when the signed-in user cannot change privileges. */
+  editPrivileges?: (user: User) => void;
+  canManage: (user: User) => boolean;
+}
+
+export function userColumns(
+  text: (key: TextKey) => string,
+  { changeRole, blockBooking, editPrivileges, canManage }: UserColumnOptions,
+): ColDef<User>[] {
+  const roleName = (role: Role) => text(`manage.role-${role.toLowerCase()}` as TextKey);
+  const columns: ColDef<User>[] = [
+    { field: 'name', headerName: text('manage.name') },
+    { field: 'email', headerName: text('manage.email'), minWidth: 200 },
+    {
+      colId: 'role',
+      headerName: text('manage.role'),
+      valueGetter: ({ data }) => data?.roles[0],
+      valueFormatter: ({ value }) => (value ? roleName(value) : ''),
+      cellRenderer: GridSelect,
+      cellRendererParams: {
+        options: ROLES.map((role) => ({ value: role, text: roleName(role) })),
+        enabled: (user) => !!changeRole && canManage(user),
+        change: (user, role) => changeRole?.(user, role as Role),
+      } satisfies GridSelectOptions<User>,
+    },
+    {
+      field: 'bookingBlocked',
+      headerName: text('manage.booking-blocked'),
+      cellDataType: 'boolean',
+      editable: ({ data }) => blockBooking && !!data && canManage(data),
+      getQuickFilterText: () => '',
+    },
+  ];
+  if (editPrivileges) {
+    columns.push(
+      actionsColumn(150, [
+        {
+          text: text('manage.privileges'),
+          icon: 'key',
+          visible: (user) => user.roles[0] !== 'CUSTOMER' && canManage(user),
+          click: editPrivileges,
+        },
+      ]),
+    );
+  }
+  return columns;
+}

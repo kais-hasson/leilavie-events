@@ -1,5 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
+@import "./styles/ui.css";
 
 @theme inline {
   --color-primary: var(--app-primary-500);
@@ -27,6 +28,12 @@
   --color-secondary-800: var(--app-secondary-800);
   --color-secondary-900: var(--app-secondary-900);
   --color-secondary-950: var(--app-secondary-950);
+
+  /* Text that stays readable on the background of every theme (see ThemeService) */
+  --color-heading: var(--app-heading);
+  --color-body: var(--app-body);
+  --color-accent: var(--app-accent);
+  --color-on-accent: var(--app-on-accent);
 
   --color-background: var(--app-background);
   --color-text: var(--app-text);

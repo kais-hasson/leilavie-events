@@ -1,0 +1,92 @@
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
+import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { NavigationEnd, NavigationStart, Router } from '@angular/router';
+import { menuItems } from '../menu-items/menu-items';
+import { SettingsState } from '../state/settings.state';
+
+/**
+ * Moves between the parts of the site. A part is a page, or a section to scroll to when the site
+ * is a single page; its address is the same in both.
+ */
+@Injectable({ providedIn: 'root' })
+export class SectionNavigation {
+  private readonly router = inject(Router);
+  private readonly settings = inject(SettingsState);
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** Until then the page is scrolling to a chosen section, past others. */
+  private scrollingUntil = 0;
+
+  constructor() {
+    let back = false;
+    this.router.events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        back = event.navigationTrigger === 'popstate';
+      } else if (event instanceof NavigationEnd) {
+        this.arrived(back, event.id === 1);
+      }
+    });
+  }
+
+  /** The part of the site on screen, or null on other pages such as Manage. */
+  current(): string | null {
+    const [path, fragment] = this.router.url.split('?')[0].slice(1).split('#');
+    const id = path || fragment || 'home';
+    return menuItems.some((item) => item.id === id) ? id : null;
+  }
+
+  async go(id: string): Promise<void> {
+    this.settings.setCurrentSection(id);
+    this.scrollingUntil = Date.now() + 1000;
+    await this.router.navigateByUrl(`/${id}`);
+    this.scrollTo(id);
+  }
+
+  /** Shows the same part again after the layout or the pages style changed. */
+  async refresh(): Promise<void> {
+    if (this.current()) {
+      const id = this.settings.currentSection();
+      this.scrollingUntil = Date.now() + 1000;
+      await this.router.navigateByUrl(`/${id}`, {
+        onSameUrlNavigation: 'reload',
+        replaceUrl: true,
+      });
+      setTimeout(() => this.scrollTo(id, 'instant'));
+    }
+  }
+
+  scrollTo(id: string, behavior: ScrollBehavior = 'auto'): void {
+    if (this.settings.navigationMode() === 'single-page') {
+      this.document.getElementById(id)?.scrollIntoView({ behavior });
+    }
+  }
+
+  /** The visitor scrolled to a section. */
+  scrolledTo(id: string): void {
+    if (Date.now() < this.scrollingUntil) {
+      return;
+    }
+    this.settings.setCurrentSection(id);
+    // Never interrupts a page that is being opened.
+    if (this.current() !== id && !this.router.currentNavigation()) {
+      void this.router.navigateByUrl(`/${id}`, { replaceUrl: true });
+    }
+  }
+
+  private arrived(back: boolean, first: boolean): void {
+    const id = this.current();
+    if (id) {
+      this.settings.setCurrentSection(id);
+    }
+    if (!this.isBrowser || first) {
+      return;
+    }
+    if (id && this.settings.navigationMode() === 'single-page') {
+      if (back) {
+        this.scrollTo(id);
+      }
+    } else if (!back) {
+      this.document.defaultView?.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }
+}

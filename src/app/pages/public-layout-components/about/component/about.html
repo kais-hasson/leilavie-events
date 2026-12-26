@@ -1,0 +1,14 @@
+<div class="section">
+  <div appScrollReveal class="panel grid overflow-hidden lg:grid-cols-[1.2fr_1fr]">
+    <div class="flex flex-col items-start justify-center gap-5 p-6 sm:p-12">
+      <h2 class="title"><app-text key="about.title" /></h2>
+      <p class="card-title text-2xl"><app-text key="about.heading" /></p>
+      <p class="lead"><app-text key="about.description" /></p>
+      <p class="font-app-secondary text-3xl text-accent"><app-text key="about.signature" /></p>
+    </div>
+    <div class="edit-area min-h-80">
+      <img [src]="site.photo('about')" alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <app-edit-button [slots]="['about']" place="right-3 top-3" />
+    </div>
+  </div>
+</div>

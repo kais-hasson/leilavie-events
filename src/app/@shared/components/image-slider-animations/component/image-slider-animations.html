@@ -1,0 +1,81 @@
+<div class="carousel-container">
+
+  <!-- SLOT 0 -->
+  <div
+    #slot0
+    class="contact-carousel-item position-left"
+  >
+    @if (state.slot0Image()) {
+      <img
+        [src]="state.slot0Image()"
+        alt=""
+        class="carousel-image"
+      />
+    }
+  </div>
+
+  <!-- SLOT 1 -->
+  <div
+    #slot1
+    class="contact-carousel-item position-center"
+  >
+    @if (state.slot1Image()) {
+      <img
+        [src]="state.slot1Image()"
+        alt=""
+        class="carousel-image"
+      />
+    }
+  </div>
+
+  <!-- SLOT 2 -->
+  <div
+    #slot2
+    class="contact-carousel-item position-right"
+  >
+    @if (state.slot2Image()) {
+      <img
+        [src]="state.slot2Image()"
+        alt=""
+        class="carousel-image"
+      />
+    }
+  </div>
+
+  <!-- SLOT 3 -->
+  <div
+    #slot3
+    class="contact-carousel-item position-outside-left"
+  >
+    @if (state.slot3Image()) {
+      <img
+        [src]="state.slot3Image()"
+        alt=""
+        class="carousel-image"
+      />
+    }
+  </div>
+
+  <!-- PREVIOUS -->
+  <button
+    type="button"
+    class="btn-icon carousel-button-left"
+    aria-label="Previous image"
+    [disabled]="state.isAnimating()"
+    (click)="previous()"
+  >
+    <app-line-icon name="arrow-left" />
+  </button>
+
+  <!-- NEXT -->
+  <button
+    type="button"
+    class="btn-icon carousel-button-right"
+    aria-label="Next image"
+    [disabled]="state.isAnimating()"
+    (click)="next()"
+  >
+    <app-line-icon name="arrow-right" />
+  </button>
+
+</div>

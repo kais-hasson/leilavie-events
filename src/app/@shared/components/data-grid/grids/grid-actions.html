@@ -1,0 +1,9 @@
+@if (row(); as data) {
+  <div class="flex h-full items-center justify-end gap-2">
+    @for (action of actions(); track action.text) {
+      <button type="button" class="btn btn-small" (click)="action.click(data)">
+        <app-line-icon [name]="action.icon" />{{ action.text }}
+      </button>
+    }
+  </div>
+}

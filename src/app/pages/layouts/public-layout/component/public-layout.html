@@ -1,0 +1,11 @@
+<div class="page">
+  <app-header class="sticky top-0 z-30 block" />
+  <main class="flex-1">
+    @if (navigationMode() === 'single-page') {
+      <app-sections />
+    } @else {
+      <router-outlet />
+    }
+  </main>
+  <app-footer />
+</div>

@@ -1,0 +1,12 @@
+<div class="section grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+  <div appScrollReveal class="flex flex-col items-start gap-6">
+    <p class="eyebrow"><app-text key="booking.eyebrow" /></p>
+    <h2 class="title"><app-text key="booking.heading" /></h2>
+    <p class="lead"><app-text key="booking.description" /></p>
+    <div class="edit-area hidden w-full lg:block">
+      <img [src]="site.photo('booking')" alt="" class="h-52 w-full rounded-2xl object-cover shadow-xl" />
+      <app-edit-button [slots]="['booking']" place="right-3 top-3" />
+    </div>
+  </div>
+  <app-appointment-calendar class="flex w-full justify-center" />
+</div>
