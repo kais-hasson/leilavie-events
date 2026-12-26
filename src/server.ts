@@ -8,6 +8,7 @@ import express from 'express';
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { join } from 'node:path';
+import { environment } from './environments/environment';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -16,9 +17,9 @@ const angularApp = new AngularNodeAppEngine();
 
 
 /**
- * Forward /api to the backend named by API_URL, so the session cookie stays on this origin.
+ * Forward /api to the live API (or the one named by API_URL), so the session cookie stays on this origin.
  */
-const apiUrl = process.env['API_URL'];
+const apiUrl = process.env['API_URL'] || environment.apiServer;
 
 if (apiUrl) {
   app.use('/api', (req, res) => {
