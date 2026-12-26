@@ -510,7 +510,10 @@ ag-grid-angular.is-cards {
   }
 
   .ag-cell::before {
+    /* The grid draws its focus frame here, which would lift the name out of the row */
+    position: static !important;
     flex: 0 0 6.5rem;
+    border: 0 !important;
     content: var(--label);
     font-size: 0.75rem;
     font-weight: 600;
@@ -523,8 +526,10 @@ ag-grid-angular.is-cards {
     display: none;
   }
 
-  .ag-cell .ag-cell-wrapper {
+  .ag-cell :is(.ag-cell-wrapper, .ag-labeled) {
     height: auto;
+    min-height: 0;
+    line-height: 1;
   }
 
   .ag-cell:has(select, input) {

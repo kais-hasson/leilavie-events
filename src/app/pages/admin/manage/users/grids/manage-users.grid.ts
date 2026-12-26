@@ -42,6 +42,8 @@ export function userColumns(
       field: 'bookingBlocked',
       headerName: text('manage.booking-blocked'),
       cellDataType: 'boolean',
+      // Only the box itself changes it, not a press beside it.
+      singleClickEdit: false,
       editable: ({ data }) => blockBooking && !!data && canManage(data),
       getQuickFilterText: () => '',
     },
