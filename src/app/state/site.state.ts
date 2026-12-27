@@ -109,6 +109,9 @@ export class SiteState {
     );
   }
 
+  /** How many photos were uploaded. */
+  readonly photoCount = computed(() => Object.keys(this.photos()).length);
+
   hasUpload(slot: string): boolean {
     return slot in this.photos();
   }

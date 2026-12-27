@@ -25,6 +25,7 @@ const PAGES: Record<'cookies' | 'privacy', PolicyPage> = {
     sections: [
       { title: 'cookies.necessary-title', text: 'cookies.necessary-text' },
       { title: 'cookies.optional-title', text: 'cookies.optional-text' },
+      { title: 'cookies.visits-title', text: 'cookies.visits-text' },
       { title: 'cookies.others-title', text: 'cookies.others-text' },
       { title: 'cookies.change-title', text: 'cookies.change-text' },
     ],

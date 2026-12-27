@@ -1,7 +1,8 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, computed, inject } from '@angular/core';
-import { BarChart } from '../../../../../@shared/components/bar-chart/component/bar-chart';
+import { Chart } from '../../../../../@shared/components/chart/component/chart';
 import { DataGrid } from '../../../../../@shared/components/data-grid/component/data-grid';
+import { PeriodPicker } from '../../../../../@shared/components/period-picker/component/period-picker';
 import { LineIcon } from '../../../../../@shared/components/line-icon/component/line-icon';
 import { FinancesService } from '../../../../../services/finances.service';
 import { PhoneState } from '../../../../../state/phone.state';
@@ -13,7 +14,7 @@ import { ManageDashboardState } from '../states/manage-dashboard.state';
 
 /** How many appointments there were, and what they brought in and cost. */
 @Component({
-  imports: [BarChart, DataGrid, LineIcon],
+  imports: [Chart, DataGrid, LineIcon, PeriodPicker],
   providers: [ManageDashboardState],
   selector: 'app-manage-dashboard',
   styleUrl: './manage-dashboard.scss',

@@ -1,0 +1,29 @@
+@if (state.error()) {
+  <p class="field-error" role="alert">{{ state.error() }}</p>
+}
+<div class="grid grid-cols-2 gap-3 xl:grid-cols-4">
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="users" /></span>
+    <p class="text-sm text-body/85">{{ site.text('visitors.today') }}<strong class="figure block">{{ number(state.today().visitors) }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="calendar-days" /></span>
+    <p class="text-sm text-body/85">{{ site.text('visitors.month') }}<strong class="figure block">{{ number(state.thisMonth().visitors) }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="star" /></span>
+    <p class="text-sm text-body/85">{{ site.text('visitors.all') }}<strong class="figure block">{{ number(state.ever().visitors) }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="cursor-arrow-rays" /></span>
+    <p class="text-sm text-body/85">{{ site.text('visitors.visits-all') }}<strong class="figure block">{{ number(state.ever().visits) }}</strong></p>
+  </div>
+</div>
+
+<app-period-picker [years]="state.years()" [(year)]="state.year" [(month)]="state.month" />
+
+<app-chart id="visitors" [types]="['line', 'area', 'bar', 'row']" [heading]="site.text('visitors.chart')" [labels]="state.labels()" [series]="state.series()" [emptyTop]="4" [format]="number" [short]="number" />
+
+<div class="panel p-3 sm:p-5">
+  <app-data-grid [rows]="state.periods()" [columns]="columns()" [pageSize]="12" [cards]="false" />
+</div>

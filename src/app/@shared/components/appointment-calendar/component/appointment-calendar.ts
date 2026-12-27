@@ -2,7 +2,17 @@ import { AppointmentCalendarService } from '../services/appointment-calendar.ser
 import { APPOINTMENT_CALENDAR_URLS } from '../drivers/appointment-calendar.urls';
 import { DatePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, computed, effect, inject, untracked } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  afterRenderEffect,
+  computed,
+  effect,
+  inject,
+  input,
+  untracked,
+  viewChild,
+} from '@angular/core';
 import { FormField, FormRoot } from '@angular/forms/signals';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -14,14 +24,20 @@ import { Modal } from '../../modal/component/modal';
 import { bookingForm } from '../forms/appointment-calendar.form';
 import { AppointmentCalendarState, Day } from '../states/appointment-calendar.state';
 
+/** How the days are shown: a month of circles, a row of large days, or a printed invitation. */
+export type CalendarLook = 'circles' | 'strip' | 'invitation';
+
 @Component({
   imports: [DatePipe, RouterLink, FormRoot, FormField, LineIcon, Modal],
   providers: [AppointmentCalendarService, AppointmentCalendarState],
   selector: 'app-appointment-calendar',
   styleUrl: './appointment-calendar.scss',
   templateUrl: './appointment-calendar.html',
+  // The row of days scrolls instead of widening the page.
+  host: { class: 'min-w-0' },
 })
 export class AppointmentCalendar {
+  readonly look = input.required<CalendarLook>();
   readonly urls = APPOINTMENT_CALENDAR_URLS;
 
   private readonly appointments = inject(AppointmentsState);
@@ -35,7 +51,31 @@ export class AppointmentCalendar {
     () => !!this.auth.user() && !!this.state.selected() && !this.state.selectedAppointment(),
   );
 
+  /** Circles open the dialog at once; the other looks show the day first, with a button. */
+  readonly canChoose = computed(() => {
+    const { past, appointment } = this.state.shown();
+    return (
+      this.look() !== 'circles' &&
+      this.auth.can('bookings.create') &&
+      !this.auth.user()?.bookingBlocked &&
+      !past &&
+      !appointment
+    );
+  });
+  private readonly strip = viewChild<ElementRef<HTMLElement>>('strip');
+
   constructor() {
+    // Keeps the shown day in the middle of the row.
+    afterRenderEffect(() => {
+      const index = this.state.shown().number - 1;
+      const strip = this.strip()?.nativeElement;
+      const day = strip?.children[index];
+      if (strip && day) {
+        const { left, width } = day.getBoundingClientRect();
+        const row = strip.getBoundingClientRect();
+        strip.scrollLeft += left + width / 2 - row.left - row.width / 2;
+      }
+    });
     // Reloads when someone signs in or out.
     effect(() => {
       this.auth.user();
@@ -48,8 +88,46 @@ export class AppointmentCalendar {
   }
 
   changeMonth(step: number): void {
-    this.state.month.update((date) => new Date(date.getFullYear(), date.getMonth() + step, 1));
+    this.state.month.set(this.state.monthAt(step));
     this.state.selected.set('');
+  }
+
+  show(day: Day): void {
+    if (this.look() === 'circles' || day.appointment || !this.auth.can('bookings.create')) {
+      this.pick(day);
+    } else {
+      this.state.selected.set('');
+      this.state.message.set('');
+      this.state.error.set('');
+    }
+    this.state.shownDate.set(day.date);
+  }
+
+  isShown(day: Day): boolean {
+    return (
+      (this.look() === 'circles' ? this.state.selected() : this.state.shown().date) === day.date
+    );
+  }
+
+  dayLabel(day: Day): string {
+    return day.date + (day.appointment ? `, ${day.appointment.status}` : '');
+  }
+
+  dayClass(day: Day): string {
+    const circles = this.look() === 'circles';
+    if (circles ? day.appointment?.status === 'approved' : this.isShown(day)) {
+      return 'border-accent bg-accent font-semibold text-on-accent';
+    }
+    if (day.appointment?.status === 'approved') {
+      return 'border-primary bg-primary/40 font-semibold text-heading';
+    }
+    if (day.appointment || this.isShown(day)) {
+      return 'border-accent bg-accent/15 font-semibold text-heading';
+    }
+    const border = this.look() === 'strip' ? 'border-accent/20' : 'border-transparent';
+    return day.past
+      ? `${border} text-body/40`
+      : `${border} text-body hover:border-accent hover:bg-accent/10`;
   }
 
   pick(day: Day): void {

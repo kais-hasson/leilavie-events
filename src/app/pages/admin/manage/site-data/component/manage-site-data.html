@@ -1,0 +1,40 @@
+@if (state.error()) {
+  <p class="field-error" role="alert">{{ state.error() }}</p>
+}
+<app-period-picker yearOnly [years]="state.years()" [(year)]="state.year" />
+
+<div class="grid grid-cols-2 gap-3 xl:grid-cols-3">
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="calendar-days" /></span>
+    <p class="text-sm text-body/85">{{ site.text('site-data.requests') }}<strong class="figure block">{{ number(state.rows().length) }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="gift" /></span>
+    <p class="text-sm text-body/85">{{ site.text('site-data.guests') }}<strong class="figure block">{{ number(state.guests()) }}</strong></p>
+  </div>
+  @if (state.customers() !== null) {
+    <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+      <span class="tile"><app-line-icon name="user" /></span>
+      <p class="text-sm text-body/85">{{ site.text('site-data.customers') }}<strong class="figure block">{{ number(state.customers()!) }}</strong></p>
+    </div>
+  }
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="sparkles" /></span>
+    <p class="text-sm text-body/85">{{ site.text('manage.services') }}<strong class="figure block">{{ site.catalog('services').length }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="tag" /></span>
+    <p class="text-sm text-body/85">{{ site.text('manage.offers') }}<strong class="figure block">{{ site.catalog('offers').length }}</strong></p>
+  </div>
+  <div class="panel flex flex-col items-start gap-3 p-4 sm:flex-row sm:items-center sm:gap-4">
+    <span class="tile"><app-line-icon name="photo" /></span>
+    <p class="text-sm text-body/85">{{ site.text('site-data.photos') }}<strong class="figure block">{{ site.photoCount() }}</strong></p>
+  </div>
+</div>
+
+<div class="grid gap-3 xl:grid-cols-2">
+  <app-chart id="services" [types]="['row', 'bar']" [heading]="site.text('site-data.services')" [labels]="state.services().labels" [series]="state.services().series" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="status" [types]="['pie', 'row', 'bar']" [heading]="site.text('site-data.status')" [labels]="state.status().labels" [series]="state.status().series" [partColors]="state.colors()" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="months" [types]="['bar', 'line', 'area', 'row']" [heading]="site.text('site-data.months')" [labels]="state.months().labels" [series]="state.months().series" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="weekdays" [types]="['bar', 'line', 'area', 'row']" [heading]="site.text('site-data.weekdays')" [labels]="state.weekdays().labels" [series]="state.weekdays().series" [emptyTop]="4" [format]="number" [short]="number" />
+</div>

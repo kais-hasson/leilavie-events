@@ -1,0 +1,118 @@
+<figure class="chart">
+  <figcaption>
+    <strong>{{ heading() }}</strong>
+    <span class="legend">
+      @if (series().length > 1) {
+        @for (item of series(); track item.name) {
+          <span><i [style.background]="item.color"></i>{{ item.name }}</span>
+        }
+      }
+      @if (types().length > 1) {
+        <select class="select-small font-app" [attr.aria-label]="site.text('chart.type') + ': ' + heading()" (change)="choose($any($event.target).value)">
+          @for (option of types(); track option) {
+            <option [value]="option" [selected]="option === type()">{{ typeName(option) }}</option>
+          }
+        </select>
+      }
+    </span>
+  </figcaption>
+
+  @switch (type()) {
+    @case ('pie') {
+      <div class="pie">
+        <svg viewBox="0 0 42 42" aria-hidden="true">
+          <circle cx="21" cy="21" r="15.9155" class="empty" />
+          @for (part of parts(); track part.name) {
+            @if (part.share) {
+              <circle cx="21" cy="21" r="15.9155" [style.stroke]="part.color" [attr.stroke-dasharray]="part.dash + ' ' + (100 - part.dash)" [attr.stroke-dashoffset]="25 - part.start" />
+            }
+          }
+        </svg>
+        <ul>
+          @for (part of parts(); track part.name) {
+            <li><i [style.background]="part.color"></i>{{ part.name }} <strong>{{ format()(part.value) }}</strong> ({{ part.share.toFixed(0) }}%)</li>
+          }
+        </ul>
+      </div>
+    }
+    @case ('row') {
+      <ul class="rows">
+        @for (label of labels(); track $index; let band = $index) {
+          <li>
+            <span class="name">{{ label }}</span>
+            <div>
+              @for (item of series(); track item.name) {
+                <span class="row" [title]="item.name">
+                  <span class="track"><i [style.background]="item.color" [style.left.%]="at(item.values[band] < 0 ? item.values[band] : 0)" [style.width.%]="size(item.values[band])"></i></span>
+                  <strong>{{ format()(item.values[band]) }}</strong>
+                </span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+    @default {
+      <div class="plot">
+        @for (tick of ticks(); track tick) {
+          <div class="tick" [class.zero]="tick === 0" [style.bottom.%]="at(tick)">
+            <span>{{ short()(tick) }}</span>
+          </div>
+        }
+        @if (type() !== 'bar') {
+          <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            @for (path of paths(); track path.name) {
+              @if (type() === 'area') {
+                <path [attr.d]="path.area" [style.fill]="path.color" class="area" />
+              }
+              <path [attr.d]="path.line" [style.stroke]="path.color" class="line" />
+            }
+          </svg>
+        }
+        <div class="bands">
+          @for (label of labels(); track $index; let band = $index) {
+            <div class="band" tabindex="0" role="img" [attr.aria-label]="describe(band)">
+              @if (type() === 'bar') {
+                <div class="bars">
+                  @for (item of series(); track item.name) {
+                    @let value = item.values[band];
+                    <span class="slot">
+                      <i
+                        [class.below]="value < 0"
+                        [style.background]="item.color"
+                        [style.bottom.%]="at(value < 0 ? value : 0)"
+                        [style.height.%]="size(value)"
+                      ></i>
+                    </span>
+                  }
+                </div>
+              } @else {
+                @for (item of series(); track item.name) {
+                  <i class="point" [class.alone]="labels().length === 1" [style.background]="item.color" [style.bottom.%]="at(item.values[band])"></i>
+                }
+              }
+              <div
+                class="tip"
+                [class.start]="band < labels().length / 3"
+                [class.end]="band >= (labels().length * 2) / 3"
+              >
+                <b>{{ label }}</b>
+                @for (item of series(); track item.name) {
+                  <span
+                    ><i [style.background]="item.color"></i
+                    ><strong>{{ format()(item.values[band]) }}</strong> {{ item.name }}</span
+                  >
+                }
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="labels" aria-hidden="true">
+        @for (label of labels(); track $index) {
+          <span [class.unwritten]="$index % labelStep()" [title]="label">{{ label }}</span>
+        }
+      </div>
+    }
+  }
+</figure>

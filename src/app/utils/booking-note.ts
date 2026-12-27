@@ -23,6 +23,17 @@ export function writeNote({ services, location, guests, note }: BookingDetails):
   return lines.join('\n');
 }
 
+/** The services in a note. `titles` are the current ones, as a title may have a comma in it. */
+export function servicesOf(text: string, titles: string[]): string[] {
+  let rest = `, ${readNote(text).services}, `;
+  const found = titles.filter((title) => {
+    const known = rest.includes(`, ${oneLine(title)}, `);
+    rest = rest.replace(`, ${oneLine(title)}, `, ', ');
+    return known;
+  });
+  return [...found, ...rest.split(', ').filter(Boolean)];
+}
+
 /** The parts of a note; an appointment from before the booking dialog has only the note itself. */
 export function readNote(text: string) {
   const [, services, location, guests, note] =

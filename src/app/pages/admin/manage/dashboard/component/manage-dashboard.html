@@ -1,32 +1,7 @@
 @if (state.error()) {
   <p class="field-error" role="alert">{{ state.error() }}</p>
 }
-<div class="flex flex-wrap gap-3">
-  <select
-    class="field w-auto"
-    [attr.aria-label]="site.text('dashboard.year')"
-    (change)="state.year.set($any($event.target).value)"
-  >
-    <option value="" [selected]="!state.year()">{{ site.text('dashboard.all-years') }}</option>
-    @for (year of state.years(); track year) {
-      <option [value]="year" [selected]="year === state.year()">{{ year }}</option>
-    }
-  </select>
-  @if (state.year()) {
-    <select
-      class="field w-auto"
-      [attr.aria-label]="site.text('dashboard.month')"
-      (change)="state.month.set($any($event.target).value)"
-    >
-      <option value="">{{ site.text('dashboard.all-months') }}</option>
-      @for (month of state.months; track month.value) {
-        <option [value]="month.value" [selected]="month.value === state.month()">
-          {{ month.name }}
-        </option>
-      }
-    </select>
-  }
-</div>
+<app-period-picker [years]="state.years()" [(year)]="state.year" [(month)]="state.month" />
 
 <div class="grid gap-3 lg:grid-cols-[1fr_2fr]">
   <div class="panel flex flex-col justify-center p-6">
@@ -92,14 +67,16 @@
 }
 
 <div class="grid gap-3 xl:grid-cols-2">
-  <app-bar-chart
+  <app-chart
+    id="money"
     [heading]="site.text('dashboard.money')"
     [labels]="state.labels()"
     [series]="state.moneySeries()"
     [format]="money"
     [short]="shortMoney"
   />
-  <app-bar-chart
+  <app-chart
+    id="profit"
     [heading]="site.text('dashboard.profit-chart')"
     [labels]="state.labels()"
     [series]="state.profitSeries()"

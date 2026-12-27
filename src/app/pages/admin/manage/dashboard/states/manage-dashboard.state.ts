@@ -1,9 +1,10 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { ChartSeries } from '../../../../../@shared/components/bar-chart/component/bar-chart';
+import { ChartSeries } from '../../../../../@shared/components/chart/component/chart';
 import { Finance } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
 import { chartColors } from '../../../../../utils/chart-colors';
+import { MONTHS, today, yearsOf } from '../../../../../utils/dates';
 import { profitOf } from '../../../../../utils/money';
 
 /** The money is in cents. */
@@ -22,11 +23,6 @@ export interface Period extends Totals {
   id: string;
   name: string;
 }
-
-const MONTHS = Array.from({ length: 12 }, (_, index) => ({
-  value: String(index + 1).padStart(2, '0'),
-  name: new Date(2000, index, 1).toLocaleString('en-US', { month: 'short' }),
-}));
 
 function totalsOf(rows: Finance[]): Totals {
   const accepted = rows.filter((row) => row.status === 'approved');
@@ -53,19 +49,13 @@ export class ManageDashboardState {
     const [received, spent, taxes] = chartColors(this.themes.current().theme);
     return { received, spent, taxes, profit: 'var(--app-accent)' };
   });
-  private readonly thisYear = String(new Date().getFullYear());
-  readonly months = MONTHS;
   readonly all = signal<Finance[]>([]);
   readonly error = signal('');
   /** Empty means every year. */
-  readonly year = signal(this.thisYear);
+  readonly year = signal(today().slice(0, 4));
   /** 01 to 12; empty means the whole year. */
   readonly month = signal('');
-  readonly years = computed(() =>
-    [...new Set([this.thisYear, ...this.all().map((row) => row.date.slice(0, 4))])]
-      .sort()
-      .reverse(),
-  );
+  readonly years = computed(() => yearsOf(this.all().map((row) => row.date)));
 
   /** The chosen year month by month, or every year. */
   readonly periods = computed<Period[]>(() => {
