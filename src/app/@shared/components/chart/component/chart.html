@@ -1,17 +1,18 @@
 <figure class="chart">
   <figcaption>
-    <strong>{{ heading() }}</strong>
+    <strong>{{ heading() }}<span class="on-paper"> · {{ period() || site.text('dashboard.all-years') }}</span></strong>
     <span class="legend">
       @if (series().length > 1 && type() !== 'pie') {
         @for (item of series(); track item.name) {
           <span><i [style.background]="item.color"></i>{{ item.name }}</span>
         }
       }
-      <select class="select-small font-app" [attr.aria-label]="site.text('chart.type') + ': ' + heading()" (change)="choose($any($event.target).value)">
+      <select class="not-on-paper select-small font-app" [attr.aria-label]="site.text('chart.type') + ': ' + heading()" (change)="choose($any($event.target).value)">
         @for (option of types; track option) {
           <option [value]="option" [selected]="option === type()">{{ typeName(option) }}</option>
         }
       </select>
+      <button type="button" class="not-on-paper btn-icon h-9 w-9" [title]="site.text('chart.print')" [attr.aria-label]="site.text('chart.print') + ': ' + heading()" (click)="print()"><app-line-icon name="printer" /></button>
     </span>
   </figcaption>
 

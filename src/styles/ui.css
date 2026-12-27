@@ -749,3 +749,50 @@ ag-grid-angular.is-cards {
     transform: translateY(-0.5rem);
   }
 }
+
+/* ---------- print: one part of the page, see utils/print.ts ---------- */
+.on-paper {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  .print-around > :not(.print-around, .print-this) {
+    display: none !important;
+  }
+
+  .print-around {
+    display: block !important;
+    width: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-this {
+    /* The theme's own paper, so light text stays readable */
+    padding: 1rem;
+    background: var(--app-background);
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-this .not-on-paper {
+    display: none !important;
+  }
+
+  .print-this .on-paper {
+    display: revert;
+  }
+
+  .print-this :is(app-chart, .panel) {
+    break-inside: avoid;
+    box-shadow: none;
+  }
+}

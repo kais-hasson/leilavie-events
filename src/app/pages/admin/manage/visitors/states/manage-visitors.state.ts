@@ -4,7 +4,7 @@ import { VisitDay } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
 import { chartColors } from '../../../../../utils/chart-colors';
-import { MONTHS, today, yearsOf } from '../../../../../utils/dates';
+import { MONTHS, periodName, today, yearsOf } from '../../../../../utils/dates';
 
 export interface VisitPeriod {
   /** The start of its dates: a year, a month or a day. */
@@ -25,6 +25,7 @@ export class ManageVisitorsState {
   readonly year = signal(this.now.slice(0, 4));
   /** 01 to 12; empty means the whole year. */
   readonly month = signal(this.now.slice(5, 7));
+  readonly periodName = computed(() => periodName(this.year(), this.month()));
   readonly years = computed(() => yearsOf(this.all().map(({ day }) => day)));
 
   readonly today = computed(() => this.totalOf(this.now));

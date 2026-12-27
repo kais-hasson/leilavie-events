@@ -1,7 +1,9 @@
-import { Component, computed, inject, input, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, input, signal } from '@angular/core';
 import { TextKey } from '../../../../config/content';
 import { PreferencesService } from '../../../../services/preferences.service';
 import { SiteState } from '../../../../state/site.state';
+import { printOnly } from '../../../../utils/print';
+import { LineIcon } from '../../line-icon/component/line-icon';
 
 const TYPES = ['pie', 'line', 'bar', 'row'] as const;
 export type ChartType = (typeof TYPES)[number];
@@ -34,12 +36,14 @@ function niceStep(range: number): number {
  * Numbers for each label, drawn the way the reader chooses; the browser remembers it.
  */
 @Component({
+  imports: [LineIcon],
   selector: 'app-chart',
   styleUrl: './chart.scss',
   templateUrl: './chart.html',
 })
 export class Chart {
   readonly site = inject(SiteState);
+  private readonly element = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
   private readonly preferences = inject(PreferencesService);
   /** Names the chart, to remember its type. */
   readonly id = input.required<string>();
@@ -56,6 +60,8 @@ export class Chart {
   private readonly storageKey = computed(() => `leilavie-chart-${this.id()}`);
 
   readonly heading = input.required<string>();
+  /** The time the numbers are of, for paper; empty means all of it. */
+  readonly period = input('');
   readonly labels = input.required<string[]>();
   readonly series = input.required<ChartSeries[]>();
   /** How values read in the tooltip, and beside the lines. */
@@ -127,6 +133,10 @@ export class Chart {
       ...(rest ? [{ name: this.site.text('chart.other'), value: rest, color: grey }] : []),
       ...found.filter(({ value }) => value < 0).map((part) => ({ ...part, color: grey })),
     ];
+  }
+
+  print(): void {
+    printOnly(this.element, [this.heading(), this.period()].filter(Boolean).join(' '));
   }
 
   choose(type: string): void {

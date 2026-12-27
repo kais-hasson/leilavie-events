@@ -219,6 +219,11 @@ figcaption {
   max-height: 15.5rem;
   overflow-y: auto;
 
+  @media print {
+    max-height: none;
+    overflow: visible;
+  }
+
   li {
     display: grid;
     grid-template-columns: minmax(3rem, 30%) 1fr;
