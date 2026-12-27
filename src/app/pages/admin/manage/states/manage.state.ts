@@ -22,20 +22,6 @@ const TABS: Tab[] = [
     any: ['finances.read'],
   },
   {
-    id: 'visitors',
-    title: 'manage.visitors',
-    help: 'manage.visitors-help',
-    icon: 'cursor-arrow-rays',
-    any: ['finances.read'],
-  },
-  {
-    id: 'site-data',
-    title: 'manage.site-data',
-    help: 'manage.site-data-help',
-    icon: 'squares-2x2',
-    any: ['finances.read'],
-  },
-  {
     id: 'appointments',
     title: 'manage.appointments',
     help: 'manage.appointments-help',

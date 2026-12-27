@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { ChartSeries } from '../../../../../@shared/components/chart/component/chart';
+import { ChartPart, ChartSeries } from '../../../../../@shared/components/chart/component/chart';
 import { Finance } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
@@ -81,6 +81,14 @@ export class ManageDashboardState {
     this.series('spent'),
     this.series('taxes'),
   ]);
+  /** Where the money went: together these are what was received. */
+  readonly moneyParts = computed<ChartPart[]>(() =>
+    (['spent', 'taxes', 'profit'] as const).map((key) => ({
+      name: this.site.text(`dashboard.${key}`),
+      color: this.colors()[key === 'profit' ? 'received' : key],
+      value: this.total()[key],
+    })),
+  );
   readonly profitSeries = computed(() => [this.series('profit')]);
 
   private series(key: 'received' | 'spent' | 'taxes' | 'profit'): ChartSeries {

@@ -33,8 +33,8 @@
 </div>
 
 <div class="grid gap-3 xl:grid-cols-2">
-  <app-chart id="services" [types]="['row', 'bar']" [heading]="site.text('site-data.services')" [labels]="state.services().labels" [series]="state.services().series" [emptyTop]="4" [format]="number" [short]="number" />
-  <app-chart id="status" [types]="['pie', 'row', 'bar']" [heading]="site.text('site-data.status')" [labels]="state.status().labels" [series]="state.status().series" [partColors]="state.colors()" [emptyTop]="4" [format]="number" [short]="number" />
-  <app-chart id="months" [types]="['bar', 'line', 'area', 'row']" [heading]="site.text('site-data.months')" [labels]="state.months().labels" [series]="state.months().series" [emptyTop]="4" [format]="number" [short]="number" />
-  <app-chart id="weekdays" [types]="['bar', 'line', 'area', 'row']" [heading]="site.text('site-data.weekdays')" [labels]="state.weekdays().labels" [series]="state.weekdays().series" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="services" initial="row" [heading]="site.text('site-data.services')" [labels]="state.services().labels" [series]="state.services().series" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="status" initial="pie" [heading]="site.text('site-data.status')" [labels]="state.status().labels" [series]="state.status().series" [pie]="state.statusParts()" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="months" initial="bar" [heading]="site.text('site-data.months')" [labels]="state.months().labels" [series]="state.months().series" [emptyTop]="4" [format]="number" [short]="number" />
+  <app-chart id="weekdays" initial="bar" [heading]="site.text('site-data.weekdays')" [labels]="state.weekdays().labels" [series]="state.weekdays().series" [emptyTop]="4" [format]="number" [short]="number" />
 </div>

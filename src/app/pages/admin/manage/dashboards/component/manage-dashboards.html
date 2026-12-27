@@ -1,0 +1,14 @@
+<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+  <div class="segment max-sm:w-full" role="group" [attr.aria-label]="site.text('dashboards.choose')">
+    @for (item of views; track item.id) {
+      <button type="button" class="segment-item min-h-9 max-sm:flex-1 max-sm:px-2" [class.is-on]="item.id === view().id" [attr.aria-pressed]="item.id === view().id" (click)="choose(item.id)">{{ site.text(item.title) }}</button>
+    }
+  </div>
+  <p class="flex-1 basis-60 text-sm text-body/80">{{ site.text(view().help) }}</p>
+</div>
+
+@switch (view().id) {
+  @case ('money') { <app-manage-dashboard /> }
+  @case ('visitors') { <app-manage-visitors /> }
+  @case ('site-data') { <app-manage-site-data /> }
+}

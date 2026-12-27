@@ -22,7 +22,7 @@
 
 <app-period-picker [years]="state.years()" [(year)]="state.year" [(month)]="state.month" />
 
-<app-chart id="visitors" [types]="['line', 'area', 'bar', 'row']" [heading]="site.text('visitors.chart')" [labels]="state.labels()" [series]="state.series()" [emptyTop]="4" [format]="number" [short]="number" />
+<app-chart id="visitors" initial="line" [pie]="state.parts()" [heading]="site.text('visitors.chart')" [labels]="state.labels()" [series]="state.series()" [emptyTop]="4" [format]="number" [short]="number" />
 
 <div class="panel p-3 sm:p-5">
   <app-data-grid [rows]="state.periods()" [columns]="columns()" [pageSize]="12" [cards]="false" />

@@ -1,5 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { ChartSeries } from '../../../../../@shared/components/chart/component/chart';
+import { ChartPart, ChartSeries } from '../../../../../@shared/components/chart/component/chart';
 import { VisitDay } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
@@ -62,6 +62,18 @@ export class ManageVisitorsState {
       color: colors[index],
       values: this.periods().map((period) => period[key]),
     }));
+  });
+
+  /** Every visit is someone's first of the day, or another one. */
+  readonly parts = computed<ChartPart[]>(() => {
+    const colors = chartColors(this.themes.current().theme);
+    const sum = (key: 'visitors' | 'visits') =>
+      this.periods().reduce((total, period) => total + period[key], 0);
+    const visitors = sum('visitors');
+    return [
+      { name: this.site.text('visitors.first'), color: colors[0], value: visitors },
+      { name: this.site.text('visitors.again'), color: colors[1], value: sum('visits') - visitors },
+    ];
   });
 
   private totalOf(start: string) {

@@ -60,9 +60,15 @@
     @for (color of colors; track color.field) {
       <div class="row-card">
         <label [for]="color.field">{{ text(color.label) }}</label>
-        <span class="flex items-center gap-3 font-sans text-sm">{{ state.model()[color.field] }}
-          <input type="color" class="h-10 w-16" [id]="color.field" [formField]="form[color.field]" />
-        </span>
+        <div>
+          <span class="flex items-center gap-3">
+            <input type="text" class="field w-32 font-sans" autocomplete="off" spellcheck="false" placeholder="#6b5282" [id]="color.field" [formField]="form[color.field]" (change)="tidy(color.field)" />
+            <input type="color" class="h-10 w-16 shrink-0" [attr.aria-label]="text(color.label)" [value]="hexColor(state.model()[color.field]) ?? '#ffffff'" (input)="pickColor(color.field, $any($event.target).value)" />
+          </span>
+          @if (form[color.field]().touched() && form[color.field]().invalid()) {
+            <p class="field-error max-w-56">{{ text('design.color-error') }}</p>
+          }
+        </div>
       </div>
     }
     @for (font of fontFields; track font.field) {
