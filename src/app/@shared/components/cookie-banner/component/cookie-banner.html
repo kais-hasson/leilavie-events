@@ -1,0 +1,12 @@
+@if (shown()) {
+  <section class="panel fixed inset-x-3 bottom-3 z-40 mx-auto flex max-w-3xl flex-col gap-4 bg-background p-5 font-app shadow-2xl sm:flex-row sm:items-center" [attr.aria-label]="site.text('cookies.banner-title')">
+    <div class="flex-1">
+      <p class="font-semibold text-heading">{{ site.text('cookies.banner-title') }}</p>
+      <p class="mt-1 text-sm text-body">
+        {{ site.text('cookies.banner-text') }}
+        <a [routerLink]="urls.cookies" class="font-semibold text-accent underline">{{ site.text('cookies.link') }}</a>
+      </p>
+    </div>
+    <app-cookie-buttons />
+  </section>
+}

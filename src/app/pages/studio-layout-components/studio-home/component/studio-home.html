@@ -1,0 +1,48 @@
+<div class="grid gap-3 p-3 sm:gap-4 sm:p-4 lg:grid-cols-3">
+  <div class="edit-area flex min-h-[28rem] items-end overflow-hidden rounded-3xl lg:col-span-2 lg:row-span-2 lg:min-h-[38rem]">
+    <img appPhotoRetry [src]="site.photo('hero-1')" alt="" fetchpriority="high" class="absolute inset-0 h-full w-full object-cover" />
+    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent"></div>
+    <div class="relative flex flex-col items-start gap-4 p-6 text-white sm:p-10">
+      <p class="font-app text-sm font-semibold"><app-text key="home.eyebrow" /></p>
+      <h1 class="title-large text-white"><app-text key="home.heading" /></h1>
+    </div>
+    <app-edit-button [slots]="['hero-1']" place="right-3 top-3" />
+  </div>
+
+  <div class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-accent p-6 text-on-accent sm:p-8">
+    <p class="lead text-on-accent"><app-text key="home.description" /></p>
+    <span class="edit-area inline-flex">
+      <a appSectionLink="our-services" class="btn bg-background text-accent hover:shadow-lg">{{ site.text('home.explore') }}<app-line-icon name="arrow-right" /></a>
+      <app-edit-button [texts]="['home.explore']" />
+    </span>
+  </div>
+
+  <div class="flex flex-col justify-between gap-6 rounded-3xl bg-primary/25 p-6 sm:p-8">
+    <div class="flex items-center gap-4">
+      <div class="edit-area shrink-0">
+        <img [src]="site.photo('service-area')" alt="" class="h-20 w-20 object-contain" />
+        <app-edit-button [slots]="['service-area']" />
+      </div>
+      <div>
+        <p class="text-sm font-semibold text-accent"><app-text key="home.area-title" /></p>
+        <p class="card-title text-2xl"><app-text key="home.area-name" /></p>
+        <p class="text-sm"><app-text key="home.area-note" /></p>
+      </div>
+    </div>
+    <div class="edit-area flex flex-wrap gap-2">
+      @for (category of site.lines('home.categories'); track $index) {
+        <a appSectionLink="our-services" class="btn btn-small capitalize">{{ category }}</a>
+      }
+      <app-edit-button [texts]="['home.categories']" />
+    </div>
+  </div>
+
+  <div class="edit-area min-w-0 lg:col-span-3">
+    <div class="flex snap-x gap-3 overflow-x-auto rounded-3xl sm:gap-4" tabindex="0" role="group" [attr.aria-label]="site.text('photos.slider')">
+      @for (slot of site.sliderSlots().slice(1); track slot) {
+        <img appPhotoRetry [src]="site.photo(slot)" alt="" loading="lazy" class="h-60 w-52 shrink-0 grow snap-start rounded-3xl object-cover sm:h-72" />
+      }
+    </div>
+    <app-edit-button slider place="right-3 top-3" />
+  </div>
+</div>

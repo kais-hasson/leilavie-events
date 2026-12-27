@@ -1,0 +1,15 @@
+<div class="px-3 py-14 sm:px-4 lg:py-20">
+  <div class="edit-area">
+    <img [src]="site.photo('about')" [alt]="site.text('about.title')" loading="lazy" class="h-80 w-full rounded-3xl object-cover sm:h-[30rem]" />
+    <app-edit-button [slots]="['about']" place="right-3 top-3" />
+  </div>
+  <div appScrollReveal class="relative mx-3 -mt-16 flex max-w-3xl flex-col items-start gap-5 rounded-3xl bg-background p-6 shadow-xl sm:mx-10 sm:-mt-32 sm:p-10">
+    <p class="font-app-secondary text-3xl text-accent"><app-text key="about.title" /></p>
+    <h2 class="title"><app-text key="about.heading" /></h2>
+    <p class="lead"><app-text key="about.description" /></p>
+    <span class="edit-area inline-flex">
+      <a appSectionLink="our-services" class="btn btn-outline">{{ site.text('about.more') }}</a>
+      <app-edit-button [texts]="['about.more']" />
+    </span>
+  </div>
+</div>

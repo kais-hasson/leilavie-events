@@ -34,6 +34,19 @@
   <p class="field-error" role="alert">{{ state.error() }}</p>
 }
 
+<section class="mt-8 border-t border-accent/15 pt-6">
+  <h2 class="card-title text-2xl">{{ text('design.first') }}</h2>
+  <p class="mb-4 mt-1 text-sm text-body/85">{{ text('design.first-help') }}</p>
+  <div class="grid gap-x-8 gap-y-6 lg:grid-cols-3">
+    @for (kind of kinds; track kind) {
+      <div>
+        <h3 class="field-label">{{ text(looks[kind].title) }}</h3>
+        <app-look-picker [kind]="kind" [value]="settings.initial(kind)" [disabled]="state.busy()" (picked)="showFirst(kind, $event)" />
+      </div>
+    }
+  </div>
+</section>
+
 <form [formRoot]="form" class="mt-8 border-t border-accent/15 pt-6">
   <h2 class="card-title mb-4 text-2xl">{{ text('design.new') }}</h2>
   <div class="mb-3 max-w-md">

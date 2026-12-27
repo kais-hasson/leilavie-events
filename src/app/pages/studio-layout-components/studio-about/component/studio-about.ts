@@ -1,0 +1,16 @@
+import { Component, inject } from '@angular/core';
+import { EditButton } from '../../../../@shared/components/edit-button/component/edit-button';
+import { EditableText } from '../../../../@shared/components/editable-text/component/editable-text';
+import { ScrollRevealDirective } from '../../../../@shared/directives/scroll-reveal.directive';
+import { SectionLinkDirective } from '../../../../@shared/directives/section-link.directive';
+import { SiteState } from '../../../../state/site.state';
+
+@Component({
+  imports: [EditButton, EditableText, ScrollRevealDirective, SectionLinkDirective],
+  selector: 'app-studio-about',
+  styleUrl: './studio-about.scss',
+  templateUrl: './studio-about.html',
+})
+export class StudioAbout {
+  readonly site = inject(SiteState);
+}

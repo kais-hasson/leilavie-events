@@ -4,6 +4,7 @@ import { wcagContrast } from 'culori';
 import { FONTS, FONT_FILES } from '../config/content';
 import { Palette, Theme } from '../config/themes';
 import { ThemeState } from '../state/theme.state';
+import { PreferencesService } from './preferences.service';
 
 const THEME_STORAGE_KEY = 'leilavie-theme';
 const DESIGN_STORAGE_KEY = 'leilavie-design';
@@ -19,12 +20,13 @@ export class ThemeService {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly state = inject(ThemeState);
+  private readonly preferences = inject(PreferencesService);
 
   constructor() {
-    this.state.chosen.set(this.read(THEME_STORAGE_KEY));
+    this.state.chosen.set(this.preferences.read(THEME_STORAGE_KEY));
     try {
       // The design of the last visit, so its colors show before the API answers.
-      this.state.design.set(JSON.parse(this.read(DESIGN_STORAGE_KEY) || '{}'));
+      this.state.design.set(JSON.parse(this.preferences.read(DESIGN_STORAGE_KEY) || '{}'));
     } catch {
       /* not readable: the API's answer replaces it */
     }
@@ -34,32 +36,13 @@ export class ThemeService {
 
   setTheme(id: string): void {
     this.state.chosen.set(id);
-    this.store(THEME_STORAGE_KEY, id);
+    this.preferences.write(THEME_STORAGE_KEY, id);
   }
 
   /** The themes and choices saved by an admin. */
   setDesign(design: Record<string, string>): void {
     this.state.design.set(design);
-    this.store(DESIGN_STORAGE_KEY, JSON.stringify(design));
-  }
-
-  private read(key: string): string {
-    try {
-      return (this.isBrowser && localStorage.getItem(key)) || '';
-    } catch {
-      /* localStorage unavailable (e.g. private mode) */
-      return '';
-    }
-  }
-
-  private store(key: string, value: string): void {
-    try {
-      if (this.isBrowser) {
-        localStorage.setItem(key, value);
-      }
-    } catch {
-      /* localStorage unavailable (e.g. private mode) */
-    }
+    this.preferences.write(DESIGN_STORAGE_KEY, JSON.stringify(design));
   }
 
   private applyTheme(theme: Theme): void {
@@ -96,7 +79,7 @@ export class ThemeService {
       this.document.head.append(link);
     }
     const css = this.document.documentElement.style.cssText;
-    this.store(LOOK_STORAGE_KEY, JSON.stringify({ css, fonts: urls }));
+    this.preferences.write(LOOK_STORAGE_KEY, JSON.stringify({ css, fonts: urls }));
   }
 
   /** Text shades of the theme that can be read on its background, light or dark. */

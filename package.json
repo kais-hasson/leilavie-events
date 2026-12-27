@@ -7,6 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
+    "test:seo": "node scripts/seo-check.mjs",
     "serve:ssr:leilavie-events": "node dist/leilavie-events/server/server.mjs"
   },
   "private": true,

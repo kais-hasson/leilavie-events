@@ -1,10 +1,10 @@
-/* A white sheet in every theme, so the bar colors always stand out from it. */
+/* On the theme's background; the bars get colors that stand out from it (see chartColors). */
 .chart {
   padding: 1.25rem;
-  border: 1px solid rgb(0 0 0 / 10%);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 15%, transparent);
   border-radius: 1rem;
-  background: #fff;
-  color: #666;
+  background: var(--app-background);
+  color: var(--app-body);
   font:
     0.75rem / 1.4 system-ui,
     sans-serif;
@@ -19,7 +19,7 @@ figcaption {
   margin-bottom: 1.5rem;
 
   strong {
-    color: #191919;
+    color: var(--app-heading);
     font-size: 1rem;
   }
 }
@@ -50,10 +50,10 @@ figcaption {
 .tick {
   position: absolute;
   inset-inline: 0;
-  border-top: 1px solid #ececec;
+  border-top: 1px solid color-mix(in srgb, var(--app-body) 15%, transparent);
 
   &.zero {
-    border-color: #bbb;
+    border-color: color-mix(in srgb, var(--app-body) 50%, transparent);
   }
 
   span {
@@ -81,7 +81,7 @@ figcaption {
 
   &:hover,
   &:focus-visible {
-    background: rgb(0 0 0 / 5%);
+    background: color-mix(in srgb, var(--app-accent) 10%, transparent);
 
     .tip {
       visibility: visible;
@@ -122,9 +122,9 @@ figcaption {
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.6rem 0.8rem;
-  border: 1px solid rgb(0 0 0 / 12%);
+  border: 1px solid color-mix(in srgb, var(--app-accent) 25%, transparent);
   border-radius: 0.6rem;
-  background: #fff;
+  background: var(--app-background);
   box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
   transform: translateX(-50%);
   white-space: nowrap;
@@ -143,7 +143,7 @@ figcaption {
 
   b,
   strong {
-    color: #191919;
+    color: var(--app-heading);
   }
 
   span {

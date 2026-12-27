@@ -7,7 +7,7 @@
       <p class="font-app-secondary text-3xl text-accent"><app-text key="about.signature" /></p>
     </div>
     <div class="edit-area min-h-80">
-      <img [src]="site.photo('about')" alt="" class="absolute inset-0 h-full w-full object-cover" />
+      <img [src]="site.photo('about')" [alt]="site.text('about.title')" class="absolute inset-0 h-full w-full object-cover" />
       <app-edit-button [slots]="['about']" place="right-3 top-3" />
     </div>
   </div>

@@ -1,0 +1,30 @@
+<div class="grid grid-cols-2 gap-3">
+  @for (option of options(); track option.id) {
+    <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="value() === option.id" [attr.aria-pressed]="value() === option.id" [disabled]="disabled()" (click)="picked.emit(option.id)">
+      @switch (option.id) {
+        @case ('leilavie') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect width="80" height="48" rx="3" opacity=".12"/><rect x="4" y="4" width="72" height="7" rx="3" opacity=".6"/><rect x="6" y="18" width="28" height="5" rx="1"/><rect x="6" y="27" width="22" height="3" rx="1" opacity=".5"/><rect x="42" y="16" width="32" height="26" rx="2" opacity=".5"/></svg>
+        }
+        @case ('public') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect width="80" height="48" rx="3" opacity=".12"/><rect width="80" height="8" opacity=".6"/><rect x="24" y="14" width="32" height="5" rx="1"/><rect x="28" y="22" width="24" height="3" rx="1" opacity=".5"/><rect x="14" y="29" width="52" height="14" rx="2" opacity=".5"/></svg>
+        }
+        @case ('rounded') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="14" y="6" width="52" height="36" rx="12" opacity=".5"/></svg>
+        }
+        @case ('square') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="14" y="6" width="52" height="36" opacity=".5"/></svg>
+        }
+        @case ('single-page') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="24" y="2" width="32" height="13" rx="2" opacity=".7"/><rect x="24" y="17" width="32" height="13" rx="2" opacity=".5"/><rect x="24" y="32" width="32" height="13" rx="2" opacity=".3"/></svg>
+        }
+        @case ('pages') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="4" y="10" width="22" height="28" rx="2" opacity=".7"/><rect x="29" y="10" width="22" height="28" rx="2" opacity=".5"/><rect x="54" y="10" width="22" height="28" rx="2" opacity=".3"/></svg>
+        }
+        @case ('studio') {
+          <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect width="80" height="48" rx="3" opacity=".12"/><rect x="3" y="3" width="16" height="42" rx="2" opacity=".6"/><rect x="23" y="3" width="34" height="26" rx="2"/><rect x="60" y="3" width="17" height="12" rx="2" opacity=".5"/><rect x="60" y="17" width="17" height="12" rx="2" opacity=".3"/><rect x="23" y="32" width="54" height="13" rx="2" opacity=".5"/></svg>
+        }
+      }
+      {{ site.text(option.text) }}
+    </button>
+  }
+</div>

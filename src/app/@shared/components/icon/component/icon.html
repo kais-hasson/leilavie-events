@@ -1,5 +1,1 @@
-<img
-  [src]="iconUrl()"
-  [alt]="name()"
-  [class]="sizeClass()"
-/>
+<span class="shape" [class]="sizeClass()" [style.--shape]="'url(' + iconUrl() + ')'" aria-hidden="true"></span>

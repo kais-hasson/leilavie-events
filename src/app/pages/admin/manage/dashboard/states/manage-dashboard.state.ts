@@ -2,6 +2,8 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { ChartSeries } from '../../../../../@shared/components/bar-chart/component/bar-chart';
 import { Finance } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
+import { ThemeState } from '../../../../../state/theme.state';
+import { chartColors } from '../../../../../utils/chart-colors';
 import { profitOf } from '../../../../../utils/money';
 
 /** The money is in cents. */
@@ -26,9 +28,6 @@ const MONTHS = Array.from({ length: 12 }, (_, index) => ({
   name: new Date(2000, index, 1).toLocaleString('en-US', { month: 'short' }),
 }));
 
-// Chosen to stay apart for color-blind readers; each amount keeps its color.
-const COLORS = { received: '#257de0', spent: '#f47230', taxes: '#00b894', profit: '#6a4ce2' };
-
 function totalsOf(rows: Finance[]): Totals {
   const accepted = rows.filter((row) => row.status === 'approved');
   const sum = (value: (row: Finance) => number | null) =>
@@ -48,6 +47,12 @@ function totalsOf(rows: Finance[]): Totals {
 @Injectable()
 export class ManageDashboardState {
   private readonly site = inject(SiteState);
+  private readonly themes = inject(ThemeState);
+  /** Each amount keeps its color, which follows the theme. */
+  private readonly colors = computed(() => {
+    const [received, spent, taxes] = chartColors(this.themes.current().theme);
+    return { received, spent, taxes, profit: 'var(--app-accent)' };
+  });
   private readonly thisYear = String(new Date().getFullYear());
   readonly months = MONTHS;
   readonly all = signal<Finance[]>([]);
@@ -88,10 +93,10 @@ export class ManageDashboardState {
   ]);
   readonly profitSeries = computed(() => [this.series('profit')]);
 
-  private series(key: keyof typeof COLORS): ChartSeries {
+  private series(key: 'received' | 'spent' | 'taxes' | 'profit'): ChartSeries {
     return {
       name: this.site.text(`dashboard.${key}`),
-      color: COLORS[key],
+      color: this.colors()[key],
       values: this.periods().map((period) => period[key]),
     };
   }

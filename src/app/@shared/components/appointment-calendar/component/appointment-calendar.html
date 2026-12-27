@@ -48,23 +48,15 @@
     </p>
   } @else if (auth.user()?.bookingBlocked && !state.selected()) {
     <p class="mt-3 text-sm text-accent" role="status">{{ site.text('booking.blocked') }}</p>
-  } @else if (state.selected()) {
+  } @else if (state.selectedAppointment(); as appointment) {
     <div class="mt-3 flex flex-col gap-2">
       <p class="text-sm font-semibold text-heading">{{ state.selected() | date: 'fullDate' }}</p>
-      @if (state.selectedAppointment(); as appointment) {
-        <p class="text-sm text-accent">{{ site.text('booking.status') }}: {{ site.text($any('booking.' + appointment.status)) }}</p>
-        @if (appointment.note) {
-          <p class="text-sm text-body/80">{{ appointment.note }}</p>
-        }
-        @if (appointment.status === 'pending') {
-          <button type="button" class="btn btn-primary btn-block" [disabled]="state.cancelling()" (click)="cancel(appointment.id)">{{ site.text('booking.cancel') }}</button>
-        }
-      } @else {
-        <form [formRoot]="form" class="flex flex-col gap-2">
-          <label class="field-label" for="booking-note">{{ site.text('booking.note') }}</label>
-          <textarea id="booking-note" rows="2" class="field" [formField]="form.note"></textarea>
-          <button type="submit" class="btn btn-primary btn-block" [disabled]="form().submitting()">{{ site.text('booking.send') }}</button>
-        </form>
+      <p class="text-sm text-accent">{{ site.text('booking.status') }}: {{ site.text($any('booking.' + appointment.status)) }}</p>
+      @if (appointment.note) {
+        <p class="whitespace-pre-line text-sm text-body/80">{{ appointment.note }}</p>
+      }
+      @if (appointment.status === 'pending') {
+        <button type="button" class="btn btn-primary btn-block" [disabled]="state.cancelling()" (click)="cancel(appointment.id)">{{ site.text('booking.cancel') }}</button>
       }
     </div>
   }
@@ -72,7 +64,64 @@
   @if (state.message() && auth.user()) {
     <p class="mt-2 text-sm text-accent" role="status">{{ state.message() }}</p>
   }
-  @if (state.error()) {
+  @if (state.error() && !booking()) {
     <p class="field-error" role="alert">{{ state.error() }}</p>
   }
 </div>
+
+@if (booking()) {
+  <app-modal [heading]="site.text('booking.dialog')" (closed)="close()">
+    <form [formRoot]="form" class="flex flex-col gap-5 text-left">
+      <p class="flex items-center gap-2 font-semibold text-accent"><app-line-icon name="calendar-days" />{{ state.selected() | date: 'fullDate' }}</p>
+
+      <fieldset>
+        <legend class="field-label">{{ site.text('booking.services') }}</legend>
+        <div class="grid gap-2 sm:grid-cols-2">
+          @for (service of site.catalog('services'); track service.id) {
+            @let chosen = form.services().value().includes(service.title);
+            <button type="button" class="pick-item text-sm" [class.is-active]="chosen" [attr.aria-pressed]="chosen" (click)="toggleService(service.title)">
+              <img [src]="site.itemPhoto(service.id)" alt="" loading="lazy" class="h-11 w-11 shrink-0 rounded-lg object-cover" />
+              <span class="flex-1">{{ service.title }}</span>
+              <app-line-icon class="text-accent" [name]="chosen ? 'check-circle' : 'plus'" />
+            </button>
+          }
+        </div>
+        @if (form.services().touched() && form.services().invalid()) {
+          <p class="field-error">{{ site.text('booking.services-error') }}</p>
+        }
+      </fieldset>
+
+      <div>
+        <label class="field-label" for="booking-location">{{ site.text('booking.location') }}</label>
+        <input id="booking-location" type="text" autocomplete="street-address" class="field" [formField]="form.location" />
+        @if (form.location().touched() && form.location().invalid()) {
+          <p class="field-error">{{ site.text('booking.location-error') }}</p>
+        }
+      </div>
+
+      <div>
+        <label class="field-label" for="booking-guests">{{ site.text('booking.guests') }}</label>
+        <input id="booking-guests" type="number" inputmode="numeric" step="1" class="field" [formField]="form.guests" />
+        @if (form.guests().touched() && form.guests().invalid()) {
+          <p class="field-error">{{ site.text('booking.guests-error') }}</p>
+        }
+      </div>
+
+      <div>
+        <label class="field-label" for="booking-note">{{ site.text('manage.note') }}</label>
+        <textarea id="booking-note" rows="3" class="field" [formField]="form.note"></textarea>
+        @if (form.note().invalid()) {
+          <p class="field-error">{{ site.text('booking.too-long') }}</p>
+        }
+      </div>
+
+      @if (state.error()) {
+        <p class="field-error" role="alert">{{ state.error() }}</p>
+      }
+      <div class="flex justify-end gap-2">
+        <button type="button" class="btn btn-outline" (click)="close()">{{ site.text('manage.cancel') }}</button>
+        <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">{{ site.text('booking.send') }}</button>
+      </div>
+    </form>
+  </app-modal>
+}

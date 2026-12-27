@@ -4,6 +4,7 @@ import {
   GridAction,
   actionsColumn,
 } from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import { bookingColumns } from '../../../../../@shared/components/data-grid/grids/booking-columns';
 import { TextKey } from '../../../../../config/content';
 import { Appointment } from '../../../../../models/models';
 
@@ -32,7 +33,7 @@ export function appointmentColumns(
       minWidth: 200,
       tooltipField: 'customerAddress',
     },
-    { field: 'note', headerName: text('manage.note'), tooltipField: 'note' },
+    ...bookingColumns(text),
     {
       field: 'status',
       headerName: text('manage.status'),
