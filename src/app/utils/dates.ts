@@ -8,6 +8,10 @@ export const MONTHS = Array.from({ length: 12 }, (_, index) => ({
   name: new Date(2000, index, 1).toLocaleString('en-US', { month: 'short' }),
 }));
 
+/** Dec 2026, 2026, or nothing for every year. */
+export const periodName = (year: string, month = '') =>
+  [year && MONTHS.find(({ value }) => value === month)?.name, year].filter(Boolean).join(' ');
+
 /** The years of these dates and this year, newest first. */
 export const yearsOf = (dates: string[]) =>
   [...new Set([today(), ...dates].map((date) => date.slice(0, 4)))].sort().reverse();

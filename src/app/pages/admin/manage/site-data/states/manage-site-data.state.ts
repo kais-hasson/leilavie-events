@@ -5,7 +5,7 @@ import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
 import { readNote, servicesOf } from '../../../../../utils/booking-note';
 import { chartColors } from '../../../../../utils/chart-colors';
-import { MONTHS, today, yearsOf } from '../../../../../utils/dates';
+import { MONTHS, periodName, today, yearsOf } from '../../../../../utils/dates';
 
 const STATUSES = ['approved', 'pending', 'rejected'] as const;
 
@@ -19,6 +19,7 @@ export class ManageSiteDataState {
   readonly customers = signal<number | null>(null);
   /** Empty means every year. */
   readonly year = signal(today().slice(0, 4));
+  readonly periodName = computed(() => periodName(this.year()));
   readonly years = computed(() => yearsOf(this.all().map((row) => row.date)));
   /** The requests of the chosen year, by the day of the event. */
   readonly rows = computed(() => this.all().filter((row) => row.date.startsWith(this.year())));

@@ -1,10 +1,12 @@
-<div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+<h1 class="on-paper card-title text-2xl">{{ site.text(view().title) }}</h1>
+<div class="not-on-paper flex flex-wrap items-center gap-x-4 gap-y-2">
   <div class="segment max-sm:w-full" role="group" [attr.aria-label]="site.text('dashboards.choose')">
     @for (item of views; track item.id) {
       <button type="button" class="segment-item min-h-9 max-sm:flex-1 max-sm:px-2" [class.is-on]="item.id === view().id" [attr.aria-pressed]="item.id === view().id" (click)="choose(item.id)">{{ site.text(item.title) }}</button>
     }
   </div>
   <p class="flex-1 basis-60 text-sm text-body/80">{{ site.text(view().help) }}</p>
+  <button type="button" class="btn btn-small" (click)="print()"><app-line-icon name="printer" />{{ site.text('chart.print') }}</button>
 </div>
 
 @switch (view().id) {

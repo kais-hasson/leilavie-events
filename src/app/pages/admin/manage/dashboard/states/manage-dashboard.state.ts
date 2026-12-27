@@ -4,7 +4,7 @@ import { Finance } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
 import { chartColors } from '../../../../../utils/chart-colors';
-import { MONTHS, today, yearsOf } from '../../../../../utils/dates';
+import { MONTHS, periodName, today, yearsOf } from '../../../../../utils/dates';
 import { profitOf } from '../../../../../utils/money';
 
 /** The money is in cents. */
@@ -55,6 +55,7 @@ export class ManageDashboardState {
   readonly year = signal(today().slice(0, 4));
   /** 01 to 12; empty means the whole year. */
   readonly month = signal('');
+  readonly periodName = computed(() => periodName(this.year(), this.month()));
   readonly years = computed(() => yearsOf(this.all().map((row) => row.date)));
 
   /** The chosen year month by month, or every year. */

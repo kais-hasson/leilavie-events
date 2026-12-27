@@ -478,6 +478,7 @@ export const TEXTS = {
     'Design: wrong color code',
     'Use # and 6 characters: numbers 0-9 and letters a-f, like #6b5282.',
   ],
+  'chart.print': ['Charts: print button', 'Print or save as PDF'],
   'chart.type': ['Charts: type list', 'Chart type'],
   'chart.bar': ['Charts: bars', 'Bars'],
   'chart.line': ['Charts: lines', 'Lines'],
