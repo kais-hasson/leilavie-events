@@ -91,6 +91,13 @@ export interface Finance {
   attended: boolean | null;
 }
 
+/** How often the site was opened on a day, and by how many browsers. */
+export interface VisitDay {
+  day: string;
+  visitors: number;
+  visits: number;
+}
+
 export type FinanceValue = { [K in 'priceCents' | 'taxCents' | 'spentCents']: number } & {
   attended: boolean;
 };

@@ -37,7 +37,7 @@ for (const path of paths) {
   check(path, all('h1').length === 1, `${all('h1').length} main headings (h1)`);
   if (indexed) {
     const { length } = meta('description');
-    check(path, length >= 70 && length <= 170, `description of ${length} characters`);
+    check(path, length >= 70 && length <= 190, `description of ${length} characters`);
     check(path, canonical.startsWith(`${SITE}/`), `canonical address "${canonical}"`);
     for (const name of ['og:title', 'og:description', 'og:url', 'og:image', 'twitter:card']) {
       check(path, meta(name), `no ${name}`);

@@ -1,6 +1,7 @@
 import { formatDate } from '@angular/common';
 import { ColDef } from 'ag-grid-community';
 import { actionsColumn } from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import { moneyColumn } from '../../../../../@shared/components/data-grid/grids/money-column';
 import { TextKey } from '../../../../../config/content';
 import { Finance } from '../../../../../models/models';
 import { money, profitOf } from '../../../../../utils/money';
@@ -10,12 +11,15 @@ export function priceColumns(
   /** Missing when the signed-in user may only look. */
   edit?: (row: Finance) => void,
 ): ColDef<Finance>[] {
-  const amount = (name: TextKey, value: (row: Finance) => number | null): ColDef<Finance> => ({
+  const amount = (
+    name: TextKey,
+    kind: 'in' | 'out' | 'profit',
+    value: (row: Finance) => number | null,
+  ): ColDef<Finance> => ({
+    ...moneyColumn<Finance>(kind),
     colId: name,
     headerName: text(name),
     minWidth: 110,
-    type: 'rightAligned',
-    cellClass: ['ag-right-aligned-cell', 'font-sans'],
     valueGetter: ({ data }) => (data && data.priceCents !== null ? value(data) : null),
     valueFormatter: ({ value }) => (value === null ? '—' : money(value)),
   });
@@ -28,10 +32,10 @@ export function priceColumns(
       valueFormatter: ({ value }) => formatDate(value, 'mediumDate', 'en-US'),
     },
     { field: 'customerName', headerName: text('manage.customer') },
-    amount('prices.price', (row) => row.priceCents),
-    amount('prices.tax', (row) => row.taxCents),
-    amount('prices.spent', (row) => row.spentCents),
-    amount('prices.profit', profitOf),
+    amount('prices.price', 'in', (row) => row.priceCents),
+    amount('prices.tax', 'out', (row) => row.taxCents),
+    amount('prices.spent', 'out', (row) => row.spentCents),
+    amount('prices.profit', 'profit', profitOf),
     {
       field: 'attended',
       headerName: text('prices.attended'),

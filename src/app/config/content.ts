@@ -70,6 +70,8 @@ export const TEXTS = {
   'booking.approved': ['Appointment: approved label', 'Approved'],
   'booking.rejected': ['Appointment: rejected label', 'Rejected'],
   'booking.status': ['Appointment: status label', 'Status'],
+  'booking.choose': ['Appointment: choose button', 'Choose this day'],
+  'booking.save-the-date': ['Appointment: invitation heading', 'Save the date'],
   'booking.cancel': ['Appointment: cancel button', 'Cancel request'],
   'booking.cancelled': ['Appointment: cancelled message', 'Your request was cancelled.'],
   'auth.eyebrow': ['Sign in: small heading', 'Account'],
@@ -259,7 +261,7 @@ export const TEXTS = {
   'dashboard.profit-chart': ['Dashboard: profit chart', 'Profit'],
   'dashboard.period': ['Dashboard: period column', 'Period'],
   'privileges.group-money': ['Privileges page: money group', 'Prices and dashboard'],
-  'privilege.finances-read': ['Privilege: finances read', 'See prices and the dashboard'],
+  'privilege.finances-read': ['Privilege: finances read', 'See prices, the dashboard, visitors and site data'],
   'privilege.finances-update': ['Privilege: finances update', 'Change prices, taxes and costs'],
   'manage.theme-default': ['Manage page: theme default', 'Theme default'],
   'manage.color-primary': ['Manage page: color primary', 'Primary color'],
@@ -400,7 +402,7 @@ export const TEXTS = {
   'cookies.banner-title': ['Cookies: banner heading', 'Your cookie choices'],
   'cookies.banner-text': [
     'Cookies: banner text',
-    'We use a necessary cookie to keep you signed in. With your permission, we also remember your theme and layout on this device.',
+    'We use a necessary cookie to keep you signed in. We also count visits without knowing who you are, and with your permission we remember your theme and layout on this device.',
   ],
   'cookies.accept': ['Cookies: accept button', 'Accept all'],
   'cookies.decline': ['Cookies: decline button', 'Only necessary'],
@@ -411,7 +413,7 @@ export const TEXTS = {
   'cookies.title': ['Cookie policy: heading', 'Cookie Policy'],
   'cookies.intro': [
     'Cookie policy: introduction',
-    'This page explains what our website saves on your device, why, and how you can change your mind. We do not use advertising or analytics cookies.',
+    'This page explains what our website saves on your device, why, and how you can change your mind. We do not use advertising cookies, and we do not follow you to other websites.',
   ],
   'cookies.necessary-title': ['Cookie policy: necessary heading', 'Necessary'],
   'cookies.necessary-text': [
@@ -422,6 +424,11 @@ export const TEXTS = {
   'cookies.optional-text': [
     'Cookie policy: optional',
     'If you accept, your browser remembers the theme, colors, fonts, layout, corners and page style of your last visit. It stays in your browser until you clear it or choose “Only necessary”, which deletes it.',
+  ],
+  'cookies.visits-title': ['Cookie policy: visits heading', 'Counting visits'],
+  'cookies.visits-text': [
+    'Cookie policy: visits',
+    'Your browser notes the date of your last visit, so we count you once a day. We keep only the number of visitors per day, without your name, IP address or any other detail about you. Choose “Only necessary” to delete the date and stop it.',
   ],
   'cookies.others-title': ['Cookie policy: other companies heading', 'Other companies'],
   'cookies.others-text': [
@@ -467,6 +474,38 @@ export const TEXTS = {
   'policy.updated': ['Policies: date', 'Last updated: December 27, 2026'],
   'policy.contact-title': ['Policies: contact heading', 'Questions'],
   'policy.contact-text': ['Policies: contact', 'Write to us and we will be glad to help.'],
+  'chart.type': ['Charts: type list', 'Chart type'],
+  'chart.bar': ['Charts: bars', 'Bars'],
+  'chart.line': ['Charts: lines', 'Lines'],
+  'chart.area': ['Charts: areas', 'Areas'],
+  'chart.row': ['Charts: rows', 'Rows'],
+  'chart.pie': ['Charts: pie', 'Pie'],
+  'manage.actions': ['Manage page: actions column', 'Actions'],
+  'manage.visitors': ['Manage page: visitors', 'Visitors'],
+  'manage.visitors-help': [
+    'Manage page: visitors help',
+    'How many people open your site. Someone who comes back on another day counts again; staff do not count.',
+  ],
+  'manage.site-data': ['Manage page: site data', 'Site data'],
+  'manage.site-data-help': [
+    'Manage page: site data help',
+    'What your customers ask for, and what is on your site.',
+  ],
+  'visitors.today': ['Visitors page: today', 'Visitors today'],
+  'visitors.month': ['Visitors page: this month', 'Visitors this month'],
+  'visitors.all': ['Visitors page: all time', 'Visitors in all'],
+  'visitors.visits-all': ['Visitors page: all visits', 'Visits in all'],
+  'visitors.chart': ['Visitors page: chart', 'Visitors and visits'],
+  'visitors.visitors': ['Visitors page: visitors', 'Visitors'],
+  'visitors.visits': ['Visitors page: visits', 'Visits'],
+  'site-data.requests': ['Site data page: requests', 'Appointment requests'],
+  'site-data.guests': ['Site data page: people', 'People at accepted events'],
+  'site-data.customers': ['Site data page: customers', 'Customer accounts'],
+  'site-data.photos': ['Site data page: photos', 'Uploaded photos'],
+  'site-data.services': ['Site data page: services chart', 'Most wanted services'],
+  'site-data.status': ['Site data page: answers chart', 'Your answers'],
+  'site-data.months': ['Site data page: months chart', 'Events by month'],
+  'site-data.weekdays': ['Site data page: weekdays chart', 'Events by weekday'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type TextKey = keyof typeof TEXTS;

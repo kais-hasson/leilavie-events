@@ -15,10 +15,11 @@ import {
   Router,
   RouterOutlet,
 } from '@angular/router';
-import { filter, take } from 'rxjs';
+import { filter, finalize, take } from 'rxjs';
 import { CookieBanner } from './@shared/components/cookie-banner/component/cookie-banner';
 import { SiteEditor } from './@shared/components/site-editor/component/site-editor';
 import { Settings } from './pages/layouts/settings/component/settings';
+import { VisitsService } from './services/visits.service';
 import { SeoService } from './services/seo.service';
 import { SectionNavigation } from './services/section-navigation.service';
 import { AuthState } from './state/auth.state';
@@ -70,6 +71,7 @@ export class App {
     });
     const site = inject(SiteState);
     const auth = inject(AuthState);
+    const visits = inject(VisitsService);
     const theme = this.themeService;
     effect(() => {
       const design = site.design();
@@ -80,7 +82,17 @@ export class App {
     // In the browser only: prerendered pages carry the built-in content.
     afterNextRender(() => {
       site.load();
-      auth.refresh().subscribe({ error: () => undefined });
+      // Staff are not visitors, so it waits to know who this is.
+      auth
+        .refresh()
+        .pipe(
+          finalize(() => {
+            if (!auth.isStaff()) {
+              visits.count();
+            }
+          }),
+        )
+        .subscribe({ error: () => undefined });
     });
   }
 }

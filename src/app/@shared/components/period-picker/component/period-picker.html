@@ -1,0 +1,14 @@
+<select class="field w-auto" [attr.aria-label]="site.text('dashboard.year')" (change)="year.set($any($event.target).value)">
+  <option value="" [selected]="!year()">{{ site.text('dashboard.all-years') }}</option>
+  @for (item of years(); track item) {
+    <option [value]="item" [selected]="item === year()">{{ item }}</option>
+  }
+</select>
+@if (year() && !yearOnly()) {
+  <select class="field w-auto" [attr.aria-label]="site.text('dashboard.month')" (change)="month.set($any($event.target).value)">
+    <option value="" [selected]="!month()">{{ site.text('dashboard.all-months') }}</option>
+    @for (item of months; track item.value) {
+      <option [value]="item.value" [selected]="item.value === month()">{{ item.name }}</option>
+    }
+  </select>
+}

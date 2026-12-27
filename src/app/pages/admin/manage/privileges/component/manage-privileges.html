@@ -1,10 +1,10 @@
 <!-- roles / staff -->
 <div class="panel flex w-fit max-w-full gap-1 self-center rounded-full p-1" role="tablist">
-  <button type="button" role="tab" class="nav-item w-auto py-2" [class.is-active]="state.level() === 'role'" [attr.aria-selected]="state.level() === 'role'" (click)="setLevel('role')">
+  <button type="button" role="tab" class="nav-item rounded-full w-auto py-2" [class.is-active]="state.level() === 'role'" [attr.aria-selected]="state.level() === 'role'" (click)="setLevel('role')">
     <app-line-icon name="shield-check" />{{ text('privileges.roles') }}
   </button>
   @if (canSeeUsers) {
-    <button type="button" role="tab" class="nav-item w-auto py-2" [class.is-active]="state.level() === 'user'" [attr.aria-selected]="state.level() === 'user'" (click)="setLevel('user')">
+    <button type="button" role="tab" class="nav-item rounded-full w-auto py-2" [class.is-active]="state.level() === 'user'" [attr.aria-selected]="state.level() === 'user'" (click)="setLevel('user')">
       <app-line-icon name="users" />{{ text('privileges.users') }}
       <span class="pill">{{ state.staff().length }}</span>
     </button>

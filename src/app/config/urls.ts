@@ -32,6 +32,7 @@ export const API_URLS = {
     all: `${api}/finances`,
     one: (id: string) => `${api}/finances/${id}`,
   },
+  visits: `${api}/visits`,
   users: {
     all: `${api}/users`,
     role: (id: string) => `${api}/users/${id}/role`,

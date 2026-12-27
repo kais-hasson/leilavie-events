@@ -508,6 +508,63 @@ ag-grid-angular.has-rows .ag-center-cols-viewport {
   min-height: 0 !important;
 }
 
+/* AG Grid: a column that stays in view covers the others, so it paints the row's color itself */
+ag-grid-angular .grid-pinned {
+  background: var(--ag-data-background-color);
+
+  &.ag-header-cell {
+    background: var(--ag-header-background-color);
+  }
+
+  .ag-row-odd & {
+    background: var(--ag-odd-row-background-color);
+  }
+
+  .ag-row-hover & {
+    background-image: linear-gradient(var(--ag-row-hover-color), var(--ag-row-hover-color));
+  }
+}
+
+/* AG Grid: each button at the end of a row is a cell of its own */
+ag-grid-angular .ag-cell[col-id='actions'] {
+  padding: 0;
+}
+
+ag-grid-angular .ag-cell[col-id='actions'] :is(.ag-cell-wrapper, .ag-cell-value, app-grid-actions) {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.grid-action {
+  @apply flex flex-1 items-center justify-center gap-1.5 px-2 text-xs font-semibold text-accent transition-colors duration-200 hover:bg-accent hover:text-on-accent focus-visible:-outline-offset-2;
+
+  & + & {
+    border-left: 1px solid color-mix(in srgb, var(--app-accent) 15%, transparent);
+  }
+}
+
+/* AG Grid: what the money in a cell is; the text keeps its own color */
+ag-grid-angular {
+  .cell-in {
+    background: rgb(59 130 246 / 0.14);
+  }
+
+  .cell-out {
+    background: rgb(245 158 11 / 0.16);
+  }
+
+  .cell-profit {
+    background: rgb(34 197 94 / 0.18);
+    font-weight: 600;
+  }
+
+  .cell-loss {
+    background: rgb(239 68 68 / 0.28);
+    font-weight: 600;
+  }
+}
+
 /* AG Grid on a phone: each row is a card, with the name of every value beside it */
 ag-grid-angular.is-cards {
   .ag-root-wrapper {
@@ -588,20 +645,32 @@ ag-grid-angular.is-cards {
   }
 
   .ag-cell[col-id='actions'] {
-    padding-top: 0.6rem;
+    padding: 0.6rem 0.75rem 0.3rem;
   }
 
   .ag-cell[col-id='actions']::before {
     display: none;
   }
 
-  .ag-cell[col-id='actions'] :is(.ag-cell-wrapper, .ag-cell-value, app-grid-actions) {
-    width: 100%;
-  }
-
-  .ag-cell[col-id='actions'] .btn {
-    flex: 1;
+  .grid-action {
     min-height: 2.75rem;
+    border: 1px solid color-mix(in srgb, var(--app-accent) 30%, transparent);
+
+    &:first-child {
+      border-radius: 0.6rem 0 0 0.6rem;
+    }
+
+    &:last-child {
+      border-radius: 0 0.6rem 0.6rem 0;
+    }
+
+    &:only-child {
+      border-radius: 0.6rem;
+    }
+
+    & + & {
+      border-left: 0;
+    }
   }
 }
 

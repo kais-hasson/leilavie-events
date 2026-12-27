@@ -1,4 +1,4 @@
-import { readNote, writeNote } from './booking-note';
+import { readNote, servicesOf, writeNote } from './booking-note';
 
 describe('booking note', () => {
   it('reads back what was written', () => {
@@ -14,6 +14,16 @@ describe('booking note', () => {
       guests: '40',
       note: 'Pink flowers\nNo nuts',
     });
+  });
+
+  it('finds the services, with commas and without', () => {
+    const text = 'Services: Cakes, pies, Perfume Bar, Old one\nLocation: x\nPeople: 2';
+    expect(servicesOf(text, ['Perfume Bar', 'Cakes, pies', 'Flowers'])).toEqual([
+      'Perfume Bar',
+      'Cakes, pies',
+      'Old one',
+    ]);
+    expect(servicesOf('A birthday', ['Flowers'])).toEqual([]);
   });
 
   it('keeps an older note as it is', () => {

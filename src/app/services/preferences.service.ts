@@ -4,6 +4,7 @@ import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 export type CookieChoice = 'accepted' | 'declined';
 
 const CHOICE_STORAGE_KEY = 'leilavie-cookies';
+const VISIT_STORAGE_KEY = 'leilavie-visit';
 
 /**
  * What the browser remembers of the site's look. It is saved only once the visitor accepts; until
@@ -19,7 +20,7 @@ export class PreferencesService {
   readonly choice = this.chosen.asReadonly();
 
   read(key: string): string {
-    const value = this.stored(key);
+    const value = this.stored(key) || this.values.get(key) || '';
     this.values.set(key, value);
     return value;
   }
@@ -29,6 +30,19 @@ export class PreferencesService {
     if (this.chosen() === 'accepted') {
       this.store(key, value);
     }
+  }
+
+  /**
+   * Whether this browser has not been here on this day. It notes the day, and nothing else, unless
+   * the visitor declined; then nobody can tell and the answer is no.
+   */
+  isFirstVisit(day: string): boolean {
+    if (this.chosen() === 'declined' || this.read(VISIT_STORAGE_KEY) === day) {
+      return false;
+    }
+    this.values.set(VISIT_STORAGE_KEY, day);
+    this.store(VISIT_STORAGE_KEY, day);
+    return true;
   }
 
   choose(choice: CookieChoice): void {

@@ -37,11 +37,15 @@ export class DataGrid<T extends { id: string }> {
   readonly asCards = computed(() => this.cards() && this.phone());
   /** The buttons stay in view while a wide table scrolls; a phone has no room for that. */
   readonly shownColumns = computed(() =>
-    this.columns().map((column): ColDef<T> =>
-      column.colId === 'actions' && !this.phone()
-        ? { ...column, pinned: 'right', cellClass: 'bg-background', headerClass: 'bg-background' }
-        : column,
-    ),
+    this.columns().map((column): ColDef<T> => {
+      const actions = column.colId === 'actions';
+      const pinned = actions && !this.phone() ? 'right' : column.pinned;
+      return {
+        ...column,
+        ...(actions && { headerName: this.site.text('manage.actions') }),
+        ...(pinned && { pinned, cellClass: 'grid-pinned', headerClass: 'grid-pinned' }),
+      };
+    }),
   );
   readonly search = signal('');
   readonly theme = gridTheme;

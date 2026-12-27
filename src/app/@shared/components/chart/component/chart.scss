@@ -1,5 +1,10 @@
 /* On the theme's background; the bars get colors that stand out from it (see chartColors). */
+:host {
+  display: block;
+}
+
 .chart {
+  height: 100%;
   padding: 1.25rem;
   border: 1px solid color-mix(in srgb, var(--app-accent) 15%, transparent);
   border-radius: 1rem;
@@ -26,7 +31,9 @@ figcaption {
 
 .legend {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
 
   span {
     display: inline-flex;
@@ -166,6 +173,127 @@ figcaption {
     flex: 1;
     min-width: 0;
     text-align: center;
+  }
+}
+
+.unwritten {
+  visibility: hidden;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.area {
+  opacity: 0.2;
+}
+
+.point {
+  position: absolute;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--app-background);
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, 50%);
+
+  &.alone,
+  .band:hover &,
+  .band:focus-visible & {
+    opacity: 1;
+  }
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 15.5rem;
+  overflow-y: auto;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(3rem, 30%) 1fr;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .track {
+    position: relative;
+    flex: 1;
+    height: 0.8rem;
+    margin-block: 1px;
+  }
+
+  i {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 0 4px 4px 0;
+  }
+
+  strong {
+    min-width: 4.5rem;
+    color: var(--app-heading);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem 2.5rem;
+  min-height: 14rem;
+
+  svg {
+    width: 12rem;
+  }
+
+  circle {
+    fill: none;
+    stroke-width: 7;
+  }
+
+  .empty {
+    stroke: color-mix(in srgb, var(--app-body) 12%, transparent);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 2;
+  }
+
+  i {
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 2px;
+  }
+
+  strong {
+    color: var(--app-heading);
   }
 }
 
