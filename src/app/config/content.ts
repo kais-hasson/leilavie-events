@@ -32,7 +32,7 @@ export const TEXTS = {
     'At Leilavie, we believe every celebration deserves to be extraordinary. We specialize in creating beautifully curated experiences — from elegant floral arrangements and luxurious grazing tables to themed carts and full event planning.',
   ],
   'about.signature': ['About: signature', 'Sweet sights, sweet delights ♡'],
-  'about.more': ['About: button', 'Learn More'],
+  'about.more': ['About: button', 'See Our Services'],
   'services.eyebrow': ['Services: small heading', 'Our Services'],
   'services.heading': ['Services: heading', 'Everything You Need for a Special Moment'],
   'services.description': [
@@ -63,7 +63,6 @@ export const TEXTS = {
   ],
   'booking.sign-in': ['Appointment: signed-out message', 'Sign in to pick a day.'],
   'booking.staff': ['Appointment: staff message', 'Only customers can request appointments.'],
-  'booking.note': ['Appointment: note field', 'Tell us about your event'],
   'booking.send': ['Appointment: send button', 'Send request'],
   'booking.sent': ['Appointment: confirmation', 'Your request was sent. We will confirm it soon.'],
   'booking.weekdays': ['Appointment: weekdays (one per line)', 'Sun\nMon\nTue\nWed\nThu\nFri\nSat'],
@@ -151,6 +150,7 @@ export const TEXTS = {
   'settings.square': ['Settings: square corners', 'Square'],
   'settings.leilavie': ['Settings: first layout', 'Leilavie'],
   'settings.public': ['Settings: second layout', 'Public'],
+  'settings.studio': ['Settings: third layout', 'Studio'],
   'manage.appointments': ['Manage page: appointments', 'Appointments'],
   'manage.photos': ['Manage page: photos', 'Photos'],
   'manage.offers': ['Manage page: offers', 'Offers'],
@@ -181,6 +181,11 @@ export const TEXTS = {
   'manage.design-help': [
     'Manage page: design help',
     'Make your own themes, delete the ones you do not want, and choose what visitors see first.',
+  ],
+  'design.first': ['Design page: first look heading', 'What visitors see first'],
+  'design.first-help': [
+    'Design page: first look help',
+    'Visitors start with these, and with the theme marked above. They can still change them in the settings.',
   ],
   'design.new': ['Design page: new theme heading', 'New theme'],
   'design.name': ['Design page: theme name', 'Theme name'],
@@ -366,6 +371,102 @@ export const TEXTS = {
   'privilege.users-update': ['Privilege: users update', "Change a user's role"],
   'privilege.users-block': ['Privilege: users block', "Turn off a user's booking"],
   'privilege.permissions-update': ['Privilege: permissions update', 'Change privileges'],
+  'booking.dialog': ['Appointment: dialog heading', 'Tell us about your event'],
+  'booking.services': ['Appointment: services', 'Which services do you need?'],
+  'booking.services-error': ['Appointment: no service chosen', 'Choose at least one service.'],
+  'booking.location': ['Appointment: location', 'Event location'],
+  'booking.location-error': ['Appointment: no location', 'Enter the location of your event.'],
+  'booking.guests': ['Appointment: number of people', 'Number of people'],
+  'booking.guests-error': [
+    'Appointment: wrong number of people',
+    'Enter a whole number from 1 to 10000.',
+  ],
+  'booking.too-long': [
+    'Appointment: request too long',
+    'Your request is too long. Please shorten the note or the location.',
+  ],
+  'manage.booking-services': ['Manage page: booked services', 'Services'],
+  'manage.booking-location': ['Manage page: event location', 'Location'],
+  'manage.booking-guests': ['Manage page: number of people', 'People'],
+  'seo.title': [
+    'Search engines: home page title',
+    'Event Planning, Flowers & Grazing Tables in New Jersey',
+  ],
+  'seo.description': [
+    'Search engines: site description',
+    'Leilavie Events plans celebrations across New Jersey: custom flowers, gift boxes, grazing and sweet tables, perfume bars and themed carts. Book your day online.',
+  ],
+  'cookies.link': ['Cookies: footer link', 'Cookie Policy'],
+  'cookies.banner-title': ['Cookies: banner heading', 'Your cookie choices'],
+  'cookies.banner-text': [
+    'Cookies: banner text',
+    'We use a necessary cookie to keep you signed in. With your permission, we also remember your theme and layout on this device.',
+  ],
+  'cookies.accept': ['Cookies: accept button', 'Accept all'],
+  'cookies.decline': ['Cookies: decline button', 'Only necessary'],
+  'cookies.choice': ['Cookies: choice heading', 'Your choice'],
+  'cookies.choice-none': ['Cookies: nothing chosen', 'You have not chosen yet.'],
+  'cookies.choice-accepted': ['Cookies: accepted', 'You accepted all cookies and storage.'],
+  'cookies.choice-declined': ['Cookies: declined', 'You allow only what is necessary.'],
+  'cookies.title': ['Cookie policy: heading', 'Cookie Policy'],
+  'cookies.intro': [
+    'Cookie policy: introduction',
+    'This page explains what our website saves on your device, why, and how you can change your mind. We do not use advertising or analytics cookies.',
+  ],
+  'cookies.necessary-title': ['Cookie policy: necessary heading', 'Necessary'],
+  'cookies.necessary-text': [
+    'Cookie policy: necessary',
+    'Sign-in cookie: set only when you sign in, so the site knows it is you. Your session ends after one day without use, after seven days at most, or when you sign out.\nYour cookie choice: saved in your browser so we do not ask again.',
+  ],
+  'cookies.optional-title': ['Cookie policy: optional heading', 'Optional: your preferences'],
+  'cookies.optional-text': [
+    'Cookie policy: optional',
+    'If you accept, your browser remembers the theme, colors, fonts, layout, corners and page style of your last visit. It stays in your browser until you clear it or choose “Only necessary”, which deletes it.',
+  ],
+  'cookies.others-title': ['Cookie policy: other companies heading', 'Other companies'],
+  'cookies.others-text': [
+    'Cookie policy: other companies',
+    'Our fonts are loaded from Google Fonts, so Google receives your IP address when you open the site. Links to WhatsApp, Instagram and Facebook open their own websites, which have their own cookie policies.',
+  ],
+  'cookies.change-title': ['Cookie policy: change heading', 'Changing your mind'],
+  'cookies.change-text': [
+    'Cookie policy: change',
+    'Use the buttons on this page at any time. You can also delete cookies and site data in the settings of your browser.',
+  ],
+  'privacy.link': ['Privacy: footer link', 'Privacy Policy'],
+  'privacy.title': ['Privacy policy: heading', 'Privacy Policy'],
+  'privacy.intro': [
+    'Privacy policy: introduction',
+    'This page explains which personal details we collect when you use our website, and what we do with them.',
+  ],
+  'privacy.collect-title': ['Privacy policy: collect heading', 'What we collect'],
+  'privacy.collect-text': [
+    'Privacy policy: collect',
+    'Your account: name, email, mobile number, address and password. The password is stored only in a scrambled form that we cannot read.\nYour appointments: the day, services, event location, number of people and your note, and our records of the price and costs.',
+  ],
+  'privacy.use-title': ['Privacy policy: use heading', 'How we use it'],
+  'privacy.use-text': [
+    'Privacy policy: use',
+    'To answer and prepare your appointments, to contact you about them, to keep your account safe, and to keep our business records. We do not sell your details or use them for advertising.',
+  ],
+  'privacy.share-title': ['Privacy policy: share heading', 'Who can see it'],
+  'privacy.share-text': [
+    'Privacy policy: share',
+    'Our team, as far as their work needs it, and the companies that host our website and database and deliver our emails. Google Fonts receives your IP address when the site loads its fonts.',
+  ],
+  'privacy.keep-title': ['Privacy policy: keep heading', 'How long we keep it'],
+  'privacy.keep-text': [
+    'Privacy policy: keep',
+    'We keep your account and appointments until you ask us to delete them, unless the law requires us to keep a record for longer.',
+  ],
+  'privacy.rights-title': ['Privacy policy: rights heading', 'Your choices'],
+  'privacy.rights-text': [
+    'Privacy policy: rights',
+    'You can correct your contact details on your account page. You can also ask us for a copy of your details, or to correct or delete them.',
+  ],
+  'policy.updated': ['Policies: date', 'Last updated: December 27, 2026'],
+  'policy.contact-title': ['Policies: contact heading', 'Questions'],
+  'policy.contact-text': ['Policies: contact', 'Write to us and we will be glad to help.'],
 } as const satisfies Record<string, readonly [string, string]>;
 
 export type TextKey = keyof typeof TEXTS;
@@ -376,7 +477,7 @@ export const PHOTOS: readonly { slot: string; label: string; fallback: string }[
   { slot: 'badge', label: 'Round badge', fallback: '/assets/logos/gemini-svg.svg' },
   { slot: 'service-area', label: 'Service area map', fallback: '/assets/img/new-jersey.svg' },
   { slot: 'hero-1', label: 'Home slider 1', fallback: '/assets/img/li.jpg' },
-  { slot: 'hero-2', label: 'Home slider 2', fallback: '/assets/img/img.png' },
+  { slot: 'hero-2', label: 'Home slider 2', fallback: '/assets/img/flowers.jpg' },
   { slot: 'hero-3', label: 'Home slider 3', fallback: '/assets/img/2.jpg' },
   { slot: 'hero-4', label: 'Home slider 4', fallback: '/assets/img/3.jpg' },
   { slot: 'hero-5', label: 'Home slider 5', fallback: '/assets/img/4.jpg' },
@@ -390,7 +491,7 @@ export const PHOTOS: readonly { slot: string; label: string; fallback: string }[
  * until the API answers, and give those services their built-in photos.
  */
 export const STARTING_SERVICES = [
-  { title: 'Custom Flowers & Gift Boxes', photo: '/assets/img/img.png' },
+  { title: 'Custom Flowers & Gift Boxes', photo: '/assets/img/flowers.jpg' },
   { title: 'Grazing & Sweet Tables', photo: '/assets/img/2.jpg' },
   { title: 'Perfume Bar', photo: '/assets/img/li.jpg' },
   { title: 'Event Planning & Décor', photo: '/assets/img/3.jpg' },

@@ -1,0 +1,4 @@
+<nav class="flex flex-wrap justify-center gap-x-5 text-sm" [attr.aria-label]="site.text('cookies.link') + ', ' + site.text('privacy.link')">
+  <a [routerLink]="urls.cookies" class="nav-link text-sm">{{ site.text('cookies.link') }}</a>
+  <a [routerLink]="urls.privacy" class="nav-link text-sm">{{ site.text('privacy.link') }}</a>
+</nav>

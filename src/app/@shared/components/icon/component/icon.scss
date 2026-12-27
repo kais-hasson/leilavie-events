@@ -1,0 +1,6 @@
+/* The picture is only the shape; the color is that of the text around it, so it follows the theme. */
+.shape {
+  display: block;
+  background: currentcolor;
+  mask: var(--shape) center / contain no-repeat;
+}

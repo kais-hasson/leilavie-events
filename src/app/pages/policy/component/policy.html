@@ -1,0 +1,33 @@
+<div class="page">
+  <div class="px-2 pt-2 sm:px-4"><app-top-bar /></div>
+  <main class="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-10 px-5 py-12 sm:px-8 lg:py-16">
+    <header class="flex flex-col items-start gap-4">
+      <p class="eyebrow"><app-text key="policy.updated" /></p>
+      <h1 class="title"><app-text [key]="page.title" /></h1>
+      <p class="lead"><app-text [key]="page.intro" /></p>
+    </header>
+    @if (page.choice) {
+      <section class="panel flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 class="font-semibold text-heading">{{ site.text('cookies.choice') }}</h2>
+          <p class="mt-1 text-sm" role="status">{{ site.text(choice()) }}</p>
+        </div>
+        <app-cookie-buttons />
+      </section>
+    }
+    @for (section of page.sections; track section.title) {
+      <section>
+        <h2 class="mb-2 font-app-header text-2xl text-heading"><app-text [key]="section.title" /></h2>
+        <p class="leading-relaxed text-body"><app-text class="[&>span+span]:mt-2" [key]="section.text" /></p>
+      </section>
+    }
+    <section class="flex flex-col items-start gap-4">
+      <div>
+        <h2 class="mb-2 font-app-header text-2xl text-heading"><app-text key="policy.contact-title" /></h2>
+        <p class="leading-relaxed text-body"><app-text key="policy.contact-text" /></p>
+      </div>
+      <a [routerLink]="urls.contactUs" class="btn btn-outline">{{ site.text('contact.button') }}</a>
+    </section>
+  </main>
+  <footer class="border-t border-accent/15 px-5 py-6"><app-policy-links /></footer>
+</div>

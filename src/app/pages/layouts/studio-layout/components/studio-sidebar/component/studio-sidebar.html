@@ -1,0 +1,22 @@
+<div class="flex items-center justify-between gap-4 border-b border-accent/15 bg-background px-4 py-2 lg:h-dvh lg:flex-col lg:items-stretch lg:justify-start lg:gap-8 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:p-6">
+  <div class="edit-area shrink-0">
+    <a appSectionLink="home" class="flex items-center gap-3 lg:flex-col lg:items-start">
+      <img [src]="site.photo('logo')" alt="" class="hidden h-20 w-20 rounded-full bg-white object-cover shadow-sm lg:block" />
+      <span>
+        <span class="block font-app-header text-2xl leading-tight text-heading lg:text-3xl">{{ site.text('brand.name') }}</span>
+        <span class="hidden text-xs text-body/80 sm:block">{{ site.text('brand.tagline') }}</span>
+      </span>
+    </a>
+    <app-edit-button [slots]="['logo']" [texts]="['brand.name', 'brand.tagline']" place="right-0 top-0" />
+  </div>
+
+  <app-site-menu vertical class="hidden lg:block" />
+
+  <div class="flex items-center gap-3 lg:mt-auto lg:justify-between">
+    <app-social-links class="hidden lg:block" />
+    <app-settings-button />
+    <app-menu-dropdown compact class="lg:hidden" [label]="site.text('menu.label')">
+      <app-site-menu vertical />
+    </app-menu-dropdown>
+  </div>
+</div>

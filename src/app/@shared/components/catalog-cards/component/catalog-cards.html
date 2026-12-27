@@ -4,7 +4,7 @@
       <article class="card relative">
         <button type="button" class="card-open" [attr.aria-label]="site.text('gallery.open') + ': ' + item.title" (click)="editor.open({ type: 'gallery', kind: kind(), id: item.id })"></button>
         <div class="card-media" [class.aspect-[4/3]]="kind() === 'offers'">
-          <img appPhotoRetry [src]="site.itemPhoto(item.id)" alt="" loading="lazy" />
+          <img appPhotoRetry [src]="site.itemPhoto(item.id)" [alt]="item.title" loading="lazy" />
           @if (site.itemSlots(item.id).length; as count) {
             @if (count > 1) {
               <span class="card-count"><app-line-icon name="photo" />{{ count }}</span>

@@ -1,76 +1,47 @@
-import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-
-export type NavigationMode = 'single-page' | 'pages';
-export type layout = 'leilavie' | 'public';
-export type Corners = 'rounded' | 'square';
-
-const NAVIGATION_MODE_STORAGE_KEY = 'leilavie-navigation-mode';
-const LAYOUT_STORAGE_KEY = 'leilavie-layout';
-const CORNERS_STORAGE_KEY = 'leilavie-corners';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { LOOKS, LookId, LookKind } from '../config/looks';
+import { PreferencesService } from '../services/preferences.service';
+import { ThemeState } from './theme.state';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SettingsState {
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
-  readonly navigationMode = signal<NavigationMode>(
-    this.readStored(NAVIGATION_MODE_STORAGE_KEY, ['single-page', 'pages'], 'single-page'),
-  );
-  readonly currentSection = signal<string>('home');
-  readonly layout = signal<string>(
-    this.readStored(LAYOUT_STORAGE_KEY, ['leilavie', 'public'], 'leilavie'),
-  );
+  private readonly preferences = inject(PreferencesService);
+  private readonly design = inject(ThemeState).design;
+  /** What this visitor chose, if anything. */
+  private readonly chosen = {
+    layout: signal(this.preferences.read(LOOKS.layout.storage)),
+    corners: signal(this.preferences.read(LOOKS.corners.storage)),
+    navigationMode: signal(this.preferences.read(LOOKS.navigationMode.storage)),
+  };
 
-  readonly corners = signal<Corners>(
-    this.readStored(CORNERS_STORAGE_KEY, ['rounded', 'square'], 'rounded'),
-  );
+  readonly layout = computed(() => this.current('layout'));
+  readonly corners = computed(() => this.current('corners'));
+  readonly navigationMode = computed(() => this.current('navigationMode'));
+  readonly currentSection = signal<string>('home');
   /** Whether the settings panel is open. */
   readonly panelOpen = signal(false);
 
-  setCorners(corners: Corners): void {
-    this.corners.set(corners);
-    this.storeValue(CORNERS_STORAGE_KEY, corners);
+  current(kind: LookKind): LookId {
+    return this.find(kind, this.chosen[kind]()) ?? this.initial(kind);
   }
 
-  setNavigationMode(mode: NavigationMode): void {
-    this.navigationMode.set(mode);
-    this.storeValue(NAVIGATION_MODE_STORAGE_KEY, mode);
+  /** What visitors see until they choose. */
+  initial(kind: LookKind): LookId {
+    return this.find(kind, this.design()[LOOKS[kind].design]) ?? LOOKS[kind].options[0].id;
   }
+
+  choose(kind: LookKind, id: LookId): void {
+    this.chosen[kind].set(id);
+    this.preferences.write(LOOKS[kind].storage, id);
+  }
+
   setCurrentSection(sectionId: string): void {
     this.currentSection.set(sectionId);
   }
-  setLayout(id: string): void {
-    this.layout.set(id);
-    this.storeValue(LAYOUT_STORAGE_KEY, id);
-  }
 
-  private readStored<T extends string>(key: string, allowed: readonly T[], fallback: T): T {
-    if (!this.isBrowser) {
-      return fallback;
-    }
-
-    try {
-      const stored = localStorage.getItem(key);
-      if (stored && (allowed as readonly string[]).includes(stored)) {
-        return stored as T;
-      }
-    } catch {
-      /* localStorage unavailable (e.g. private mode) */
-    }
-
-    return fallback;
-  }
-
-  private storeValue(key: string, value: string): void {
-    if (!this.isBrowser) {
-      return;
-    }
-
-    try {
-      localStorage.setItem(key, value);
-    } catch {
-      /* localStorage unavailable (e.g. private mode) */
-    }
+  private find(kind: LookKind, id: string | undefined): LookId | undefined {
+    return LOOKS[kind].options.find((option) => option.id === id)?.id;
   }
 }

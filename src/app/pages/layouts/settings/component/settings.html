@@ -23,43 +23,10 @@
       }
     </div>
   </section>
-  <section class="mb-7">
-    <h3 class="field-label">{{ site.text('settings.layout') }}</h3>
-    <div class="grid grid-cols-2 gap-3">
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="layout() === 'leilavie'" [attr.aria-pressed]="layout() === 'leilavie'" (click)="setLayout('leilavie')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect width="80" height="48" rx="3" opacity=".12"/><rect x="4" y="4" width="72" height="7" rx="3" opacity=".6"/><rect x="6" y="18" width="28" height="5" rx="1"/><rect x="6" y="27" width="22" height="3" rx="1" opacity=".5"/><rect x="42" y="16" width="32" height="26" rx="2" opacity=".5"/></svg>
-        {{ site.text('settings.leilavie') }}
-      </button>
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="layout() === 'public'" [attr.aria-pressed]="layout() === 'public'" (click)="setLayout('public')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect width="80" height="48" rx="3" opacity=".12"/><rect width="80" height="8" opacity=".6"/><rect x="24" y="14" width="32" height="5" rx="1"/><rect x="28" y="22" width="24" height="3" rx="1" opacity=".5"/><rect x="14" y="29" width="52" height="14" rx="2" opacity=".5"/></svg>
-        {{ site.text('settings.public') }}
-      </button>
-    </div>
-  </section>
-  <section class="mb-7">
-    <h3 class="field-label">{{ site.text('settings.corners') }}</h3>
-    <div class="grid grid-cols-2 gap-3">
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="corners() === 'rounded'" [attr.aria-pressed]="corners() === 'rounded'" (click)="setCorners('rounded')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="14" y="6" width="52" height="36" rx="12" opacity=".5"/></svg>
-        {{ site.text('settings.rounded') }}
-      </button>
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="corners() === 'square'" [attr.aria-pressed]="corners() === 'square'" (click)="setCorners('square')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="14" y="6" width="52" height="36" opacity=".5"/></svg>
-        {{ site.text('settings.square') }}
-      </button>
-    </div>
-  </section>
-  <section class="mb-7">
-    <h3 class="field-label">{{ site.text('settings.style') }}</h3>
-    <div class="grid grid-cols-2 gap-3">
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="navigationMode() === 'single-page'" [attr.aria-pressed]="navigationMode() === 'single-page'" (click)="setNavigationMode('single-page')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="24" y="2" width="32" height="13" rx="2" opacity=".7"/><rect x="24" y="17" width="32" height="13" rx="2" opacity=".5"/><rect x="24" y="32" width="32" height="13" rx="2" opacity=".3"/></svg>
-        {{ site.text('settings.single') }}
-      </button>
-      <button type="button" class="pick-item flex-col gap-2 p-3 text-sm font-semibold" [class.is-active]="navigationMode() === 'pages'" [attr.aria-pressed]="navigationMode() === 'pages'" (click)="setNavigationMode('pages')">
-        <svg viewBox="0 0 80 48" class="w-full text-accent" fill="currentColor" aria-hidden="true"><rect x="4" y="10" width="22" height="28" rx="2" opacity=".7"/><rect x="29" y="10" width="22" height="28" rx="2" opacity=".5"/><rect x="54" y="10" width="22" height="28" rx="2" opacity=".3"/></svg>
-        {{ site.text('settings.pages') }}
-      </button>
-    </div>
-  </section>
+  @for (kind of kinds; track kind) {
+    <section class="mb-7">
+      <h3 class="field-label">{{ site.text(looks[kind].title) }}</h3>
+      <app-look-picker [kind]="kind" [value]="settings.current(kind)" (picked)="settings.choose(kind, $event)" />
+    </section>
+  }
 </app-modal>

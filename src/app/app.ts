@@ -7,11 +7,19 @@ import {
   inject,
   untracked,
 } from '@angular/core';
-import { Title } from '@angular/platform-browser';
-import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import {
+  NavigationCancel,
+  NavigationEnd,
+  NavigationError,
+  NavigationStart,
+  Router,
+  RouterOutlet,
+} from '@angular/router';
 import { filter, take } from 'rxjs';
+import { CookieBanner } from './@shared/components/cookie-banner/component/cookie-banner';
 import { SiteEditor } from './@shared/components/site-editor/component/site-editor';
 import { Settings } from './pages/layouts/settings/component/settings';
+import { SeoService } from './services/seo.service';
 import { SectionNavigation } from './services/section-navigation.service';
 import { AuthState } from './state/auth.state';
 import { EditorState } from './state/editor.state';
@@ -20,7 +28,7 @@ import { SiteState } from './state/site.state';
 import { ThemeService } from './services/theme.service';
 
 @Component({
-  imports: [RouterOutlet, Settings, SiteEditor],
+  imports: [CookieBanner, RouterOutlet, Settings, SiteEditor],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -34,7 +42,9 @@ export class App {
   constructor() {
     // Follows the address from the first page on.
     inject(SectionNavigation);
-    const root = inject(DOCUMENT).documentElement;
+    inject(SeoService);
+    const document = inject(DOCUMENT);
+    const root = document.documentElement;
     effect(() => root.classList.toggle('square', this.settings.corners() === 'square'));
     // Set by index.html while the visitor's own layout is on its way.
     const injector = inject(Injector);
@@ -44,9 +54,22 @@ export class App {
         take(1),
       )
       .subscribe(() => afterNextRender(() => root.classList.remove('app-wait'), { injector }));
+    // The logo loader of index.html, while a page is on its way. A ready-made page stays in view.
+    let readyMade = !!document.querySelector('app-root[ng-server-context]');
+    inject(Router).events.subscribe((event) => {
+      if (event instanceof NavigationStart) {
+        root.classList.toggle('app-loading', !readyMade);
+        readyMade = false;
+      } else if (
+        event instanceof NavigationEnd ||
+        event instanceof NavigationCancel ||
+        event instanceof NavigationError
+      ) {
+        root.classList.remove('app-loading');
+      }
+    });
     const site = inject(SiteState);
     const auth = inject(AuthState);
-    const title = inject(Title);
     const theme = this.themeService;
     effect(() => {
       const design = site.design();
@@ -54,7 +77,6 @@ export class App {
         untracked(() => theme.setDesign(design));
       }
     });
-    effect(() => title.setTitle(`${site.text('brand.name')} Events`));
     // In the browser only: prerendered pages carry the built-in content.
     afterNextRender(() => {
       site.load();

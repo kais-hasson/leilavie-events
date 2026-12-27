@@ -3,10 +3,13 @@ import { Component, inject } from '@angular/core';
 import { FormField, FormRoot } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 import { LineIcon } from '../../../../../@shared/components/line-icon/component/line-icon';
+import { LookPicker } from '../../../../../@shared/components/look-picker/component/look-picker';
 import { Modal } from '../../../../../@shared/components/modal/component/modal';
 import { FONTS, TextKey } from '../../../../../config/content';
+import { LOOKS, LOOK_KINDS, LookId, LookKind } from '../../../../../config/looks';
 import { DESIGN_KEYS, ThemeOption } from '../../../../../config/themes';
 import { ThemeService } from '../../../../../services/theme.service';
+import { SettingsState } from '../../../../../state/settings.state';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
 import { designForm } from '../forms/manage-design.form';
@@ -15,7 +18,7 @@ import { ManageDesignState } from '../states/manage-design.state';
 
 /** The site's themes: new ones are made here, and any but the last can be deleted. */
 @Component({
-  imports: [FormField, FormRoot, LineIcon, Modal],
+  imports: [FormField, FormRoot, LineIcon, LookPicker, Modal],
   providers: [ManageDesignService, ManageDesignState],
   selector: 'app-manage-design',
   styleUrl: './manage-design.scss',
@@ -27,7 +30,10 @@ export class ManageDesign {
   private readonly theme = inject(ThemeService);
   readonly state = inject(ManageDesignState);
   readonly themes = inject(ThemeState);
+  readonly settings = inject(SettingsState);
   readonly keys = DESIGN_KEYS;
+  readonly looks = LOOKS;
+  readonly kinds = LOOK_KINDS;
   readonly fonts = FONTS;
   readonly form = designForm(this.state.model, () => this.add());
   readonly colors = [
@@ -54,6 +60,11 @@ export class ManageDesign {
 
   makeDefault(option: ThemeOption): void {
     void this.save({ [DESIGN_KEYS.default]: option.id });
+  }
+
+  /** The look of visitors who have not chosen their own. */
+  showFirst(kind: LookKind, id: LookId): void {
+    void this.save({ [LOOKS[kind].design]: id });
   }
 
   ask(option: ThemeOption): void {

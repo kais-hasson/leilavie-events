@@ -5,6 +5,7 @@ import { guestGuard, signedInGuard, staffGuard } from './guards/auth.guard';
 
 const publicLayout: CanMatchFn = () => inject(SettingsState).layout() === 'public';
 const leilavieLayout: CanMatchFn = () => inject(SettingsState).layout() === 'leilavie';
+const studioLayout: CanMatchFn = () => inject(SettingsState).layout() === 'studio';
 
 export const routes: Routes = [
   {
@@ -43,6 +44,16 @@ export const routes: Routes = [
     path: 'verify-email',
     loadComponent: () =>
       import('./pages/admin/verify-email/component/verify-email').then((m) => m.VerifyEmail),
+  },
+  {
+    path: 'cookies',
+    data: { policy: 'cookies' },
+    loadComponent: () => import('./pages/policy/component/policy').then((m) => m.Policy),
+  },
+  {
+    path: 'privacy',
+    data: { policy: 'privacy' },
+    loadComponent: () => import('./pages/policy/component/policy').then((m) => m.Policy),
   },
   { path: 'admin/login', redirectTo: 'login' },
   { path: 'admin/signup', redirectTo: 'signup' },
@@ -151,6 +162,63 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/public-layout-components/contact-us/component/contact-us').then(
             (m) => m.ContactUs,
+          ),
+      },
+    ],
+  },
+  {
+    path: '',
+    canMatch: [studioLayout],
+    loadComponent: () =>
+      import('./pages/layouts/studio-layout/component/studio-layout').then((m) => m.StudioLayout),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-home/component/studio-home').then(
+            (m) => m.StudioHome,
+          ),
+      },
+      {
+        path: 'home',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-home/component/studio-home').then(
+            (m) => m.StudioHome,
+          ),
+      },
+      {
+        path: 'our-services',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-our-services/component/studio-our-services').then(
+            (m) => m.StudioOurServices,
+          ),
+      },
+      {
+        path: 'offers',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-offers/component/studio-offers').then(
+            (m) => m.StudioOffers,
+          ),
+      },
+      {
+        path: 'appointment',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-appointment/component/studio-appointment').then(
+            (m) => m.StudioAppointment,
+          ),
+      },
+      {
+        path: 'about',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-about/component/studio-about').then(
+            (m) => m.StudioAbout,
+          ),
+      },
+      {
+        path: 'contact-us',
+        loadComponent: () =>
+          import('./pages/studio-layout-components/studio-contact-us/component/studio-contact-us').then(
+            (m) => m.StudioContactUs,
           ),
       },
     ],

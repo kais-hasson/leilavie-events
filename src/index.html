@@ -2,13 +2,41 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>LeilavieEvents</title>
+  <title>Leilavie Events</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <style>
     /* The ready-made page shows the first layout; wait when the visitor chose another */
     .app-wait app-root { visibility: hidden; }
+    /* The logo fills with the theme's color while there is nothing else to show */
+    .logo-loader { display: none; }
+    .app-wait .logo-loader,
+    .app-loading .logo-loader,
+    app-root:empty + .logo-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      background: var(--app-background, #fff9fa);
+      /* Nothing flashes when the page comes quickly */
+      animation: loader-in 0.2s 0.25s both;
+      pointer-events: none;
+    }
+    .logo-loader i {
+      width: 9rem;
+      height: 12rem;
+      background: linear-gradient(to top, var(--app-accent, #6b5282) 50%, rgb(128 128 128 / 30%) 50%) 0 0 / 100% 200%;
+      -webkit-mask: url(/assets/logos/lavander.svg) center / contain no-repeat;
+      mask: url(/assets/logos/lavander.svg) center / contain no-repeat;
+      animation: loader-fill 1.6s ease-in-out infinite alternate;
+    }
+    @keyframes loader-in { from { opacity: 0; } }
+    @keyframes loader-fill { to { background-position: 0 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .logo-loader i { background-position: 0 100%; animation: none; }
+    }
   </style>
   <script>
     /* Before anything is drawn: the look of the last visit (saved by ThemeService and SettingsState) */
@@ -24,10 +52,15 @@
           root.style.cssText = look.css;
           fonts = look.fonts;
         }
-        if (localStorage.getItem('leilavie-corners') === 'square') root.classList.add('square');
+        /* The visitor's own choice, or else the admin's (see config/looks.ts) */
+        var design = JSON.parse(localStorage.getItem('leilavie-design') || '{}');
+        var choice = function (name) {
+          return localStorage.getItem('leilavie-' + name) || design['design.default-' + name];
+        };
+        if (choice('corners') === 'square') root.classList.add('square');
         if (
-          localStorage.getItem('leilavie-layout') === 'public' ||
-          localStorage.getItem('leilavie-navigation-mode') === 'pages'
+          (choice('layout') || 'leilavie') !== 'leilavie' ||
+          choice('navigation-mode') === 'pages'
         ) {
           root.classList.add('app-wait');
           /* In case the app cannot start */
@@ -47,5 +80,6 @@
 </head>
 <body>
   <app-root></app-root>
+  <div class="logo-loader" role="status" aria-label="Loading"><i></i></div>
 </body>
 </html>

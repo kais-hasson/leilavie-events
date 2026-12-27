@@ -1,0 +1,16 @@
+<div class="page lg:flex-row">
+  <app-studio-sidebar class="sticky top-0 z-30 block lg:w-72 lg:shrink-0 lg:self-start" />
+  <div class="flex min-w-0 flex-1 flex-col">
+    <main class="flex-1">
+      @if (navigationMode() === 'single-page') {
+        <app-studio-sections />
+      } @else {
+        <router-outlet />
+      }
+    </main>
+    <footer class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2 px-6 py-5">
+      <p class="text-sm text-body/80"><app-text key="brand.footer" /></p>
+      <app-policy-links />
+    </footer>
+  </div>
+</div>

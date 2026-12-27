@@ -1,5 +1,5 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
-import { Injectable, PLATFORM_ID, inject } from '@angular/core';
+import { Injectable, PLATFORM_ID, effect, inject, signal, untracked } from '@angular/core';
 import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 import { menuItems } from '../menu-items/menu-items';
 import { SettingsState } from '../state/settings.state';
@@ -19,10 +19,23 @@ export class SectionNavigation {
 
   constructor() {
     let back = false;
+    const started = signal(false);
+    let shown = '';
+    // The visitor chose another layout or pages style, or the API brought the admin's choice.
+    effect(() => {
+      const look = `${this.settings.layout()} ${this.settings.navigationMode()}`;
+      if (started() && look !== shown) {
+        shown = look;
+        untracked(() => void this.refresh());
+      }
+    });
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationStart) {
+        // The look that the routes are matched with.
+        shown = untracked(() => `${this.settings.layout()} ${this.settings.navigationMode()}`);
         back = event.navigationTrigger === 'popstate';
       } else if (event instanceof NavigationEnd) {
+        started.set(this.isBrowser);
         this.arrived(back, event.id === 1);
       }
     });
@@ -43,7 +56,7 @@ export class SectionNavigation {
   }
 
   /** Shows the same part again after the layout or the pages style changed. */
-  async refresh(): Promise<void> {
+  private async refresh(): Promise<void> {
     if (this.current()) {
       const id = this.settings.currentSection();
       this.scrollingUntil = Date.now() + 1000;

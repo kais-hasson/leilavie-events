@@ -57,4 +57,6 @@ export const PAGE_URLS = {
   login: '/login',
   signup: '/signup',
   forgotPassword: '/forgot-password',
+  cookies: '/cookies',
+  privacy: '/privacy',
 } as const;
