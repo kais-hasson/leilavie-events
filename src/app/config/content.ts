@@ -214,7 +214,7 @@ export const TEXTS = {
   'manage.dashboard': ['Manage page: dashboard', 'Dashboard'],
   'manage.dashboard-help': [
     'Manage page: dashboard help',
-    'Your appointments and money, by the day of the appointment.',
+    'Your money, your visitors and what customers ask for.',
   ],
   'manage.prices': ['Manage page: prices', 'Prices'],
   'manage.prices-help': [
@@ -474,12 +474,26 @@ export const TEXTS = {
   'policy.updated': ['Policies: date', 'Last updated: December 27, 2026'],
   'policy.contact-title': ['Policies: contact heading', 'Questions'],
   'policy.contact-text': ['Policies: contact', 'Write to us and we will be glad to help.'],
+  'design.color-error': [
+    'Design: wrong color code',
+    'Use # and 6 characters: numbers 0-9 and letters a-f, like #6b5282.',
+  ],
   'chart.type': ['Charts: type list', 'Chart type'],
   'chart.bar': ['Charts: bars', 'Bars'],
   'chart.line': ['Charts: lines', 'Lines'],
-  'chart.area': ['Charts: areas', 'Areas'],
   'chart.row': ['Charts: rows', 'Rows'],
   'chart.pie': ['Charts: pie', 'Pie'],
+  'chart.other': ['Charts: the smallest parts of a pie', 'Other'],
+  'chart.empty': ['Charts: nothing to show', 'Nothing to show yet'],
+  'chart.no-loss': ['Charts: loss in a pie', 'A pie cannot show a loss.'],
+  'dashboards.choose': ['Dashboard: list of dashboards', 'Choose a dashboard'],
+  'dashboards.money': ['Dashboard: money', 'Money'],
+  'dashboards.money-help': [
+    'Dashboard: money help',
+    'Your appointments and money, by the day of the appointment.',
+  ],
+  'visitors.first': ['Visitors page: first visits', 'First visit of the day'],
+  'visitors.again': ['Visitors page: more visits', 'Came back the same day'],
   'manage.actions': ['Manage page: actions column', 'Actions'],
   'manage.visitors': ['Manage page: visitors', 'Visitors'],
   'manage.visitors-help': [

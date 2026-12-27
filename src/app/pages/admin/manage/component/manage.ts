@@ -6,15 +6,13 @@ import { TopBar } from '../../../../@shared/components/top-bar/component/top-bar
 import { SiteState } from '../../../../state/site.state';
 import { ManageAppointments } from '../appointments/component/manage-appointments';
 import { ManageCatalog } from '../catalog/component/manage-catalog';
-import { ManageDashboard } from '../dashboard/component/manage-dashboard';
+import { ManageDashboards } from '../dashboards/component/manage-dashboards';
 import { ManageDesign } from '../design/component/manage-design';
 import { ManagePhotos } from '../photos/component/manage-photos';
 import { ManagePrices } from '../prices/component/manage-prices';
 import { ManagePrivileges } from '../privileges/component/manage-privileges';
-import { ManageSiteData } from '../site-data/component/manage-site-data';
 import { ManageState } from '../states/manage.state';
 import { ManageTexts } from '../texts/component/manage-texts';
-import { ManageVisitors } from '../visitors/component/manage-visitors';
 import { ManageUsers } from '../users/component/manage-users';
 
 @Component({
@@ -25,15 +23,13 @@ import { ManageUsers } from '../users/component/manage-users';
     TopBar,
     ManageAppointments,
     ManageCatalog,
-    ManageDashboard,
+    ManageDashboards,
     ManageDesign,
     ManagePhotos,
     ManagePrices,
     ManagePrivileges,
-    ManageSiteData,
     ManageTexts,
     ManageUsers,
-    ManageVisitors,
   ],
   providers: [ManageState],
   selector: 'app-manage',

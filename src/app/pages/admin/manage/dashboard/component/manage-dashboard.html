@@ -69,6 +69,7 @@
 <div class="grid gap-3 xl:grid-cols-2">
   <app-chart
     id="money"
+    [pie]="state.moneyParts()"
     [heading]="site.text('dashboard.money')"
     [labels]="state.labels()"
     [series]="state.moneySeries()"

@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { ChartPart } from '../../../../../@shared/components/chart/component/chart';
 import { Finance } from '../../../../../models/models';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
@@ -21,7 +22,6 @@ export class ManageSiteDataState {
   readonly years = computed(() => yearsOf(this.all().map((row) => row.date)));
   /** The requests of the chosen year, by the day of the event. */
   readonly rows = computed(() => this.all().filter((row) => row.date.startsWith(this.year())));
-  readonly colors = computed(() => chartColors(this.themes.current().theme));
   readonly guests = computed(() =>
     this.rows()
       .filter((row) => row.status === 'approved')
@@ -45,6 +45,15 @@ export class ManageSiteDataState {
       ]),
     ),
   );
+  readonly statusParts = computed<ChartPart[]>(() => {
+    const colors = chartColors(this.themes.current().theme);
+    const { labels, series } = this.status();
+    return labels.map((name, index) => ({
+      name,
+      color: colors[index],
+      value: series[0].values[index],
+    }));
+  });
   readonly months = computed(() =>
     this.chart(
       MONTHS.map(({ value, name }) => [

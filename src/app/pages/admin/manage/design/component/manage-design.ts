@@ -12,9 +12,12 @@ import { ThemeService } from '../../../../../services/theme.service';
 import { SettingsState } from '../../../../../state/settings.state';
 import { SiteState } from '../../../../../state/site.state';
 import { ThemeState } from '../../../../../state/theme.state';
+import { hexColor } from '../../../../../utils/hex-color';
 import { designForm } from '../forms/manage-design.form';
 import { ManageDesignService } from '../services/manage-design.service';
 import { ManageDesignState } from '../states/manage-design.state';
+
+type ColorField = 'primary' | 'secondary' | 'background';
 
 /** The site's themes: new ones are made here, and any but the last can be deleted. */
 @Component({
@@ -35,6 +38,7 @@ export class ManageDesign {
   readonly looks = LOOKS;
   readonly kinds = LOOK_KINDS;
   readonly fonts = FONTS;
+  readonly hexColor = hexColor;
   readonly form = designForm(this.state.model, () => this.add());
   readonly colors = [
     { field: 'primary', label: 'manage.color-primary' },
@@ -45,6 +49,18 @@ export class ManageDesign {
     { field: 'fontBody', label: 'manage.font-body' },
     { field: 'fontHeading', label: 'manage.font-heading' },
   ] as const;
+
+  /** Writes a typed code in full, so #abc becomes #aabbcc. */
+  tidy(field: ColorField): void {
+    const color = hexColor(this.state.model()[field]);
+    if (color) {
+      this.pickColor(field, color);
+    }
+  }
+
+  pickColor(field: ColorField, color: string): void {
+    this.form[field]().value.set(color);
+  }
 
   text(key: TextKey): string {
     return this.site.text(key);
@@ -92,6 +108,7 @@ export class ManageDesign {
   }
 
   private async add(): Promise<void> {
+    this.colors.forEach(({ field }) => this.tidy(field));
     const value = this.state.model();
     const id = Date.now().toString(36);
     const saved = await this.save({
