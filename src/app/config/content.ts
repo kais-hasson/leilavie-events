@@ -49,12 +49,19 @@ export const TEXTS = {
   'contact.note': ['Contact: note', 'Sweet sights, sweet delights — DM to order (NJ).'],
   'contact.button': ['Contact: button', 'Get in Touch'],
   'contact.phone': ['Contact: phone line', '+1 (202) 394-2016 · lilavie.events'],
-  'contact.whatsapp': ['Contact: WhatsApp link', 'https://wa.me/message/CKNSL7C5D5QYJ1'],
-  'contact.instagram': [
-    'Contact: Instagram link',
-    'https://www.instagram.com/leilavie.events?stkn=bTI0aWtuNWJkNml0',
+  'contact.whatsapp': ['Contact: button link (web or email address)', 'https://wa.me/message/CKNSL7C5D5QYJ1'],
+  'links.edit': ['Contact icons: edit', 'Edit contact icons'],
+  'links.help': [
+    'Contact icons: help',
+    'Type an email address, a phone number or a web link. An icon without an address is not shown on the site.',
   ],
-  'contact.facebook': ['Contact: Facebook link', '#'],
+  'links.icon': ['Contact icons: icon field', 'Icon'],
+  'links.address': ['Contact icons: address field', 'Address or link'],
+  'links.add': ['Contact icons: add button', 'Add an icon'],
+  'links.invalid': [
+    'Contact icons: wrong address',
+    'Enter an email address, a phone number or a web link.',
+  ],
   'booking.eyebrow': ['Appointment: small heading', 'Book With Us'],
   'booking.heading': ['Appointment: heading', "Let's Plan Your\nNext Celebration"],
   'booking.description': [
@@ -224,7 +231,20 @@ export const TEXTS = {
   'prices.price': ['Prices page: price', 'Price'],
   'prices.price-help': ['Prices page: price help', 'Everything the customer pays, tax included.'],
   'prices.tax': ['Prices page: tax', 'Tax'],
-  'prices.percent': ['Prices page: tax percent', 'Or fill in the tax from a rate (%)'],
+  'prices.tax-amount': ['Prices page: tax amount', 'Tax amount'],
+  'prices.own-tax': ['Prices page: typed tax amount', 'Other amount'],
+  'prices.edit-taxes': ['Prices page: edit taxes', 'Add or edit taxes'],
+  'prices.taxes-help': [
+    'Prices page: taxes help',
+    'A percentage of the price. The first tax is chosen for every new price.',
+  ],
+  'prices.tax-name': ['Prices page: tax name', 'Name'],
+  'prices.percent': ['Prices page: tax percent', 'Rate (%)'],
+  'prices.add-tax': ['Prices page: add a tax', 'Add a tax'],
+  'prices.tax-invalid': [
+    'Prices page: wrong tax',
+    'Give every tax a name and a rate from 0 to 100.',
+  ],
   'prices.spent': ['Prices page: spent', 'Spent'],
   'prices.spent-help': [
     'Prices page: spent help',

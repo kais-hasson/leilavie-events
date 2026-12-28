@@ -1,12 +1,16 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { tap } from 'rxjs';
+import { LINKS_KEY, STARTING_LINKS, isContactLink } from '../config/contact-links';
 import { PHOTOS, STARTING_SERVICES, TEXTS, TextKey } from '../config/content';
+import { STARTING_TAXES, TAXES_KEY, isTax } from '../config/taxes';
 import { API_URLS } from '../config/urls';
 import { CatalogItem, CatalogKind } from '../models/models';
 import { CatalogService } from '../services/catalog.service';
 import { ContentService } from '../services/content.service';
 import { PhotosService } from '../services/photos.service';
+import { linkAddress } from '../utils/link-address';
+import { savedList } from '../utils/saved-list';
 
 const SLIDER_PHOTOS = PHOTOS.filter(({ slot }) => slot.startsWith('hero-')).length;
 
@@ -35,6 +39,14 @@ export class SiteState {
     );
   });
 
+  /** The icons next to the contact details, in order. */
+  readonly contactLinks = computed(() =>
+    savedList(this.texts()?.[LINKS_KEY], isContactLink, STARTING_LINKS),
+  );
+
+  /** The taxes to choose from; the first is the default. */
+  readonly taxes = computed(() => savedList(this.texts()?.[TAXES_KEY], isTax, STARTING_TAXES));
+
   /** The slider's photos: the built-in places, then the ones an admin added. */
   readonly sliderSlots = computed(() => {
     const added = Object.keys(this.photos())
@@ -57,6 +69,11 @@ export class SiteState {
 
   text(key: TextKey): string {
     return this.texts()?.[key] ?? TEXTS[key][1];
+  }
+
+  /** A text that holds an address, as a link: an email address gets its mailto:. */
+  link(key: TextKey): string {
+    return linkAddress(this.text(key)) ?? '#';
   }
 
   lines(key: TextKey): string[] {

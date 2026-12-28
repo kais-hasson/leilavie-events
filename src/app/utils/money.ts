@@ -14,6 +14,10 @@ export const shortMoney = (cents: number) => short.format(cents / 100);
 
 export const toCents = (dollars: number | null) => Math.round((dollars ?? 0) * 100);
 
+/** This percentage of the price, in cents. */
+export const taxOf = (priceCents: number, percent: number) =>
+  Math.round((priceCents * percent) / 100);
+
 /** What is left of the price after the tax and the costs. */
 export const profitOf = (row: {
   priceCents: number | null;

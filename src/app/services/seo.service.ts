@@ -3,10 +3,15 @@ import { Injectable, effect, inject, signal } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { environment } from '../../environments/environment';
+import { LinkIcon } from '../config/contact-links';
 import { TextKey } from '../config/content';
 import { PAGE_URLS } from '../config/urls';
 import { menuItems } from '../menu-items/menu-items';
 import { SiteState } from '../state/site.state';
+import { linkAddress } from '../utils/link-address';
+
+/** The contact icons that lead to a profile of the business. */
+const PROFILES: readonly LinkIcon[] = ['instagram', 'facebook', 'tiktok', 'youtube'];
 
 interface SeoPage {
   title: string;
@@ -109,8 +114,10 @@ export class SeoService {
 
   private business(image: string) {
     const phone = /\+?\d[\d\s().-]{6,}\d/.exec(this.site.text('contact.phone'))?.[0];
-    const profiles = (['contact.instagram', 'contact.facebook'] as const)
-      .map((key) => this.site.text(key).split('?')[0])
+    const profiles = this.site
+      .contactLinks()
+      .filter(({ icon }) => PROFILES.includes(icon))
+      .map(({ address }) => (linkAddress(address) ?? '').split('?')[0])
       .filter((url) => url.startsWith('http'));
     return {
       '@context': 'https://schema.org',

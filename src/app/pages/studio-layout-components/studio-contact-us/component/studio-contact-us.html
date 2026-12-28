@@ -3,7 +3,7 @@
     <p class="font-app-secondary text-3xl"><app-text key="contact.eyebrow" /></p>
     <h2 class="title text-on-accent"><app-text key="contact.heading" /></h2>
     <span class="edit-area inline-flex">
-      <a [href]="site.text('contact.whatsapp')" target="_blank" rel="noopener" class="btn bg-background text-accent hover:shadow-lg">{{ site.text('contact.button') }}</a>
+      <a [href]="site.link('contact.whatsapp')" target="_blank" rel="noopener" class="btn bg-background text-accent hover:shadow-lg">{{ site.text('contact.button') }}</a>
       <app-edit-button [texts]="['contact.button', 'contact.whatsapp']" />
     </span>
   </div>
