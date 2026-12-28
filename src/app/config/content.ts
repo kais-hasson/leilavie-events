@@ -49,7 +49,10 @@ export const TEXTS = {
   'contact.note': ['Contact: note', 'Sweet sights, sweet delights — DM to order (NJ).'],
   'contact.button': ['Contact: button', 'Get in Touch'],
   'contact.phone': ['Contact: phone line', '+1 (202) 394-2016 · lilavie.events'],
-  'contact.whatsapp': ['Contact: button link (web or email address)', 'https://wa.me/message/CKNSL7C5D5QYJ1'],
+  'contact.whatsapp': [
+    'Contact: button link (web or email address)',
+    'https://wa.me/message/CKNSL7C5D5QYJ1',
+  ],
   'links.edit': ['Contact icons: edit', 'Edit contact icons'],
   'links.help': [
     'Contact icons: help',
@@ -181,6 +184,18 @@ export const TEXTS = {
   'manage.delete': ['Manage page: delete', 'Delete'],
   'manage.add': ['Manage page: add', 'Add'],
   'manage.delete-confirm': ['Manage page: delete confirm', 'Delete this item?'],
+  'manage.delete-appointment': [
+    'Manage page: delete appointment warning',
+    'Its price and costs are deleted too, also from the dashboard. This cannot be undone.',
+  ],
+  'manage.delete-user': [
+    'Manage page: delete user warning',
+    'The account and all its appointments are deleted, with their prices, also from the dashboard. This cannot be undone.',
+  ],
+  'prices.delete': [
+    'Prices page: delete warning',
+    'The price, tax and costs are deleted. The appointment stays. This cannot be undone.',
+  ],
   'manage.texts-help': [
     'Manage page: texts help',
     'Empty a field and save to restore the original text.',
@@ -281,7 +296,10 @@ export const TEXTS = {
   'dashboard.profit-chart': ['Dashboard: profit chart', 'Profit'],
   'dashboard.period': ['Dashboard: period column', 'Period'],
   'privileges.group-money': ['Privileges page: money group', 'Prices and dashboard'],
-  'privilege.finances-read': ['Privilege: finances read', 'See prices, the dashboard, visitors and site data'],
+  'privilege.finances-read': [
+    'Privilege: finances read',
+    'See prices, the dashboard, visitors and site data',
+  ],
   'privilege.finances-update': ['Privilege: finances update', 'Change prices, taxes and costs'],
   'manage.theme-default': ['Manage page: theme default', 'Theme default'],
   'manage.color-primary': ['Manage page: color primary', 'Primary color'],
@@ -379,6 +397,7 @@ export const TEXTS = {
   'privileges.group-site': ['Privileges page: texts and design group', 'Texts and design'],
   'privilege.bookings-read': ['Privilege: bookings read', 'See appointment requests'],
   'privilege.bookings-update': ['Privilege: bookings update', 'Approve or reject appointments'],
+  'privilege.bookings-delete': ['Privilege: bookings delete', 'Delete appointments'],
   'privilege.photos-update': ['Privilege: photos update', 'Change photos'],
   'privilege.photos-delete': ['Privilege: photos delete', 'Remove uploaded photos'],
   'privilege.offers-create': ['Privilege: offers create', 'Add offers'],
@@ -392,6 +411,7 @@ export const TEXTS = {
   'privilege.users-read': ['Privilege: users read', 'See users'],
   'privilege.users-update': ['Privilege: users update', "Change a user's role"],
   'privilege.users-block': ['Privilege: users block', "Turn off a user's booking"],
+  'privilege.users-delete': ['Privilege: users delete', 'Delete users'],
   'privilege.permissions-update': ['Privilege: permissions update', 'Change privileges'],
   'booking.dialog': ['Appointment: dialog heading', 'Tell us about your event'],
   'booking.services': ['Appointment: services', 'Which services do you need?'],

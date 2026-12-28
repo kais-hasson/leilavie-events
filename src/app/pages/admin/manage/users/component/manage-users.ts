@@ -3,6 +3,7 @@ import { Component, computed, inject, viewChild } from '@angular/core';
 import { CellEditRequestEvent } from 'ag-grid-community';
 import { Observable } from 'rxjs';
 import { DataGrid } from '../../../../../@shared/components/data-grid/component/data-grid';
+import { DeleteDialog } from '../../../../../@shared/components/delete-dialog/component/delete-dialog';
 import { User } from '../../../../../models/models';
 import { AuthState } from '../../../../../state/auth.state';
 import { SiteState } from '../../../../../state/site.state';
@@ -12,16 +13,16 @@ import { ManageUsersService } from '../services/manage-users.service';
 import { ManageUsersState } from '../states/manage-users.state';
 
 @Component({
-  imports: [DataGrid],
+  imports: [DataGrid, DeleteDialog],
   providers: [ManageUsersService, ManageUsersState],
   selector: 'app-manage-users',
   styleUrl: './manage-users.scss',
   templateUrl: './manage-users.html',
 })
 export class ManageUsers {
-  private readonly api = inject(ManageUsersService);
+  readonly api = inject(ManageUsersService);
   private readonly auth = inject(AuthState);
-  private readonly site = inject(SiteState);
+  readonly site = inject(SiteState);
   private readonly manage = inject(ManageState);
   readonly state = inject(ManageUsersState);
   private readonly grid = viewChild.required<DataGrid<User>>(DataGrid);
@@ -34,6 +35,7 @@ export class ManageUsers {
       editPrivileges: this.auth.can('permissions.update')
         ? (user) => this.manage.openPrivileges(user.id)
         : undefined,
+      remove: this.auth.can('users.delete') ? (user) => this.state.deleting.set(user) : undefined,
       canManage: (user) => this.auth.canManage(user),
     }),
   );
@@ -47,6 +49,11 @@ export class ManageUsers {
 
   setBooking({ data, newValue }: CellEditRequestEvent<User>): void {
     this.save(this.api.setBooking(data.id, newValue));
+  }
+
+  deleted(id: string): void {
+    this.state.deleting.set(null);
+    this.state.remove(id);
   }
 
   private save(request: Observable<User>): void {

@@ -19,7 +19,7 @@ export const PRIVILEGE_GROUPS: readonly PrivilegeGroup[] = [
     id: 'appointments',
     title: 'manage.appointments',
     icon: 'calendar-days',
-    items: ['bookings.read', 'bookings.update'],
+    items: ['bookings.read', 'bookings.update', 'bookings.delete'],
   },
   {
     id: 'money',
@@ -55,6 +55,6 @@ export const PRIVILEGE_GROUPS: readonly PrivilegeGroup[] = [
     id: 'users',
     title: 'manage.users',
     icon: 'users',
-    items: ['users.read', 'users.update', 'users.block', 'permissions.update'],
+    items: ['users.read', 'users.update', 'users.block', 'users.delete', 'permissions.update'],
   },
 ];

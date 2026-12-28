@@ -14,4 +14,9 @@ export class FinancesService {
   save(id: string, value: FinanceValue) {
     return this.http.put<void>(API_URLS.finances.one(id), value);
   }
+
+  /** Clears the amounts; the appointment stays. */
+  remove(id: string) {
+    return this.http.delete<void>(API_URLS.finances.one(id));
+  }
 }

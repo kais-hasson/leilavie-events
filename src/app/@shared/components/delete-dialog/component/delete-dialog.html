@@ -1,0 +1,11 @@
+<app-modal [heading]="site.text('manage.delete-confirm')" (closed)="closed.emit()">
+  <p class="text-center font-semibold">{{ name() }}</p>
+  <p class="mb-5 mt-1 text-center text-sm">{{ warning() }}</p>
+  @if (error()) {
+    <p class="field-error mb-3 text-center" role="alert">{{ error() }}</p>
+  }
+  <div class="flex justify-center gap-2">
+    <button type="button" class="btn btn-outline" (click)="closed.emit()">{{ site.text('manage.cancel') }}</button>
+    <button type="button" class="btn btn-primary" [disabled]="busy()" (click)="remove()">{{ site.text('manage.delete') }}</button>
+  </div>
+</app-modal>

@@ -14,6 +14,8 @@ export function appointmentColumns(
   decide: (id: string, status: 'approved' | 'rejected') => void,
   /** Missing when the signed-in user does not handle prices. */
   price?: () => void,
+  /** Missing when the signed-in user may not delete. */
+  remove?: (row: Appointment) => void,
 ): ColDef<Appointment>[] {
   const pending = (row: Appointment) => row.status === 'pending';
   const columns: ColDef<Appointment>[] = [
@@ -66,5 +68,10 @@ export function appointmentColumns(
       click: price,
     });
   }
-  return actions.length ? [...columns, actionsColumn(250, actions)] : columns;
+  if (remove) {
+    actions.push({ text: text('manage.delete'), icon: 'trash', click: remove });
+  }
+  // Approve and Reject are never beside Price.
+  const width = (canDecide ? 250 : price ? 110 : 0) + (remove ? 100 : 0);
+  return actions.length ? [...columns, actionsColumn(width, actions)] : columns;
 }

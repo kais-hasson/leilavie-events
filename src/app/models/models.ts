@@ -5,6 +5,7 @@ export type Role = (typeof ROLES)[number];
 export const ASSIGNABLE_PERMISSIONS = [
   'bookings.read',
   'bookings.update',
+  'bookings.delete',
   'photos.update',
   'photos.delete',
   'offers.create',
@@ -18,6 +19,7 @@ export const ASSIGNABLE_PERMISSIONS = [
   'users.read',
   'users.update',
   'users.block',
+  'users.delete',
   'finances.read',
   'finances.update',
   'permissions.update',
