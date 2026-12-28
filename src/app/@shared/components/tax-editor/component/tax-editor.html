@@ -1,0 +1,27 @@
+<app-modal [heading]="site.text('prices.edit-taxes')" (closed)="closed.emit()">
+  <form [formRoot]="form" class="flex flex-col gap-4">
+    <p class="text-sm text-body/85">{{ site.text('prices.taxes-help') }}</p>
+    @for (tax of form.taxes; track tax) {
+      <div class="flex items-center gap-2">
+        <input class="field min-w-0 flex-1" autocomplete="off" [attr.aria-label]="site.text('prices.tax-name')" [placeholder]="site.text('prices.tax-name')" [formField]="tax.name" />
+        <input type="number" step="any" inputmode="decimal" class="field w-28 shrink-0 font-sans" [attr.aria-label]="site.text('prices.percent')" [placeholder]="site.text('prices.percent')" [formField]="tax.percent" />
+        <button type="button" class="btn-icon shrink-0" [attr.aria-label]="site.text('manage.delete')" [title]="site.text('manage.delete')" (click)="remove($index)">
+          <app-line-icon name="trash" />
+        </button>
+      </div>
+    }
+    @if (form.taxes.length < max) {
+      <button type="button" class="btn btn-outline self-start" (click)="add()"><app-line-icon name="plus" />{{ site.text('prices.add-tax') }}</button>
+    }
+    @if (form().invalid() && form().touched()) {
+      <p class="field-error" role="alert">{{ site.text('prices.tax-invalid') }}</p>
+    }
+    @if (error()) {
+      <p class="field-error" role="alert">{{ error() }}</p>
+    }
+    <div class="flex justify-end gap-2">
+      <button type="button" class="btn btn-outline" (click)="closed.emit()">{{ site.text('manage.cancel') }}</button>
+      <button type="submit" class="btn btn-primary" [disabled]="form().submitting()">{{ site.text('manage.save') }}</button>
+    </div>
+  </form>
+</app-modal>

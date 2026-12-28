@@ -24,6 +24,8 @@ export class EditButton {
   readonly slots = input<readonly string[]>([]);
   /** Edits the photos of the home slider, and adds more. */
   readonly slider = input(false, { transform: booleanAttribute });
+  /** Edits the contact icons. */
+  readonly links = input(false, { transform: booleanAttribute });
   readonly photos = computed(() => this.slider() || this.slots().length > 0);
   /** Where it sits in the edit area. */
   readonly place = input('-right-3 -top-5');
@@ -33,12 +35,16 @@ export class EditButton {
       : this.auth.can('content.update'),
   );
   readonly label = computed(() =>
-    this.site.text(this.photos() ? 'manage.edit-photo' : 'manage.edit-text'),
+    this.site.text(
+      this.photos() ? 'manage.edit-photo' : this.links() ? 'links.edit' : 'manage.edit-text',
+    ),
   );
 
   open(): void {
     if (this.photos()) {
       this.editor.open({ type: 'photos', slots: this.slider() ? 'slider' : this.slots() });
+    } else if (this.links()) {
+      this.editor.open({ type: 'links' });
     } else {
       this.editor.open({ type: 'texts', keys: this.texts() });
     }

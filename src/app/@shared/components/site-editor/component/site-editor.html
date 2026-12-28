@@ -1,6 +1,7 @@
 @if (editor.request(); as request) {
   @switch (request.type) {
     @case ('texts') { <app-text-editor [keys]="request.keys" /> }
+    @case ('links') { <app-link-editor /> }
     @case ('photos') { <app-photo-editor [slots]="request.slots" /> }
     @case ('item') { <app-item-editor [kind]="request.kind" [item]="request.item" /> }
     @case ('gallery') { <app-item-gallery [kind]="request.kind" [itemId]="request.id" /> }

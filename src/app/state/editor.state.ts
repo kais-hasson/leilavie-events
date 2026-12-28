@@ -4,6 +4,8 @@ import { CatalogItem, CatalogKind } from '../models/models';
 
 export type EditorRequest =
   | { type: 'texts'; keys: readonly TextKey[] }
+  /** The contact icons. */
+  | { type: 'links' }
   | { type: 'photos'; slots: readonly string[] | 'slider' }
   /** Without an item, a new one is added. */
   | { type: 'item'; kind: CatalogKind; item?: CatalogItem }

@@ -24,32 +24,45 @@
         />
         <p class="mt-1 text-xs text-body/80">{{ site.text('prices.price-help') }}</p>
       </div>
-      <div class="grid grid-cols-2 items-end gap-4">
-        <div>
-          <label class="field-label" for="tax">{{ site.text('prices.tax') }} ($)</label>
-          <input
-            id="tax"
-            type="number"
-            step="0.01"
-            inputmode="decimal"
-            class="field font-sans"
-            [formField]="form.tax"
-          />
+      <div>
+        <label class="field-label" for="tax-rate">{{ site.text('prices.tax') }}</label>
+        <div class="flex items-center gap-2">
+          <select
+            id="tax-rate"
+            class="field min-w-0 flex-1"
+            (change)="state.rate.set($any($event.target).value)"
+          >
+            @for (tax of site.taxes(); track $index) {
+              <option [value]="taxKey(tax)" [selected]="state.rate() === taxKey(tax)">
+                {{ tax.name }} ({{ tax.percent }}%)
+              </option>
+            }
+            <option value="" [selected]="!state.rate()">{{ site.text('prices.own-tax') }}</option>
+          </select>
+          @if (canEditTaxes()) {
+            <button
+              type="button"
+              class="btn-icon shrink-0"
+              [attr.aria-label]="site.text('prices.edit-taxes')"
+              [title]="site.text('prices.edit-taxes')"
+              (click)="editTaxes()"
+            >
+              <app-line-icon name="plus" />
+            </button>
+          }
         </div>
-        <div>
-          <label class="mb-1.5 block text-xs text-body/80" for="tax-percent">{{
-            site.text('prices.percent')
-          }}</label>
-          <input
-            id="tax-percent"
-            type="number"
-            step="any"
-            inputmode="decimal"
-            class="field font-sans"
-            placeholder="6.625"
-            (input)="fillTax($any($event.target).valueAsNumber)"
-          />
-        </div>
+      </div>
+      <div>
+        <label class="field-label" for="tax">{{ site.text('prices.tax-amount') }} ($)</label>
+        <input
+          id="tax"
+          type="number"
+          step="0.01"
+          inputmode="decimal"
+          class="field font-sans"
+          [formField]="form.tax"
+          (input)="state.rate.set('')"
+        />
       </div>
       <div>
         <label class="field-label" for="spent">{{ site.text('prices.spent') }} ($)</label>
@@ -87,4 +100,7 @@
       </div>
     </form>
   </app-modal>
+  @if (state.editingTaxes()) {
+    <app-tax-editor (closed)="state.editingTaxes.set(false)" (saved)="taxesSaved()" />
+  }
 }
