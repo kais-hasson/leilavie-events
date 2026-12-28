@@ -14,6 +14,8 @@ export class ManagePricesState {
   readonly all = signal<Finance[]>([]);
   readonly rows = computed(() => this.all().filter((row) => row.status === 'approved'));
   readonly editing = signal<Finance | null>(null);
+  /** The one to confirm deleting. */
+  readonly deleting = signal<Finance | null>(null);
   readonly model = signal<PriceModel>({ price: null, tax: null, spent: null, attended: false });
   /** The chosen tax (see `taxKey`); empty when the amount is typed. */
   readonly rate = signal('');

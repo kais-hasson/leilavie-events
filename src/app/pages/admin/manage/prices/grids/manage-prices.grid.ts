@@ -10,6 +10,7 @@ export function priceColumns(
   text: (key: TextKey) => string,
   /** Missing when the signed-in user may only look. */
   edit?: (row: Finance) => void,
+  remove: (row: Finance) => void = () => undefined,
 ): ColDef<Finance>[] {
   const amount = (
     name: TextKey,
@@ -45,7 +46,7 @@ export function priceColumns(
   ];
   if (edit) {
     columns.push(
-      actionsColumn(140, [
+      actionsColumn(210, [
         {
           text: text('prices.add'),
           icon: 'plus',
@@ -57,6 +58,12 @@ export function priceColumns(
           icon: 'pencil-square',
           visible: (row) => row.priceCents !== null,
           click: edit,
+        },
+        {
+          text: text('manage.delete'),
+          icon: 'trash',
+          visible: (row) => row.priceCents !== null,
+          click: remove,
         },
       ]),
     );

@@ -104,3 +104,13 @@
     <app-tax-editor (closed)="state.editingTaxes.set(false)" (saved)="taxesSaved()" />
   }
 }
+
+@if (state.deleting(); as row) {
+  <app-delete-dialog
+    [name]="row.customerName + ' · ' + (row.date | date: 'mediumDate')"
+    [warning]="site.text('prices.delete')"
+    [request]="api.remove(row.id)"
+    (closed)="state.deleting.set(null)"
+    (deleted)="deleted()"
+  />
+}

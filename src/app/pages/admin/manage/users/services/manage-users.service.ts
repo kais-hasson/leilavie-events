@@ -18,4 +18,8 @@ export class ManageUsersService {
   setBooking(id: string, blocked: boolean) {
     return this.http.patch<User>(MANAGE_USERS_URLS.api.booking(id), { blocked });
   }
+
+  remove(id: string) {
+    return this.http.delete<void>(MANAGE_USERS_URLS.api.one(id));
+  }
 }

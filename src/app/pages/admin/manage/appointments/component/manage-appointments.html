@@ -2,3 +2,13 @@
   <p class="field-error mb-3" role="alert">{{ state.error() }}</p>
 }
 <app-data-grid [rows]="state.appointments()" [columns]="columns()" [emptyText]="site.text('manage.no-requests')" />
+
+@if (state.deleting(); as row) {
+  <app-delete-dialog
+    [name]="(row.customerName ?? '') + ' · ' + (row.date | date: 'mediumDate')"
+    [warning]="site.text('manage.delete-appointment')"
+    [request]="api.remove(row.id)"
+    (closed)="state.deleting.set(null)"
+    (deleted)="deleted()"
+  />
+}

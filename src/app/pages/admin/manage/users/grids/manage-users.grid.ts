@@ -1,5 +1,8 @@
 import { ColDef } from 'ag-grid-community';
-import { actionsColumn } from '../../../../../@shared/components/data-grid/grids/grid-actions';
+import {
+  GridAction,
+  actionsColumn,
+} from '../../../../../@shared/components/data-grid/grids/grid-actions';
 import {
   GridSelect,
   GridSelectOptions,
@@ -13,12 +16,14 @@ export interface UserColumnOptions {
   blockBooking: boolean;
   /** Missing when the signed-in user cannot change privileges. */
   editPrivileges?: (user: User) => void;
+  /** Missing when the signed-in user may not delete users. */
+  remove?: (user: User) => void;
   canManage: (user: User) => boolean;
 }
 
 export function userColumns(
   text: (key: TextKey) => string,
-  { changeRole, blockBooking, editPrivileges, canManage }: UserColumnOptions,
+  { changeRole, blockBooking, editPrivileges, remove, canManage }: UserColumnOptions,
 ): ColDef<User>[] {
   const roleName = (role: Role) => text(`manage.role-${role.toLowerCase()}` as TextKey);
   const columns: ColDef<User>[] = [
@@ -48,17 +53,18 @@ export function userColumns(
       getQuickFilterText: () => '',
     },
   ];
+  const actions: GridAction<User>[] = [];
   if (editPrivileges) {
-    columns.push(
-      actionsColumn(150, [
-        {
-          text: text('manage.privileges'),
-          icon: 'key',
-          visible: (user) => user.roles[0] !== 'CUSTOMER' && canManage(user),
-          click: editPrivileges,
-        },
-      ]),
-    );
+    actions.push({
+      text: text('manage.privileges'),
+      icon: 'key',
+      visible: (user) => user.roles[0] !== 'CUSTOMER' && canManage(user),
+      click: editPrivileges,
+    });
   }
-  return columns;
+  if (remove) {
+    actions.push({ text: text('manage.delete'), icon: 'trash', visible: canManage, click: remove });
+  }
+  const width = (editPrivileges ? 140 : 0) + (remove ? 100 : 0);
+  return actions.length ? [...columns, actionsColumn(width, actions)] : columns;
 }

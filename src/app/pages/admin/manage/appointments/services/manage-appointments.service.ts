@@ -14,4 +14,8 @@ export class ManageAppointmentsService {
   decide(id: string, status: 'approved' | 'rejected') {
     return this.http.patch<Appointment>(MANAGE_APPOINTMENTS_URLS.api.appointment(id), { status });
   }
+
+  remove(id: string) {
+    return this.http.delete<void>(MANAGE_APPOINTMENTS_URLS.api.appointment(id));
+  }
 }

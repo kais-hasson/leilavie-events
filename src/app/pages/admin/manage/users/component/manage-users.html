@@ -2,3 +2,13 @@
   <p class="field-error mb-3" role="alert">{{ state.error() }}</p>
 }
 <app-data-grid [rows]="state.users()" [columns]="columns()" (edited)="setBooking($event)" />
+
+@if (state.deleting(); as row) {
+  <app-delete-dialog
+    [name]="row.name + ' · ' + row.email"
+    [warning]="site.text('manage.delete-user')"
+    [request]="api.remove(row.id)"
+    (closed)="state.deleting.set(null)"
+    (deleted)="deleted(row.id)"
+  />
+}

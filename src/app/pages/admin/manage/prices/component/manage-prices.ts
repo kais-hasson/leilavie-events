@@ -4,6 +4,7 @@ import { Component, computed, effect, inject } from '@angular/core';
 import { FormField, FormRoot } from '@angular/forms/signals';
 import { firstValueFrom, switchMap, tap } from 'rxjs';
 import { DataGrid } from '../../../../../@shared/components/data-grid/component/data-grid';
+import { DeleteDialog } from '../../../../../@shared/components/delete-dialog/component/delete-dialog';
 import { LineIcon } from '../../../../../@shared/components/line-icon/component/line-icon';
 import { Modal } from '../../../../../@shared/components/modal/component/modal';
 import { TaxEditor } from '../../../../../@shared/components/tax-editor/component/tax-editor';
@@ -18,14 +19,14 @@ import { ManagePricesState, taxKey } from '../states/manage-prices.state';
 
 /** The price, tax and costs of the accepted appointments. */
 @Component({
-  imports: [DataGrid, DatePipe, FormField, FormRoot, LineIcon, Modal, TaxEditor],
+  imports: [DataGrid, DatePipe, DeleteDialog, FormField, FormRoot, LineIcon, Modal, TaxEditor],
   providers: [ManagePricesState],
   selector: 'app-manage-prices',
   styleUrl: './manage-prices.scss',
   templateUrl: './manage-prices.html',
 })
 export class ManagePrices {
-  private readonly api = inject(FinancesService);
+  readonly api = inject(FinancesService);
   private readonly auth = inject(AuthState);
   /** How many taxes there were before editing them. */
   private taxCount = 0;
@@ -39,6 +40,7 @@ export class ManagePrices {
     priceColumns(
       (key) => this.site.text(key),
       this.auth.can('finances.update') ? (row) => this.open(row) : undefined,
+      (row) => this.state.deleting.set(row),
     ),
   );
 
@@ -53,6 +55,11 @@ export class ManagePrices {
         this.state.model.update((model) => (model.tax === tax ? model : { ...model, tax }));
       }
     });
+  }
+
+  deleted(): void {
+    this.state.deleting.set(null);
+    this.load().subscribe({ error: (error: HttpErrorResponse) => this.fail(error) });
   }
 
   editTaxes(): void {
